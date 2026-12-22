@@ -1,0 +1,1288 @@
+{
+  "startedAt": "2026-12-22T13:38:04.816Z",
+  "tool": "tools/qa.mjs",
+  "node": "v24.20.0",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "quick": false,
+  "target": "all",
+  "checks": [
+    {
+      "name": "file://: index.html загрузился без сервера и дошёл до титула",
+      "ok": true,
+      "detail": "title"
+    },
+    {
+      "name": "WebGL2-рендерер запущен (SwiftShader в headless)",
+      "ok": true,
+      "detail": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 "
+    },
+    {
+      "name": "Blender-модели загружены из HTML-блока: 5 из 5, без ошибок",
+      "ok": true,
+      "detail": "armor, gargoyle, bust, owl, raven"
+    },
+    {
+      "name": "Титул: заголовок, кнопка «Начать дозор», сохранений нет",
+      "ok": true,
+      "detail": "miniGhost — Тихий дозор · замок Чёрного Вереска"
+    },
+    {
+      "name": "Захват курсора в автотесте отключён (курсор не блокируется)",
+      "ok": true,
+      "detail": "pointerLockElement=null"
+    },
+    {
+      "name": "Скрипты и стили index.html — только локальные",
+      "ok": true,
+      "detail": "./css/fonts.css, ./css/style.css"
+    },
+    {
+      "name": "Нет сетевых ресурсов при загрузке (интернет не нужен)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "«Как играть» с титула открывает справку",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Справка содержит управление, свечи, кота и финал",
+      "ok": true,
+      "detail": "ПАМЯТКА СМОТРИТЕЛЯ Как играть Вы — ночной смотритель замка Чёрного Вереска. До рассвета нужно вернуть замку тишину: зажечь пять свечей памяти и ударить в Полноч"
+    },
+    {
+      "name": "Esc закрывает справку и возвращает титул",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Кнопка «Начать дозор» запускает игру: HUD, режим play, титул скрыт",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Web Audio разблокирован жестом: контекст running",
+      "ok": true,
+      "detail": "{\"context\":\"running\",\"ready\":true,\"enabled\":true,\"music\":true,\"zone\":\"hall\",\"master\":0.8,\"voices\":5,\"musicVoices\":0,\"disposed\":false}"
+    },
+    {
+      "name": "После старта курсор не захвачен (автотест, обзор перетаскиванием)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Старт: комната «Главная галерея», 5 свечей не горят, цель на месте",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Призрак появляется сам: режиссёр выпустил гостя за 33 с тишины",
+      "ok": true,
+      "detail": "встреч: 1, активны: wanderer"
+    },
+    {
+      "name": "W двигает игрока вперёд (восток из спавна)",
+      "ok": true,
+      "detail": "Δx=2.38, Δz=0"
+    },
+    {
+      "name": "Время дозора идёт вместе с симуляцией",
+      "ok": true,
+      "detail": "Δt=1"
+    },
+    {
+      "name": "Стена останавливает игрока (z ≈ -2.87, не проходим насквозь)",
+      "ok": true,
+      "detail": "x=0.5, z=-2.87"
+    },
+    {
+      "name": "Проём галерея→библиотека проходим: игрок в библиотеке",
+      "ok": true,
+      "detail": "z=-5.12, room=library"
+    },
+    {
+      "name": "HUD и звук переключились на библиотеку",
+      "ok": true,
+      "detail": "Библиотека / library"
+    },
+    {
+      "name": "Перегородка вне проёма не проходима (библиотека→галерея)",
+      "ok": true,
+      "detail": "z=-6.13"
+    },
+    {
+      "name": "Все 22 hotspot'а наводятся прицелом и показывают подсказку E",
+      "ok": true,
+      "detail": "ok 22/22"
+    },
+    {
+      "name": "Целями охвачены все 6 комнат",
+      "ok": true,
+      "detail": "hall, library, dining, kitchen, chapel, orangery"
+    },
+    {
+      "name": "Камин: «Пошевелить угли» — флаг и ответная реплика",
+      "ok": true,
+      "detail": "❖Огонь оживает, обдавая лицо теплом. В замке становится на один страх меньше."
+    },
+    {
+      "name": "Сундук: открывается, забирает «Устав ночного смотрителя», показывает записку",
+      "ok": true,
+      "detail": "Устав ночного смотрителя"
+    },
+    {
+      "name": "Esc закрывает записку и возвращает в игру",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Колокол до всех свечей: глухой отказ, без финала",
+      "ok": true,
+      "detail": "{\"attempts\":1,\"quiet\":false,\"mode\":\"play\"} · ◈Колокол глухо вздрагивает. Свечей памяти ещё 5."
+    },
+    {
+      "name": "Подсказка колокола объясняет, что он ждёт",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Часы: осмотр будят Полуночного странника",
+      "ok": true,
+      "detail": "ghosts=wanderer"
+    },
+    {
+      "name": "Зеркало: за стеклом появляется Хозяйка Вереска",
+      "ok": true,
+      "detail": "ghosts=lady"
+    },
+    {
+      "name": "Свеча памяти «library»: зажжена, призрак scribe явился",
+      "ok": true,
+      "detail": "candles=1/5, ghosts=scribe, toasts=◌Новый призрак в журнале: Переписчик"
+    },
+    {
+      "name": "Свеча памяти «dining»: зажжена, призрак lady явился",
+      "ok": true,
+      "detail": "candles=2/5, ghosts=lady, toasts=✦Хозяйка Вереска кивает вам из-за стола. Одна из пар за столом — лишняя."
+    },
+    {
+      "name": "Свеча памяти «kitchen»: зажжена, призрак cook явился",
+      "ok": true,
+      "detail": "candles=3/5, ghosts=cook, toasts=◌Новый призрак в журнале: Старый повар"
+    },
+    {
+      "name": "Свеча памяти «chapel»: зажжена, призрак organist явился",
+      "ok": true,
+      "detail": "candles=4/5, ghosts=organist, toasts=◌Новый призрак в журнале: Органист"
+    },
+    {
+      "name": "Свеча памяти «orangery»: зажжена, призрак gardener явился",
+      "ok": true,
+      "detail": "candles=5/5, ghosts=gardener, toasts=◈Все пять свечей памяти горят. Полночный колокол ждёт в Главной галерее."
+    },
+    {
+      "name": "Все 5 свечей памяти горят; цель меняется на Полночный колокол",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Библиотека: раскрытый том даёт записку «На полях…» и Переписчика",
+      "ok": true,
+      "detail": "На полях «Книги забытых имён» / ghosts=scribe"
+    },
+    {
+      "name": "Глобус: крутится и приводит странника",
+      "ok": true,
+      "detail": "ghosts=wanderer"
+    },
+    {
+      "name": "Стремянка: скрипит и сдвигается",
+      "ok": true,
+      "detail": "⌁Колёсики стремянки визжат по полу. На верхней полке что-то шелестит страницами."
+    },
+    {
+      "name": "Музыкальная шкатулка: вальс и Танцующая тень",
+      "ok": true,
+      "detail": "ghosts=dancer"
+    },
+    {
+      "name": "Портрет хозяйки: записка «Приглашение…» и гостья",
+      "ok": true,
+      "detail": "Приглашение на поздний ужин / ghosts=lady"
+    },
+    {
+      "name": "Кусок сыра взят со стола; hotspot исчезает из прицела",
+      "ok": true,
+      "detail": "◇Кусок сыра у вас. Угольку он понравится больше, чем мышам."
+    },
+    {
+      "name": "Миска Уголька: подсказка меняется на «Положить сыр»",
+      "ok": true,
+      "detail": "Положить сыр в миску Уголька"
+    },
+    {
+      "name": "Сыр положен в миску; Уголёк отправляется к ней",
+      "ok": true,
+      "detail": "cat=toBowl@8.95,7.07"
+    },
+    {
+      "name": "Уголёк доедает сыр из миски: событие fed, флаг catFed, доверие",
+      "ok": true,
+      "detail": "states: toBowl@8.6,6.7 → eat@6.3,4.3 → eat@6.3,4.3 | cat=follow"
+    },
+    {
+      "name": "После угощения Уголёк следует за игроком (follow, mood content)",
+      "ok": true,
+      "detail": "{\"text\":\"Следует за вами\",\"mood\":\"content\"}"
+    },
+    {
+      "name": "Мыши замечены и попали в журнал (флаги/счётчики)",
+      "ok": true,
+      "detail": "miceSeen=3, maxOut=4, flag=true"
+    },
+    {
+      "name": "Кот наводится прицелом: подсказка «Погладить Уголька»",
+      "ok": true,
+      "detail": "{\"ok\":true,\"prompt\":\"Погладить Уголька\",\"at\":[6.38,5.35],\"cat\":{\"x\":6.38,\"z\":4.3,\"state\":\"follow\",\"hud\":{\"text\":\"Следует за вами\",\"mood\":\"content\"}}}"
+    },
+    {
+      "name": "Поглаживание: счётчик, мурчание, кот в состоянии pet",
+      "ok": true,
+      "detail": "pets=1, cat=pet, toast=✎Уголёк занесён в журнал · раздел «Обитатели»."
+    },
+    {
+      "name": "Котёл: «Рецепт от тоски», Старый повар и помешивание",
+      "ok": true,
+      "detail": "Рецепт от тоски / ghosts=cook"
+    },
+    {
+      "name": "Орган: играет, является Органист",
+      "ok": true,
+      "detail": "ghosts=organist, toast=♫Орган оживает. Трубы вздыхают, и в часовне становится на одного слушателя больше."
+    },
+    {
+      "name": "Витраж: «Гимн полуночи» и странник в часовне",
+      "ok": true,
+      "detail": "Гимн полуночи / ghosts=wanderer"
+    },
+    {
+      "name": "Фонтан: оживает, даёт «Записку садовника» и Садовника",
+      "ok": true,
+      "detail": "Записка садовника / ghosts=gardener"
+    },
+    {
+      "name": "Качели: качаются, на них Маленький гость",
+      "ok": true,
+      "detail": "ghosts=child, toast=◌Новый призрак в журнале: Маленький гость"
+    },
+    {
+      "name": "Все 8 призраков встречены (5 свечей + 3 предметных/случайных)",
+      "ok": true,
+      "detail": "wanderer, lady, scribe, cook, organist, gardener, dancer, child"
+    },
+    {
+      "name": "Все 6 записок найдены и сохранены в журнале",
+      "ok": true,
+      "detail": "n_charter, n_margin, n_invitation, n_recipe, n_hymn, n_garden"
+    },
+    {
+      "name": "Все 4 «предметных» записки/флага взаимодействий сработали",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Счётчик взаимодействий вырос на все сценарии (≥ 22)",
+      "ok": true,
+      "detail": "Δ=23"
+    },
+    {
+      "name": "Призрак «wanderer» отрисован в сцене (hall)",
+      "ok": true,
+      "detail": "strength=0.97"
+    },
+    {
+      "name": "Призрак «scribe» отрисован в сцене (library)",
+      "ok": true,
+      "detail": "strength=0.72"
+    },
+    {
+      "name": "Призрак «lady» отрисован в сцене (dining)",
+      "ok": true,
+      "detail": "strength=0.78"
+    },
+    {
+      "name": "Призрак «cook» отрисован в сцене (kitchen)",
+      "ok": true,
+      "detail": "strength=0.72"
+    },
+    {
+      "name": "Призрак «organist» отрисован в сцене (chapel)",
+      "ok": true,
+      "detail": "strength=0.68"
+    },
+    {
+      "name": "Призрак «gardener» отрисован в сцене (orangery)",
+      "ok": true,
+      "detail": "strength=0.56"
+    },
+    {
+      "name": "Призрак «dancer» отрисован в сцене (dining)",
+      "ok": true,
+      "detail": "strength=0.68"
+    },
+    {
+      "name": "Призрак «child» отрисован в сцене (orangery)",
+      "ok": true,
+      "detail": "strength=0.69"
+    },
+    {
+      "name": "Клавиша J открывает журнал (режим journal)",
+      "ok": true,
+      "detail": "mode=journal"
+    },
+    {
+      "name": "В журнале 5 разделов: Цель, Комнаты, Призраки, Записки, Обитатели",
+      "ok": true,
+      "detail": "✦Цель! | ⌂Комнаты6/6 | ◌Призраки8/8 | ✎Записки6/6 | ◇Обитатели"
+    },
+    {
+      "name": "Цель в журнале: все свечи горят, остался колокол",
+      "ok": true,
+      "detail": "ЦЕЛЬ ДОЗОРА Остался один удар колокола  Все пять свечей памяти горят. "
+    },
+    {
+      "name": "Карта замка: SVG с 6 комнатами, текущая — галерея",
+      "ok": true,
+      "detail": "{\"cards\":6,\"rects\":12}"
+    },
+    {
+      "name": "Карта подписана по-русски (все комнаты)",
+      "ok": true,
+      "detail": "ГАЛЕРЕЯвы здесьБИБЛИОТЕКАсвеча горитТРАПЕЗНАЯсвеча горитКУХНЯсвеча горитЧАСОВНЯсвеча горитЗИМНИЙ САДсвеча гори"
+    },
+    {
+      "name": "Журнал призраков: 8 карточек, все 8 встречены",
+      "ok": true,
+      "detail": "{\"cards\":8,\"seen\":8}"
+    },
+    {
+      "name": "Журнал обитателей: Уголёк (сыр съеден, поглаживания) и мыши",
+      "ok": true,
+      "detail": "ТЕ, КТО НЕ ПРИЗРАК Обитатели замка Пока смотритель зажигает свечи, кто-то должен следить за мышами. Этим в замке занимается кот Уголёк — с переменным успехом. У"
+    },
+    {
+      "name": "Журнал записок: 6 найденных, 0 закрытых",
+      "ok": true,
+      "detail": "{\"cards\":6,\"readable\":6,\"locked\":0}"
+    },
+    {
+      "name": "Записка из журнала открывается в режиме чтения",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "После чтения возвращаемся в журнал на ту же вкладку",
+      "ok": true,
+      "detail": "tab=notes"
+    },
+    {
+      "name": "Esc закрывает журнал и возвращает в игру",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Клавиша M открывает журнал сразу на карте (вкладка «Комнаты»)",
+      "ok": true,
+      "detail": "tab=rooms"
+    },
+    {
+      "name": "После M и Esc снова играем",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Esc в игре открывает паузу/меню",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Пауза: настройки качества/звука/музыки/зерна/тряски и управление",
+      "ok": true,
+      "detail": "ДОЗОР НА ПАУЗЕ Тишина на минуту Замок подождёт. Здесь можно поправить настройки, заглянуть в журнал или начать дозор заново. Главная галерея"
+    },
+    {
+      "name": "Курсор в паузе не захвачен, HUD-кнопки доступны",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Настройка «Низкое качество»: внутренний буфер 180p и сохраняется",
+      "ok": true,
+      "detail": "{\"mode\":\"low\",\"h\":180,\"saved\":\"low\"}"
+    },
+    {
+      "name": "Возврат «Авто»: качество снова 270p",
+      "ok": true,
+      "detail": "{\"mode\":\"auto\",\"h\":270}"
+    },
+    {
+      "name": "Чувствительность мыши меняется ползунком (1.4×)",
+      "ok": true,
+      "detail": "{\"v\":1.4,\"p\":1.4,\"label\":\"1.4×\"}"
+    },
+    {
+      "name": "Звук выключается: настройка, HUD-кнопка, AudioContext усыплён",
+      "ok": true,
+      "detail": "{\"en\":false,\"ctx\":\"suspended\"}"
+    },
+    {
+      "name": "Звук включается обратно: контекст снова running",
+      "ok": true,
+      "detail": "{\"en\":true,\"ctx\":\"running\"}"
+    },
+    {
+      "name": "Музыка отключается отдельно от звуковых эффектов",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Зерно плёнки отключается (engine.grain = 0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Тряска камеры отключается",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "«Начать заново» просит подтверждение и предупреждает о стирании прогресса",
+      "ok": true,
+      "detail": "Стереть сохранение и начать новый дозор с самого начала? ДА, НАЧАТЬ ЗАНОВО ОТМЕНА"
+    },
+    {
+      "name": "Отмена подтверждения не стирает прогресс",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "«Продолжить дозор» закрывает паузу и возвращает игру",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Колокол при 5 свечах запускает финальный кинематик",
+      "ok": true,
+      "detail": "mode=cinematic, quietHour=true"
+    },
+    {
+      "name": "В кинематике призраки собираются в галерее",
+      "ok": true,
+      "detail": "ghosts=scribe,child,lady,organist"
+    },
+    {
+      "name": "Экран финала «Тихий час» открыт, режим ending",
+      "ok": true,
+      "detail": "mode=ending"
+    },
+    {
+      "name": "Финал: 5/5 свечей, 8/8 призраков, 6/6 записок, поглаживания и время",
+      "ok": true,
+      "detail": "5/5 | СВЕЧЕЙ ПАМЯТИ | 8/8 | ПРИЗРАКОВ ВСТРЕЧЕНО | 6/6 | ЗАПИСОК НАЙДЕНО | 1 | ПОГЛАЖИВАНИЙ УГОЛЬКА | 01:00 | ВРЕМЯ ДОЗОРА"
+    },
+    {
+      "name": "«Остаться в замке»: игра продолжается в тихом часе, HUD снова виден",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "После финала колокол больше не активен, призраки не тревожат",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "После перезагрузки сохранение подхвачено: «Вернуться в замок», тихий час",
+      "ok": true,
+      "detail": "Вернуться в замок | Дозор сохранён · Свечей: 5/5 · Призраков: 8/8 · Записок: 6/6 · В замке: 01:00 · Тихий час наступил"
+    },
+    {
+      "name": "Продолжение тихого часа: свечи, записки, призраки и цель восстановлены",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Пауза в тихом часе открывается",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "«На титульный экран»: сохранение остаётся, кнопка сброса доступна",
+      "ok": true,
+      "detail": "Вернуться в замок"
+    },
+    {
+      "name": "«Стереть сохранение»: чистый титул, прогресс и запись удалены",
+      "ok": true,
+      "detail": "label=Начать дозор, save=null"
+    },
+    {
+      "name": "Standalone открывается по file:// как один файл",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "В standalone нет внешних скриптов и стилей",
+      "ok": true,
+      "detail": "inline CSS 1311 КБ"
+    },
+    {
+      "name": "Standalone: ни одного http(s)-запроса; из file:// — только сам документ",
+      "ok": true,
+      "detail": "http=0, file=1 (miniGhost-standalone.html)"
+    },
+    {
+      "name": "Standalone: WebGL2 и 5 Blender-моделей на месте",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Standalone: старт, HUD, сцена и все 5 моделей работают",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Standalone: взаимодействие работает (свеча в библиотеке + Переписчик)",
+      "ok": true,
+      "detail": "ghosts=scribe"
+    },
+    {
+      "name": "Standalone: записки и модальное окно работают",
+      "ok": true,
+      "detail": "noteOpen=true"
+    },
+    {
+      "name": "Реальный темп кадров играбелен: ≥ 30 кадров/с (GPU)",
+      "ok": true,
+      "detail": "55 fps, буфер 432x270, ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct"
+    },
+    {
+      "name": "Авто-качество удерживает внутренний буфер ≤ 270p при нагрузке",
+      "ok": true,
+      "detail": "432x270 (autoIndex=0)"
+    },
+    {
+      "name": "Основной поток браузера не перегружен: task < 550 мс/с, script < 300 мс/с",
+      "ok": true,
+      "detail": "task 0.3, script 0.2"
+    },
+    {
+      "name": "Нагрузка на CPU умеренная для текущего рендера (не более 85% всех ядер)",
+      "ok": true,
+      "detail": "41.3% хоста, 6.68 ядра"
+    },
+    {
+      "name": "Память JS в норме (< 220 МБ)",
+      "ok": true,
+      "detail": "27.9 МБ"
+    },
+    {
+      "name": "Звуковой движок не копит голоса (< 28 sfx)",
+      "ok": true,
+      "detail": "voices=0"
+    },
+    {
+      "name": "1280×720: титул без горизонтальной прокрутки, кнопка старта в кадре",
+      "ok": true,
+      "detail": "{\"x\":86,\"y\":433,\"w\":276,\"h\":65,\"right\":362,\"bottom\":498}"
+    },
+    {
+      "name": "390×844: титул адаптируется без горизонтального переполнения",
+      "ok": true,
+      "detail": "{\"startW\":350,\"overflow\":0,\"canvas\":{\"w\":160,\"h\":270}}"
+    },
+    {
+      "name": "За весь прогон нет ошибок в консоли браузера",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "За весь прогон нет необработанных исключений на странице",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "За весь прогон нет http(s)-запросов и неудачных загрузок",
+      "ok": true,
+      "detail": "http=0, failed="
+    }
+  ],
+  "failures": [],
+  "shots": [
+    "01-title.png",
+    "02-help.png",
+    "03-hall-intro.png",
+    "04-hall.png",
+    "05-library-first-visit.png",
+    "06-note-charter.png",
+    "07-library-candle-lit.png",
+    "08-note-margin.png",
+    "09-note-invitation.png",
+    "10-cat-arrives.png",
+    "11-cat-fed.png",
+    "12-cat-pet.png",
+    "13-note-recipe.png",
+    "14-note-hymn.png",
+    "15-note-garden.png",
+    "16-room-hall-lit.png",
+    "17-room-library-lit.png",
+    "18-room-dining-lit.png",
+    "19-room-kitchen-lit.png",
+    "20-room-chapel-lit.png",
+    "21-room-orangery-lit.png",
+    "22-ghost-wanderer.png",
+    "23-ghost-scribe.png",
+    "24-ghost-lady.png",
+    "25-ghost-cook.png",
+    "26-ghost-organist.png",
+    "27-ghost-gardener.png",
+    "28-ghost-dancer.png",
+    "29-ghost-child.png",
+    "30-journal-goal.png",
+    "31-journal-rooms-map.png",
+    "32-journal-ghosts.png",
+    "33-journal-caretakers.png",
+    "34-journal-notes.png",
+    "35-pause.png",
+    "36-pause-restart-confirm.png",
+    "37-ending-cinematic.png",
+    "38-ending.png",
+    "39-after-ending-hall.png",
+    "40-title-saved.png",
+    "41-resumed-quiet.png",
+    "42-title-fresh.png",
+    "43-standalone-title.png",
+    "44-standalone-hall.png",
+    "45-title-1280x720.png",
+    "46-title-mobile.png"
+  ],
+  "timings": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "networkRequests": [],
+  "httpRequests": [],
+  "targets": {
+    "index": {
+      "boot": {
+        "mode": "title",
+        "perf": {
+          "mode": "auto",
+          "qualityLabel": "Авто",
+          "width": 432,
+          "height": 270,
+          "calls": 468,
+          "triangles": 95050,
+          "fps": 60,
+          "frameMs": 16.7,
+          "autoIndex": 0,
+          "gl": {
+            "webgl2": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          }
+        },
+        "heroes": [
+          "armor",
+          "gargoyle",
+          "bust",
+          "owl",
+          "raven"
+        ],
+        "gl": {
+          "webgl2": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      }
+    },
+    "hotspots": [
+      {
+        "id": "hall-bell",
+        "room": "hall",
+        "target": "hall-bell",
+        "prompt": "Позвонить в Полночный колокол",
+        "ok": true
+      },
+      {
+        "id": "hall-clock",
+        "room": "hall",
+        "target": "hall-clock",
+        "prompt": "Осмотреть старинные часы",
+        "ok": true
+      },
+      {
+        "id": "hall-mirror",
+        "room": "hall",
+        "target": "hall-mirror",
+        "prompt": "Заглянуть в тусклое зеркало",
+        "ok": true
+      },
+      {
+        "id": "hall-chest",
+        "room": "hall",
+        "target": "hall-chest",
+        "prompt": "Открыть дорожный сундук",
+        "ok": true
+      },
+      {
+        "id": "hall-fireplace",
+        "room": "hall",
+        "target": "hall-fireplace",
+        "prompt": "Пошевелить угли в камине",
+        "ok": true
+      },
+      {
+        "id": "library-candle",
+        "room": "library",
+        "target": "library-candle",
+        "prompt": "Зажечь свечу памяти",
+        "ok": true
+      },
+      {
+        "id": "library-tome",
+        "room": "library",
+        "target": "library-tome",
+        "prompt": "Прочитать раскрытый том",
+        "ok": true
+      },
+      {
+        "id": "library-globe",
+        "room": "library",
+        "target": "library-globe",
+        "prompt": "Покрутить старый глобус",
+        "ok": true
+      },
+      {
+        "id": "library-ladder",
+        "room": "library",
+        "target": "library-ladder",
+        "prompt": "Тронуть библиотечную стремянку",
+        "ok": true
+      },
+      {
+        "id": "dining-candle",
+        "room": "dining",
+        "target": "dining-candle",
+        "prompt": "Зажечь свечу памяти",
+        "ok": true
+      },
+      {
+        "id": "dining-musicbox",
+        "room": "dining",
+        "target": "dining-musicbox",
+        "prompt": "Завести музыкальную шкатулку",
+        "ok": true
+      },
+      {
+        "id": "dining-portrait",
+        "room": "dining",
+        "target": "dining-portrait",
+        "prompt": "Рассмотреть портрет хозяйки",
+        "ok": true
+      },
+      {
+        "id": "kitchen-candle",
+        "room": "kitchen",
+        "target": "kitchen-candle",
+        "prompt": "Зажечь свечу памяти",
+        "ok": true
+      },
+      {
+        "id": "kitchen-cheese",
+        "room": "kitchen",
+        "target": "kitchen-cheese",
+        "prompt": "Взять кусок сыра",
+        "ok": true
+      },
+      {
+        "id": "kitchen-cauldron",
+        "room": "kitchen",
+        "target": "kitchen-cauldron",
+        "prompt": "Заглянуть в старый котёл",
+        "ok": true
+      },
+      {
+        "id": "kitchen-catbowl",
+        "room": "kitchen",
+        "target": "kitchen-catbowl",
+        "prompt": "Осмотреть миску Уголька",
+        "ok": true
+      },
+      {
+        "id": "chapel-candle",
+        "room": "chapel",
+        "target": "chapel-candle",
+        "prompt": "Зажечь свечу памяти",
+        "ok": true
+      },
+      {
+        "id": "chapel-organ",
+        "room": "chapel",
+        "target": "chapel-organ",
+        "prompt": "Сыграть на старом органе",
+        "ok": true
+      },
+      {
+        "id": "chapel-window",
+        "room": "chapel",
+        "target": "chapel-window",
+        "prompt": "Рассмотреть витраж",
+        "ok": true
+      },
+      {
+        "id": "orangery-candle",
+        "room": "orangery",
+        "target": "orangery-candle",
+        "prompt": "Зажечь свечу памяти",
+        "ok": true
+      },
+      {
+        "id": "orangery-fountain",
+        "room": "orangery",
+        "target": "orangery-fountain",
+        "prompt": "Осмотреть сухой фонтан",
+        "ok": true
+      },
+      {
+        "id": "orangery-swing",
+        "room": "orangery",
+        "target": "orangery-swing",
+        "prompt": "Толкнуть старые качели",
+        "ok": true
+      }
+    ],
+    "cat": {
+      "fed": true,
+      "journey": [
+        "toBowl@8.6,6.7",
+        "eat@6.3,4.3",
+        "eat@6.3,4.3"
+      ],
+      "observedMiceOut": 4,
+      "cat": {
+        "x": 6.38,
+        "z": 4.3,
+        "state": "follow",
+        "hud": {
+          "text": "Следует за вами",
+          "mood": "content"
+        }
+      },
+      "catJourneyLen": 3
+    },
+    "progress": {
+      "ghostsSeen": [
+        "wanderer",
+        "lady",
+        "scribe",
+        "cook",
+        "organist",
+        "gardener",
+        "dancer",
+        "child"
+      ],
+      "notes": [
+        "n_charter",
+        "n_margin",
+        "n_invitation",
+        "n_recipe",
+        "n_hymn",
+        "n_garden"
+      ],
+      "flags": {
+        "chestOpen": true,
+        "tomeRead": true,
+        "globeSpun": true,
+        "ladderNudged": true,
+        "musicBoxPlayed": true,
+        "portraitSeen": true,
+        "cauldronStirred": true,
+        "organPlayed": true,
+        "windowSeen": true,
+        "fountainStarted": true,
+        "swingPushed": true,
+        "cheeseTaken": true,
+        "cheesePlaced": true,
+        "catFed": true,
+        "mirrorSeen": true,
+        "clockSeen": true,
+        "fireStoked": true,
+        "bellTried": true,
+        "catSpotted": true,
+        "miceSpotted": true,
+        "ghostAutoSeen": false
+      },
+      "interactions": 23,
+      "encounters": 17
+    },
+    "ghost_wanderer": {
+      "ok": true,
+      "room": "hall",
+      "active": [
+        "wanderer"
+      ],
+      "strength": 0.97
+    },
+    "ghost_scribe": {
+      "ok": true,
+      "room": "library",
+      "active": [
+        "scribe"
+      ],
+      "strength": 0.72
+    },
+    "ghost_lady": {
+      "ok": true,
+      "room": "dining",
+      "active": [
+        "lady"
+      ],
+      "strength": 0.78
+    },
+    "ghost_cook": {
+      "ok": true,
+      "room": "kitchen",
+      "active": [
+        "cook"
+      ],
+      "strength": 0.72
+    },
+    "ghost_organist": {
+      "ok": true,
+      "room": "chapel",
+      "active": [
+        "organist"
+      ],
+      "strength": 0.68
+    },
+    "ghost_gardener": {
+      "ok": true,
+      "room": "orangery",
+      "active": [
+        "gardener"
+      ],
+      "strength": 0.56
+    },
+    "ghost_dancer": {
+      "ok": true,
+      "room": "dining",
+      "active": [
+        "dancer"
+      ],
+      "strength": 0.68
+    },
+    "ghost_child": {
+      "ok": true,
+      "room": "orangery",
+      "active": [
+        "child"
+      ],
+      "strength": 0.69
+    },
+    "final": {
+      "state": {
+        "version": 2,
+        "started": false,
+        "createdAt": 1797946719776,
+        "savedAt": 0,
+        "elapsed": 0,
+        "room": "hall",
+        "visited": {
+          "hall": true,
+          "library": false,
+          "dining": false,
+          "kitchen": false,
+          "chapel": false,
+          "orangery": false
+        },
+        "candles": {
+          "library": false,
+          "dining": false,
+          "kitchen": false,
+          "chapel": false,
+          "orangery": false
+        },
+        "notes": [],
+        "ghosts": {},
+        "hasCheese": false,
+        "quietHour": false,
+        "endingSeen": false,
+        "flags": {
+          "chestOpen": false,
+          "tomeRead": false,
+          "globeSpun": false,
+          "ladderNudged": false,
+          "musicBoxPlayed": false,
+          "portraitSeen": false,
+          "cauldronStirred": false,
+          "organPlayed": false,
+          "windowSeen": false,
+          "fountainStarted": false,
+          "swingPushed": false,
+          "cheeseTaken": false,
+          "cheesePlaced": false,
+          "catFed": false,
+          "mirrorSeen": false,
+          "clockSeen": false,
+          "fireStoked": false,
+          "bellTried": false,
+          "catSpotted": false,
+          "miceSpotted": false,
+          "ghostAutoSeen": false
+        },
+        "counters": {
+          "interactions": 0,
+          "ghostEncounters": 0,
+          "catPets": 0,
+          "catFed": 0,
+          "miceSeen": 0,
+          "bellAttempts": 0,
+          "notesRead": 0
+        },
+        "stats": {
+          "endings": 0,
+          "steps": 0,
+          "distance": 0
+        }
+      },
+      "perf": {
+        "mode": "auto",
+        "qualityLabel": "Авто",
+        "width": 432,
+        "height": 270,
+        "calls": 468,
+        "triangles": 95050,
+        "fps": 60,
+        "frameMs": 16.7,
+        "autoIndex": 0,
+        "gl": {
+          "webgl2": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      },
+      "checks": 104
+    },
+    "indexFileRequests": 40,
+    "standalone": {
+      "info": {
+        "ready": true,
+        "mode": "play",
+        "manual": true,
+        "elapsed": 1,
+        "currentRoom": "library",
+        "target": "library-tome",
+        "ghostStrength": 0,
+        "audio": {
+          "context": "running",
+          "ready": true,
+          "enabled": true,
+          "music": true,
+          "zone": "library",
+          "master": 0.8,
+          "voices": 24,
+          "musicVoices": 0,
+          "disposed": false
+        },
+        "world": {
+          "draws": 0,
+          "buildMs": 269
+        },
+        "heroes": [
+          "armor",
+          "gargoyle",
+          "bust",
+          "owl",
+          "raven"
+        ],
+        "heroInfo": [
+          {
+            "key": "armor",
+            "meshes": 12,
+            "tris": 1448
+          },
+          {
+            "key": "gargoyle",
+            "meshes": 7,
+            "tris": 1354
+          },
+          {
+            "key": "bust",
+            "meshes": 11,
+            "tris": 1454
+          },
+          {
+            "key": "owl",
+            "meshes": 11,
+            "tris": 1072
+          },
+          {
+            "key": "raven",
+            "meshes": 10,
+            "tris": 1140
+          }
+        ],
+        "heroErrors": [],
+        "roomsVisible": [
+          "hall",
+          "orangery"
+        ],
+        "entities": {
+          "ghosts": [],
+          "cat": {
+            "x": 6.25,
+            "z": 5.39
+          },
+          "miceOut": 0
+        },
+        "content": {
+          "candles": 1,
+          "ghosts": 1,
+          "notes": 1,
+          "visited": 2,
+          "quietHour": false,
+          "hasCheese": false,
+          "catFed": false,
+          "catPets": 0
+        },
+        "perf": {
+          "mode": "auto",
+          "qualityLabel": "Авто",
+          "width": 432,
+          "height": 270,
+          "calls": 468,
+          "triangles": 95050,
+          "fps": 56,
+          "frameMs": 17.9,
+          "autoIndex": 0,
+          "gl": {
+            "webgl2": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          }
+        },
+        "gl": {
+          "webgl2": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      },
+      "state": {
+        "version": 2,
+        "started": true,
+        "createdAt": 1797946723664,
+        "savedAt": 1797946724636,
+        "elapsed": 1.0212000000022354,
+        "room": "library",
+        "visited": {
+          "hall": true,
+          "library": true,
+          "dining": false,
+          "kitchen": false,
+          "chapel": false,
+          "orangery": false
+        },
+        "candles": {
+          "library": true,
+          "dining": false,
+          "kitchen": false,
+          "chapel": false,
+          "orangery": false
+        },
+        "notes": [
+          "n_margin"
+        ],
+        "ghosts": {
+          "scribe": {
+            "seen": true,
+            "count": 2
+          }
+        },
+        "hasCheese": false,
+        "quietHour": false,
+        "endingSeen": false,
+        "flags": {
+          "chestOpen": false,
+          "tomeRead": true,
+          "globeSpun": false,
+          "ladderNudged": false,
+          "musicBoxPlayed": false,
+          "portraitSeen": false,
+          "cauldronStirred": false,
+          "organPlayed": false,
+          "windowSeen": false,
+          "fountainStarted": false,
+          "swingPushed": false,
+          "cheeseTaken": false,
+          "cheesePlaced": false,
+          "catFed": false,
+          "mirrorSeen": false,
+          "clockSeen": false,
+          "fireStoked": false,
+          "bellTried": false,
+          "catSpotted": false,
+          "miceSpotted": false,
+          "ghostAutoSeen": false
+        },
+        "counters": {
+          "interactions": 2,
+          "ghostEncounters": 2,
+          "catPets": 0,
+          "catFed": 0,
+          "miceSeen": 0,
+          "bellAttempts": 0,
+          "notesRead": 0
+        },
+        "stats": {
+          "endings": 0,
+          "steps": 0,
+          "distance": 0
+        }
+      }
+    }
+  },
+  "perf": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "software": false,
+    "fpsGate": 30,
+    "title": {
+      "wallSec": 1.6,
+      "cpuPctHost": 37.4,
+      "busyCores": 6.07,
+      "taskMsPerSec": 0
+    },
+    "play": {
+      "wallSec": 3.51,
+      "frames": 193,
+      "rafFps": 55,
+      "engineFps": 55,
+      "engineFrameMs": 18.2,
+      "qualityMode": "auto",
+      "buffer": "432x270",
+      "autoIndex": 0,
+      "calls": 524,
+      "triangles": 96530,
+      "cpuPctHost": 41.3,
+      "busyCores": 6.68,
+      "cores": 16,
+      "taskMsPerSec": 0.3,
+      "scriptMsPerSec": 0.2,
+      "layoutMsPerSec": 0,
+      "jsHeapMB": 27.9,
+      "audioVoices": 0
+    },
+    "note": "Headless Chrome с аппаратным GPU (ANGLE). Замеры короткие (1.6 с титул, 3.5 с игра), браузер закрывается сразу после."
+  },
+  "finishedAt": "2026-12-22T13:38:56.763Z",
+  "total": 122,
+  "passed": 122,
+  "failed": 0,
+  "ok": true,
+  "fatal": null
+}

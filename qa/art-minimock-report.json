@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "textures": 44,
+  "materials": 55,
+  "msTextures": 140,
+  "msMaterials": 1.2,
+  "validation": {
+    "ok": true,
+    "missing": [],
+    "wrongType": [],
+    "failed": [],
+    "checks": [
+      [
+        "окна и витраж не гаснут в тумане (fog:false)",
+        true
+      ],
+      [
+        "портреты, шпалеры, зеркало и часы — в тумане (fog:true)",
+        true
+      ],
+      [
+        "Lambert-поверхности освещаются (fog:true)",
+        true
+      ],
+      [
+        "ореолы аддитивные и без записи в depth",
+        true
+      ],
+      [
+        "пламя аддитивное, без записи в depth",
+        true
+      ],
+      [
+        "у ковров, часов и лозы есть alphaTest",
+        true
+      ],
+      [
+        "карты материалов ссылаются на текстуры из buildTextures()",
+        true
+      ]
+    ]
+  },
+  "sizeBad": [],
+  "flat": [],
+  "sheets": [
+    {
+      "file": "art-minimock-tiles.png",
+      "W": 1608,
+      "H": 1204,
+      "count": 26
+    },
+    {
+      "file": "art-minimock-unique.png",
+      "W": 1608,
+      "H": 864,
+      "count": 13
+    },
+    {
+      "file": "art-minimock-extra.png",
+      "W": 1574,
+      "H": 384,
+      "count": 5
+    },
+    {
+      "file": "art-minimock-hero.png",
+      "W": 1044,
+      "H": 1024,
+      "count": 6
+    }
+  ],
+  "alphaTextures": [
+    "rugRed",
+    "rugGreen",
+    "rugBlue",
+    "clockFace",
+    "glow",
+    "ivy"
+  ]
+}

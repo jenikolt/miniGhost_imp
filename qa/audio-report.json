@@ -1,0 +1,271 @@
+{
+  "startedAt": "2026-12-22T12:51:40.041Z",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "checks": [
+    {
+      "name": "esbuild: сборка js/core/audio.js",
+      "ok": true,
+      "detail": "53966 Б, 39 мс"
+    },
+    {
+      "name": "preview: 36 кнопок звуков и 6 комнат",
+      "ok": true,
+      "detail": "кнопок 36, комнат 6"
+    },
+    {
+      "name": "список имён на странице = контракт (36)",
+      "ok": true,
+      "detail": "имён 36"
+    },
+    {
+      "name": "до unlock(): AudioContext не создан",
+      "ok": true,
+      "detail": "{\"context\":\"none\",\"ready\":false}"
+    },
+    {
+      "name": "до unlock(): play() тихо возвращает false",
+      "ok": true,
+      "detail": "{\"chime\":false,\"nope\":false,\"proto\":false,\"nil\":false}"
+    },
+    {
+      "name": "клик по «Включить звук» → unlock(): context running",
+      "ok": true,
+      "detail": "{\"context\":\"running\",\"ctx\":\"running\",\"button\":\"Звук включён\"}"
+    },
+    {
+      "name": "unlock() быстрый (< 1500 мс вместе с кликом)",
+      "ok": true,
+      "detail": "386 мс"
+    },
+    {
+      "name": "повторный unlock() безопасен → true",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "UI: клик по «Библиотека» → setZone(library)",
+      "ok": true,
+      "detail": "library"
+    },
+    {
+      "name": "UI: клик по «Отклик-колокольчик» → play(chime) и запись в журнале",
+      "ok": true,
+      "detail": "{\"n\":1,\"lines\":4}"
+    },
+    {
+      "name": "порядок теста содержит все 36 имён без повторов",
+      "ok": true,
+      "detail": "36"
+    },
+    {
+      "name": "play(): все 36 имён контракта вернули true",
+      "ok": true,
+      "detail": "36/36"
+    },
+    {
+      "name": "все 36 имён реально запущены (счётчик play)",
+      "ok": true,
+      "detail": "36/36"
+    },
+    {
+      "name": "лимиты голосов соблюдены: sfx ≤ 24, music ≤ 48",
+      "ok": true,
+      "detail": "peak sfx=24, music=48, samples=87"
+    },
+    {
+      "name": "audio.info после пачки звуков: running, голоса в лимитах",
+      "ok": true,
+      "detail": "{\"voices\":13,\"musicVoices\":48}"
+    },
+    {
+      "name": "насос update без исключений",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "setZone(): все 6 комнат переключаются",
+      "ok": true,
+      "detail": "hall, library, dining, kitchen, chapel, orangery"
+    },
+    {
+      "name": "update(..., { ghost: 0.8 }): ghost-режим применён",
+      "ok": true,
+      "detail": "ghost=0.8"
+    },
+    {
+      "name": "update(..., { ghost: 0.8 }): прозвучал шёпот призрака",
+      "ok": true,
+      "detail": "ghostWhisper × 2"
+    },
+    {
+      "name": "скриншот qa/audio-preview.png сохранён",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "setMusicEnabled(false/true) отражается в info.music",
+      "ok": true,
+      "detail": "false → true"
+    },
+    {
+      "name": "setMaster(0.5), setMaster(80) → 0.5 и 0.8",
+      "ok": true,
+      "detail": "0.5, 0.8"
+    },
+    {
+      "name": "setEnabled(false): плавное затухание → context suspended",
+      "ok": true,
+      "detail": "{\"context\":\"suspended\",\"enabled\":false}"
+    },
+    {
+      "name": "setEnabled(false): play() → false",
+      "ok": true,
+      "detail": "false"
+    },
+    {
+      "name": "setEnabled(true): resume, play() снова работает",
+      "ok": true,
+      "detail": "{\"context\":\"running\",\"play\":true}"
+    },
+    {
+      "name": "suspend() → suspended; resume() → running",
+      "ok": true,
+      "detail": "{\"suspend\":\"suspended\",\"resume\":\"running\"}"
+    },
+    {
+      "name": "dispose(): context closed, info.disposed = true, context = none",
+      "ok": true,
+      "detail": "{\"ctx\":\"closed\",\"info\":\"none\",\"disposed\":true}"
+    },
+    {
+      "name": "dispose(): таймеры и persistent-узлы очищены, голоса 0",
+      "ok": true,
+      "detail": "{\"timers\":0,\"persist\":0,\"voices\":0,\"music\":0}"
+    },
+    {
+      "name": "dispose(): play() и unlock() → false (объект инертен)",
+      "ok": true,
+      "detail": "{\"play\":false,\"unlock\":false}"
+    },
+    {
+      "name": "повторный dispose()/update()/setZone() безопасны",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "без AudioContext: unlock() → false, play() → false, без исключений",
+      "ok": true,
+      "detail": "{\"u\":false,\"p\":false,\"context\":\"none\",\"disposed\":true}"
+    },
+    {
+      "name": "исключение в конструкторе AudioContext: unlock() → false без throw",
+      "ok": true,
+      "detail": "{\"u\":false,\"p\":false}"
+    },
+    {
+      "name": "нет console.error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "нет pageerror",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "нет внешних сетевых запросов",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "нет requestfailed",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "failures": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "warnings": [],
+  "requestFailures": [],
+  "externalRequests": [],
+  "requests": [
+    "http://127.0.0.1:58523/qa/audio-preview.html",
+    "http://127.0.0.1:58523/js/core/audio.js"
+  ],
+  "metrics": {
+    "unlockMs": 386,
+    "peakSfxVoices": 24,
+    "peakMusicVoices": 48,
+    "pumpSamples": 183,
+    "plays": {
+      "chime": 2,
+      "bell": 1,
+      "bellSmall": 1,
+      "uiClick": 1,
+      "uiOpen": 1,
+      "uiClose": 1,
+      "stepStone": 1,
+      "stepWood": 1,
+      "stepCarpet": 1,
+      "candleLight": 1,
+      "candleFlare": 1,
+      "bookOpen": 1,
+      "pageTurn": 1,
+      "globeSpin": 1,
+      "ladderCreak": 1,
+      "chestOpen": 1,
+      "clockTick": 1,
+      "fireStoke": 1,
+      "catMeow": 1,
+      "catPurr": 1,
+      "catPounce": 1,
+      "mouseSqueak": 1,
+      "cheeseTake": 1,
+      "bowlPlace": 1,
+      "cauldronStir": 1,
+      "fountainStart": 1,
+      "swingCreak": 1,
+      "ghostWhisper": 1,
+      "ghostAppear": 1,
+      "ghostVanish": 1,
+      "notePickup": 1,
+      "deny": 1,
+      "unlock": 1,
+      "musicBox": 1,
+      "organ": 1,
+      "ending": 1
+    },
+    "infoAfterSounds": {
+      "context": "running",
+      "ready": true,
+      "enabled": true,
+      "music": true,
+      "zone": "hall",
+      "master": 0.8,
+      "voices": 13,
+      "musicVoices": 48,
+      "disposed": false
+    },
+    "zonesSeen": [
+      "hall",
+      "library",
+      "dining",
+      "kitchen",
+      "chapel",
+      "orangery"
+    ],
+    "ghostWhispers": 2,
+    "browserVersion": "159.0.8154.112"
+  },
+  "screenshot": "qa/audio-preview.png",
+  "esbuild": {
+    "ok": true,
+    "via": "esbuild JS API",
+    "bytes": 53966,
+    "ms": 39
+  },
+  "browserVersion": "159.0.8154.112",
+  "finishedAt": "2026-12-22T12:51:51.018Z",
+  "ok": true
+}

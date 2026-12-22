@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>miniGhost · QA сущностей — призраки, Уголёк, мыши</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #04090c; }
+  #stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; display: block; background: #071014; }
+  #vignette {
+    position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, 0.34) 74%, rgba(0, 0, 0, 0.72) 100%);
+  }
+  #ui { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; font-family: Georgia, 'Times New Roman', serif; color: #e9e2cf; }
+  #caption { position: absolute; left: 52px; top: 38px; max-width: 780px; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.85); }
+  #kicker {
+    font-family: Consolas, 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; line-height: 1;
+    letter-spacing: 0.27em; text-transform: uppercase; color: #d9b878; margin-bottom: 14px; opacity: 0.95;
+  }
+  #title { font-size: 40px; font-weight: normal; line-height: 1.05; margin: 0 0 11px 0; letter-spacing: 0.01em; color: #f2ecd9; }
+  #sub { font-size: 14.5px; line-height: 1.5; font-style: italic; color: #b5c4bd; max-width: 580px; }
+  #labels { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+  .tag {
+    position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; text-align: center;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9); will-change: transform, opacity;
+  }
+  .ghost-tag { padding-top: 10px; }
+  .ghost-tag.alt { padding-top: 26px; }
+  .ghost-tag .main { display: block; font-size: 13px; letter-spacing: 0.025em; color: #efe6cf; }
+  .ghost-tag .sub { display: block; font-family: Consolas, 'Courier New', monospace; font-size: 9px; letter-spacing: 0.04em; color: #8fa8a2; margin-top: 3px; }
+  .mouse-tag {
+    font-family: Consolas, 'Courier New', monospace; font-size: 11px; letter-spacing: 0.04em; color: #d5e4dc;
+    background: rgba(4, 11, 13, 0.62); border: 1px solid rgba(143, 214, 200, 0.22); border-radius: 3px; padding: 2px 7px;
+  }
+  .hunt-tag { color: #ffe2ad; border-color: rgba(232, 194, 122, 0.38); background: rgba(14, 10, 5, 0.62); }
+  .cat-tag { padding-top: 8px; }
+  .cat-tag .main { display: block; font-size: 17px; letter-spacing: 0.05em; color: #f4ead2; }
+  .cat-tag .sub { display: block; font-family: Consolas, 'Courier New', monospace; font-size: 10px; letter-spacing: 0.04em; color: #a8bab3; margin-top: 2px; }
+  .purr-tag { font-size: 20px; font-style: italic; letter-spacing: 0.03em; color: #ffc6d6; text-shadow: 0 0 18px rgba(255, 150, 180, 0.65), 0 2px 10px rgba(0, 0, 0, 0.9); }
+  #footer {
+    position: absolute; right: 44px; bottom: 28px; font-family: Consolas, 'Courier New', monospace;
+    font-size: 9.5px; line-height: 1.75; letter-spacing: 0.16em; text-transform: uppercase; color: #6d827d;
+    text-align: right; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<div id="vignette"></div>
+<div id="ui">
+  <div id="caption">
+    <div id="kicker"></div>
+    <h1 id="title"></h1>
+    <div id="sub"></div>
+  </div>
+  <div id="labels"></div>
+  <div id="footer">miniGhost · QA сущностей · Three.js r170<br>процедурные модели · без PointLight и DOM в модулях</div>
+</div>
+<script src="./entities-preview.bundle.js"></script>
+</body>
+</html>

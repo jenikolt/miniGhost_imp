@@ -1,0 +1,295 @@
+{
+  "startedAt": "2026-12-22T12:48:57.802Z",
+  "checks": [
+    {
+      "name": "preview.html: все 36 имён в GROUPS и без лишних",
+      "ok": true,
+      "detail": "найдено 36"
+    },
+    {
+      "name": "preview.html: кнопки звуков генерируются из GROUPS (b.dataset.sound)",
+      "ok": true,
+      "detail": "36 кнопок проверит Chrome-QA"
+    },
+    {
+      "name": "preview.html: зоны hall..orangery присутствуют",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API: все методы контракта на месте",
+      "ok": true,
+      "detail": "unlock, setEnabled, setMusicEnabled, setZone, update, play, setMaster, suspend, resume, dispose"
+    },
+    {
+      "name": "до unlock(): AudioContext не создан, info по умолчанию",
+      "ok": true,
+      "detail": "{\"context\":\"none\",\"enabled\":true,\"music\":true,\"zone\":\"hall\",\"master\":0.8,\"created\":0}"
+    },
+    {
+      "name": "до unlock(): play() тихо возвращает false (включая неизвестные имена)",
+      "ok": true,
+      "detail": "{\"chime\":false,\"nope\":false,\"proto\":false,\"nil\":false}"
+    },
+    {
+      "name": "до unlock(): update/setZone/setMaster не создают контекст и не бросают",
+      "ok": true,
+      "detail": "created=0"
+    },
+    {
+      "name": "unlock() → true, context running, ровно один AudioContext",
+      "ok": true,
+      "detail": "created=1, 90 мс"
+    },
+    {
+      "name": "unlock() быстрый (< 1500 мс)",
+      "ok": true,
+      "detail": "90 мс"
+    },
+    {
+      "name": "повторный unlock() → true, без второго контекста",
+      "ok": true,
+      "detail": "created=1"
+    },
+    {
+      "name": "play(): все 36 имён контракта вернули true",
+      "ok": true,
+      "detail": "36/36"
+    },
+    {
+      "name": "все 36 имён реально запущены (счётчик play)",
+      "ok": true,
+      "detail": "запущено 36 имён"
+    },
+    {
+      "name": "после пачки звуков: context running, голоса в лимитах",
+      "ok": true,
+      "detail": "{\"voices\":8,\"musicVoices\":48}"
+    },
+    {
+      "name": "насос update без исключений",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "длинная музыка (musicBox+organ+ending) сама освобождает голоса",
+      "ok": true,
+      "detail": "очистка за 12.5 с"
+    },
+    {
+      "name": "после затухания: sfx-голоса не накапливаются (≤ 8)",
+      "ok": true,
+      "detail": "voices=8, music=0"
+    },
+    {
+      "name": "setZone(): все 6 комнат переключаются",
+      "ok": true,
+      "detail": "hall, library, dining, kitchen, chapel, orangery"
+    },
+    {
+      "name": "эмбиент всех 6 комнат звучит (RMS 0.004–0.08, пик < 0.5)",
+      "ok": true,
+      "detail": "hall:0.02533 library:0.0195 dining:0.01515 kitchen:0.01558 chapel:0.02058 orangery:0.03853"
+    },
+    {
+      "name": "update(..., { ghost: 0.8 }): ghost-режим применён",
+      "ok": true,
+      "detail": "ghost=0.8"
+    },
+    {
+      "name": "update(..., { ghost: 0.8 }): прозвучал шёпот призрака",
+      "ok": true,
+      "detail": "ghostWhisper +1"
+    },
+    {
+      "name": "сильный колокол: пик 0.05–0.9 (без клиппинга)",
+      "ok": true,
+      "detail": "{\"meanRms\":0.12699,\"maxRms\":0.18501,\"peak\":0.5206,\"samples\":16}"
+    },
+    {
+      "name": "setMusicEnabled(false/true) отражается в info.music и шине",
+      "ok": true,
+      "detail": "gain 0.043 → 0.957"
+    },
+    {
+      "name": "setMaster(0.5), setMaster(80), setMaster(0.8) → 0.5, 0.8, 0.8",
+      "ok": true,
+      "detail": "0.5, 0.8, 0.8"
+    },
+    {
+      "name": "setEnabled(false): плавное затухание → context suspended",
+      "ok": true,
+      "detail": "через 410 мс"
+    },
+    {
+      "name": "после setEnabled(false): play() → false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "setEnabled(true): resume → running, play() работает",
+      "ok": true,
+      "detail": "через 40 мс"
+    },
+    {
+      "name": "suspend() → suspended; resume() → running",
+      "ok": true,
+      "detail": "suspended → running"
+    },
+    {
+      "name": "стресс 60×uiClick: пик sfx-голосов ≤ 24",
+      "ok": true,
+      "detail": "peak=24, принято 60/60"
+    },
+    {
+      "name": "после стресса звук снова играет",
+      "ok": true,
+      "detail": "uiClick=true"
+    },
+    {
+      "name": "лимиты голосов за весь прогон: sfx ≤ 24, music ≤ 48",
+      "ok": true,
+      "detail": "peak sfx=24, music=48, samples=830"
+    },
+    {
+      "name": "длинная музыка достигала 30+ голосов, но не превысила 48",
+      "ok": true,
+      "detail": "peak music=48"
+    },
+    {
+      "name": "dispose(): context closed, info.disposed, context none",
+      "ok": true,
+      "detail": "state=closed"
+    },
+    {
+      "name": "dispose(): таймеры и persistent-узлы очищены, голоса 0",
+      "ok": true,
+      "detail": "{\"timers\":0,\"persist\":0,\"voices\":0,\"music\":0}"
+    },
+    {
+      "name": "dispose(): play() и unlock() → false (объект инертен)",
+      "ok": true,
+      "detail": "{\"play\":false,\"unlock\":false}"
+    },
+    {
+      "name": "повторный dispose()/update()/setZone() безопасны",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "без AudioContext: unlock() → false, play() → false, без исключений",
+      "ok": true,
+      "detail": "{\"u\":false,\"p\":false}"
+    },
+    {
+      "name": "исключение в конструкторе AudioContext: unlock() → false без throw",
+      "ok": true,
+      "detail": "{\"u\":false,\"p\":false}"
+    }
+  ],
+  "failures": [],
+  "engine": {
+    "name": "node-web-audio-api",
+    "version": "2.3.0",
+    "node": "v24.20.0",
+    "note": "Node Web Audio (не Chrome); Chrome-QA — qa/audio-test.mjs"
+  },
+  "metrics": {
+    "musicDrainMs": 12505,
+    "ghostWhisperTriggers": 2,
+    "floodAccepted": 60,
+    "peak": {
+      "sfx": 24,
+      "music": 48,
+      "samples": 830,
+      "pumpErr": null
+    },
+    "plays": {
+      "bell": 2,
+      "bellSmall": 1,
+      "uiClick": 63,
+      "uiOpen": 1,
+      "uiClose": 1,
+      "stepStone": 1,
+      "stepWood": 1,
+      "stepCarpet": 1,
+      "candleLight": 1,
+      "candleFlare": 1,
+      "bookOpen": 1,
+      "pageTurn": 1,
+      "globeSpin": 1,
+      "ladderCreak": 1,
+      "chestOpen": 1,
+      "clockTick": 1,
+      "fireStoke": 1,
+      "catMeow": 1,
+      "catPurr": 1,
+      "catPounce": 1,
+      "mouseSqueak": 1,
+      "cheeseTake": 1,
+      "bowlPlace": 1,
+      "cauldronStir": 1,
+      "fountainStart": 1,
+      "swingCreak": 1,
+      "ghostWhisper": 2,
+      "ghostAppear": 1,
+      "ghostVanish": 1,
+      "notePickup": 1,
+      "chime": 1,
+      "deny": 1,
+      "unlock": 1,
+      "musicBox": 1,
+      "organ": 1,
+      "ending": 1
+    },
+    "previewPlayCounts": 36
+  },
+  "levels": {
+    "ambient": {
+      "hall": {
+        "meanRms": 0.02533,
+        "maxRms": 0.02819,
+        "peak": 0.0829,
+        "samples": 28
+      },
+      "library": {
+        "meanRms": 0.0195,
+        "maxRms": 0.02195,
+        "peak": 0.0556,
+        "samples": 23
+      },
+      "dining": {
+        "meanRms": 0.01515,
+        "maxRms": 0.01715,
+        "peak": 0.0482,
+        "samples": 25
+      },
+      "kitchen": {
+        "meanRms": 0.01558,
+        "maxRms": 0.01875,
+        "peak": 0.0541,
+        "samples": 28
+      },
+      "chapel": {
+        "meanRms": 0.02058,
+        "maxRms": 0.02377,
+        "peak": 0.079,
+        "samples": 27
+      },
+      "orangery": {
+        "meanRms": 0.03853,
+        "maxRms": 0.04552,
+        "peak": 0.1695,
+        "samples": 28
+      }
+    },
+    "bellStrong": {
+      "meanRms": 0.12699,
+      "maxRms": 0.18501,
+      "peak": 0.5206,
+      "samples": 16
+    }
+  },
+  "finishedAt": "2026-12-22T12:49:41.672Z",
+  "ok": true
+}

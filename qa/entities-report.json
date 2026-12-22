@@ -1,0 +1,708 @@
+{
+  "startedAt": "2026-12-22T13:35:18.268Z",
+  "finishedAt": "2026-12-22T13:35:22.723Z",
+  "ok": true,
+  "chrome": {
+    "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "browser": "Chrome/159.0.8154.112",
+    "protocolVersion": "1.3",
+    "port": 9352
+  },
+  "bundle": {
+    "entry": "qa/entities-preview.src.js",
+    "outfile": "qa/entities-preview.bundle.js",
+    "ok": true,
+    "via": "D:\\repos\\tempchat\\miniGhost\\node_modules\\@esbuild\\win32-x64\\esbuild.exe",
+    "bytes": 1155194
+  },
+  "lineCounts": {
+    "ghosts.js": 712,
+    "cat.js": 614,
+    "cat-model.js": 375,
+    "cat-nav.js": 206,
+    "mice.js": 606
+  },
+  "staticChecks": [
+    {
+      "name": "lines: ghosts.js 600–800",
+      "ok": true,
+      "detail": "712"
+    },
+    {
+      "name": "lines: mice.js 600–800",
+      "ok": true,
+      "detail": "606"
+    },
+    {
+      "name": "lines: cat.js 600–800",
+      "ok": true,
+      "detail": "614"
+    },
+    {
+      "name": "lines: cat-model.js ≤ 800",
+      "ok": true,
+      "detail": "375"
+    },
+    {
+      "name": "lines: cat-nav.js ≤ 800",
+      "ok": true,
+      "detail": "206"
+    },
+    {
+      "name": "forbidden API in entity modules (PointLight/DOM/audio/timers)",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "exports: GhostManager / CastleCat / MouseColony",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cat.js delegates to cat-model.js and cat-nav.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ghosts uses config.GHOSTS; mice uses config.MICE; cat uses config.CAT",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "staticScan": {
+    "forbiddenHits": []
+  },
+  "summary": {
+    "total": 76,
+    "passed": 76,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "lines: ghosts.js 600–800",
+      "ok": true,
+      "detail": "712"
+    },
+    {
+      "name": "lines: mice.js 600–800",
+      "ok": true,
+      "detail": "606"
+    },
+    {
+      "name": "lines: cat.js 600–800",
+      "ok": true,
+      "detail": "614"
+    },
+    {
+      "name": "lines: cat-model.js ≤ 800",
+      "ok": true,
+      "detail": "375"
+    },
+    {
+      "name": "lines: cat-nav.js ≤ 800",
+      "ok": true,
+      "detail": "206"
+    },
+    {
+      "name": "forbidden API in entity modules (PointLight/DOM/audio/timers)",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "exports: GhostManager / CastleCat / MouseColony",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cat.js delegates to cat-model.js and cat-nav.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ghosts uses config.GHOSTS; mice uses config.MICE; cat uses config.CAT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ghosts: unknown id → false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ghosts: initial count=0 / has=false / ids=[]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ghosts: spawn all 8 → true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ghosts: count=8 / has all / getActiveIds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ghosts: ghost-spawn events = 8 with {id}",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "ghosts: no lights in groups",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ghosts: update → {strength, ids}",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ghosts: strength in 0..1",
+      "ok": true,
+      "detail": "0.03"
+    },
+    {
+      "name": "ghosts: update returns same reusable object",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ghosts: strength rises after fade-in (>0.5)",
+      "ok": true,
+      "detail": "0.94"
+    },
+    {
+      "name": "ghosts: duration → all gone at 3 s",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ghosts: ghost-gone exactly once per ghost",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "ghosts: update ids array is live (empty after clear)",
+      "ok": true,
+      "detail": "ids=0"
+    },
+    {
+      "name": "ghosts: respawn active → gone once, spawn again, count 1",
+      "ok": true,
+      "detail": "spawn=3 gone=2"
+    },
+    {
+      "name": "ghosts: respawned ghost gone once",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "ghosts: default duration ≈ 11 s (alive at 10 s, gone at 11.2 s)",
+      "ok": true,
+      "detail": "alive10=true"
+    },
+    {
+      "name": "ghosts: path moves along waypoints",
+      "ok": true,
+      "detail": "x=1.15 z=0.58"
+    },
+    {
+      "name": "ghosts: path ends at last point & applies [x,z,y] height",
+      "ok": true,
+      "detail": "x=1.19 z=0.88 y=0.60 idx=3"
+    },
+    {
+      "name": "ghosts: loop wraps path around",
+      "ok": true,
+      "detail": "x=0.23 idx=0"
+    },
+    {
+      "name": "ghosts: pingPong keeps x within [0,1] and turns back",
+      "ok": true,
+      "detail": "min=0.00 max=0.88"
+    },
+    {
+      "name": "ghosts: fromPlayer starts ~2.4 m ahead, off-axis",
+      "ok": true,
+      "detail": "x=-0.70 z=3.60 d=2.50"
+    },
+    {
+      "name": "ghosts: fromPlayer drifts toward player",
+      "ok": true,
+      "detail": "d0=2.50 d1=1.85"
+    },
+    {
+      "name": "ghosts: fromPlayer gone after duration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ghosts: strength high near / low far behind wall",
+      "ok": true,
+      "detail": "near=1.00 far=0.24"
+    },
+    {
+      "name": "ghosts: clear removes & emits ghost-gone once",
+      "ok": true,
+      "detail": "gone=16"
+    },
+    {
+      "name": "ghosts: 25 spawn/clear cycles leak-free",
+      "ok": true,
+      "detail": "children=0"
+    },
+    {
+      "name": "ghosts: dispose empties scene & idempotent; spawn after dispose false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mice: 4 mice from MICE.holes with {id,x,z,state}",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "mice: getMice returns live reusable array",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mice: getState reusable & calm at start",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mice: scene has 4 groups, no lights",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "mice: natural cycle states observed",
+      "ok": true,
+      "detail": "hidden,peek,run,freeze,gnaw,return,groom"
+    },
+    {
+      "name": "mice: peek & squeak events fire",
+      "ok": true,
+      "detail": "peek=14 squeak=42"
+    },
+    {
+      "name": "mice: reset → all hidden, mood calm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mice: a mouse emerges and runs/gnaws",
+      "ok": true,
+      "detail": "run"
+    },
+    {
+      "name": "mice: cat threat → flee + flee event",
+      "ok": true,
+      "detail": "flee=1 states=flee,hidden,hidden,hidden"
+    },
+    {
+      "name": "mice: fleeing mouse reaches hole (hidden)",
+      "ok": true,
+      "detail": "hidden"
+    },
+    {
+      "name": "mice: player proximity → flee",
+      "ok": true,
+      "detail": "flee=2"
+    },
+    {
+      "name": "mice: dispose empties scene & idempotent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cat: cat group added to scene, no lights",
+      "ok": true,
+      "detail": "children=5"
+    },
+    {
+      "name": "cat: getPosition(out) fills & returns out",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cat: update returns reusable {near,state}",
+      "ok": true,
+      "detail": "patrol"
+    },
+    {
+      "name": "cat: getHudStatus reusable & calm",
+      "ok": true,
+      "detail": "Сторожит мышей"
+    },
+    {
+      "name": "cat: distance getter & isNear",
+      "ok": true,
+      "detail": "7.57"
+    },
+    {
+      "name": "cat: pet far → {ok:false}",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cat: call → follows player (no wall clipping)",
+      "ok": true,
+      "detail": "dist=1.48 state=follow outside=0"
+    },
+    {
+      "name": "cat: meow event on call (with pitch/gain)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cat: pet → ok / firstTime / count",
+      "ok": true,
+      "detail": "{\"ok\":true,\"firstTime\":true,\"count\":1}"
+    },
+    {
+      "name": "cat: pet raises trust, purr event, hearts active",
+      "ok": true,
+      "detail": "trust=0.28 hearts=4"
+    },
+    {
+      "name": "cat: after pet returns to follow",
+      "ok": true,
+      "detail": "follow"
+    },
+    {
+      "name": "cat: feedBowl true then false while busy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cat: eats at bowl → fed once after 4 bites",
+      "ok": true,
+      "detail": "fed=1 eat=4 t=6.43"
+    },
+    {
+      "name": "cat: fed → trust≥0.75 & follow state",
+      "ok": true,
+      "detail": "trust=0.75 state=follow"
+    },
+    {
+      "name": "cat: fed at bowl spot",
+      "ok": true,
+      "detail": "6.26,4.11"
+    },
+    {
+      "name": "cat: follows to library via doors (no walls)",
+      "ok": true,
+      "detail": "dist=2.18 outside=0"
+    },
+    {
+      "name": "cat: follows to orangery (across hall, around fountain)",
+      "ok": true,
+      "detail": "dist=2.18 outside=0"
+    },
+    {
+      "name": "cat: setFriendly(false) → trust 0, leaves follow",
+      "ok": true,
+      "detail": "patrol"
+    },
+    {
+      "name": "cat: setFriendly(true) → follow",
+      "ok": true,
+      "detail": "follow"
+    },
+    {
+      "name": "cat: hunt states alert/stalk/chase/pounce observed",
+      "ok": true,
+      "detail": "patrol,wait,alert,stalk,chase,pounce"
+    },
+    {
+      "name": "cat: pounce & chase events fire",
+      "ok": true,
+      "detail": "pounce=13 chase=8"
+    },
+    {
+      "name": "cat: hunt stays inside rooms (no walls)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "cat: event payloads (meow/purr/fed/pounce/step)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cat: reset → patrol at bowl waypoint, trust 0, no hearts",
+      "ok": true,
+      "detail": "patrol"
+    },
+    {
+      "name": "cat: dispose empties scene & idempotent",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "soak: 6000 updates × 3 managers — scene stable",
+      "ok": true,
+      "detail": "children=7 ghosts=2"
+    },
+    {
+      "name": "soak: heap delta after 6000 updates (GC) < 3 MB",
+      "ok": true,
+      "detail": "82.5 KB"
+    },
+    {
+      "name": "soak: dispose empties scene",
+      "ok": true,
+      "detail": "0"
+    }
+  ],
+  "failures": [],
+  "heap": {
+    "available": true,
+    "before": 7414776,
+    "after": 7499276,
+    "deltaBytes": 84500
+  },
+  "gcAvailable": true,
+  "events": {
+    "ghosts": 132,
+    "mice": 64,
+    "cat": 391
+  },
+  "visualChecks": [
+    {
+      "mode": "lineup",
+      "ok": true,
+      "detail": "{\"cat\":null,\"mice\":null,\"ghosts\":8,\"stage\":{\"cat\":null,\"eat\":null,\"mice\":null,\"hunt\":null}}"
+    },
+    {
+      "mode": "ghostsCloseup",
+      "ok": true,
+      "detail": "{\"cat\":null,\"mice\":null,\"ghosts\":4,\"stage\":{\"cat\":null,\"eat\":null,\"mice\":null,\"hunt\":null}}"
+    },
+    {
+      "mode": "cat",
+      "ok": true,
+      "detail": "{\"cat\":\"pet\",\"mice\":null,\"ghosts\":0,\"stage\":{\"cat\":{\"arrived\":true,\"pet\":{\"ok\":true,\"firstTime\":true,\"count\":1},\"state\":\"pet\",\"trust\":0.14},\"eat\":null,\"mice\":null,\"hunt\":null}}"
+    },
+    {
+      "mode": "catEat",
+      "ok": true,
+      "detail": "{\"cat\":\"eat\",\"mice\":null,\"ghosts\":0,\"stage\":{\"cat\":{\"arrived\":true,\"pet\":{\"ok\":true,\"firstTime\":true,\"count\":1},\"state\":\"pet\",\"trust\":0.14},\"eat\":{\"state\":\"eat\",\"eatTimer\":1.8833333333333355,\"bites\":1},\"mice\":null,\"hunt\":null}}"
+    },
+    {
+      "mode": "mice",
+      "ok": true,
+      "detail": "{\"cat\":null,\"mice\":{\"total\":4,\"hidden\":1,\"out\":3,\"peek\":1,\"run\":1,\"freeze\":1,\"gnaw\":0,\"groom\":0,\"flee\":0,\"return\":0,\"alert\":2,\"fleeing\":0,\"mood\":\"uneasy\"},\"ghosts\":0,\"stage\":{\"cat\":{\"arrived\":true,\"pet\":{\"ok\":true,\"firstTime\":true,\"count\":1},\"state\":\"pet\",\"trust\":0.14},\"eat\":{\"state\":\"eat\",\"eatTimer\":1.8833333333333355,\"bites\":1},\"mice\":{\"ok\":true,\"state\":{\"total\":4,\"hidden\":1,\"out\":3,\"peek\":1,\"run\":1,\"freeze\":1,\"gnaw\":0,\"groom\":0,\"flee\":0,\"return\":0,\"alert\":2,\"fleeing\":0,\"mood\":\"uneasy\"}},\"hunt\":null}}"
+    },
+    {
+      "mode": "hunt",
+      "ok": true,
+      "detail": "{\"cat\":\"pounce\",\"mice\":{\"total\":4,\"hidden\":3,\"out\":1,\"peek\":0,\"run\":0,\"freeze\":0,\"gnaw\":0,\"groom\":0,\"flee\":1,\"return\":0,\"alert\":0,\"fleeing\":1,\"mood\":\"panic\"},\"ghosts\":0,\"stage\":{\"cat\":{\"arrived\":true,\"pet\":{\"ok\":true,\"firstTime\":true,\"count\":1},\"state\":\"pet\",\"trust\":0.14},\"eat\":{\"state\":\"eat\",\"eatTimer\":1.8833333333333355,\"bites\":1},\"mice\":{\"ok\":true,\"state\":{\"total\":4,\"hidden\":1,\"out\":3,\"peek\":1,\"run\":1,\"freeze\":1,\"gnaw\":0,\"groom\":0,\"flee\":0,\"return\":0,\"alert\":2,\"fleeing\":0,\"mood\":\"uneasy\"}},\"hunt\":{\"ok\":true,\"waited\":4.08,\"state\":\"pounce\"}}}"
+    }
+  ],
+  "screenshots": [
+    {
+      "mode": "lineup",
+      "file": "qa/entities-ghosts-lineup.png",
+      "title": "8 призраков",
+      "bytes": 413501,
+      "summary": {
+        "ghosts": 8,
+        "cat": null,
+        "miceOut": null,
+        "stage": {
+          "cat": null,
+          "eat": null,
+          "mice": null,
+          "hunt": null
+        }
+      }
+    },
+    {
+      "mode": "ghostsCloseup",
+      "file": "qa/entities-ghosts-closeup.png",
+      "title": "призраки крупным планом",
+      "bytes": 392128,
+      "summary": {
+        "ghosts": 4,
+        "cat": null,
+        "miceOut": null,
+        "stage": {
+          "cat": null,
+          "eat": null,
+          "mice": null,
+          "hunt": null
+        }
+      }
+    },
+    {
+      "mode": "cat",
+      "file": "qa/entities-cat.png",
+      "title": "Уголёк мурчит (поглаживание)",
+      "bytes": 236367,
+      "summary": {
+        "ghosts": 0,
+        "cat": "pet",
+        "miceOut": null,
+        "stage": {
+          "cat": {
+            "arrived": true,
+            "pet": {
+              "ok": true,
+              "firstTime": true,
+              "count": 1
+            },
+            "state": "pet",
+            "trust": 0.14
+          },
+          "eat": null,
+          "mice": null,
+          "hunt": null
+        }
+      }
+    },
+    {
+      "mode": "catEat",
+      "file": "qa/entities-cat-eat.png",
+      "title": "Уголёк ест сыр у миски",
+      "bytes": 247368,
+      "summary": {
+        "ghosts": 0,
+        "cat": "eat",
+        "miceOut": null,
+        "stage": {
+          "cat": {
+            "arrived": true,
+            "pet": {
+              "ok": true,
+              "firstTime": true,
+              "count": 1
+            },
+            "state": "pet",
+            "trust": 0.14
+          },
+          "eat": {
+            "state": "eat",
+            "eatTimer": 1.8833333333333355,
+            "bites": 1
+          },
+          "mice": null,
+          "hunt": null
+        }
+      }
+    },
+    {
+      "mode": "mice",
+      "file": "qa/entities-mice.png",
+      "title": "мыши из нор",
+      "bytes": 192788,
+      "summary": {
+        "ghosts": 0,
+        "cat": null,
+        "miceOut": 3,
+        "stage": {
+          "cat": {
+            "arrived": true,
+            "pet": {
+              "ok": true,
+              "firstTime": true,
+              "count": 1
+            },
+            "state": "pet",
+            "trust": 0.14
+          },
+          "eat": {
+            "state": "eat",
+            "eatTimer": 1.8833333333333355,
+            "bites": 1
+          },
+          "mice": {
+            "ok": true,
+            "state": {
+              "total": 4,
+              "hidden": 1,
+              "out": 3,
+              "peek": 1,
+              "run": 1,
+              "freeze": 1,
+              "gnaw": 0,
+              "groom": 0,
+              "flee": 0,
+              "return": 0,
+              "alert": 2,
+              "fleeing": 0,
+              "mood": "uneasy"
+            }
+          },
+          "hunt": null
+        }
+      }
+    },
+    {
+      "mode": "hunt",
+      "file": "qa/entities-hunt.png",
+      "title": "Уголёк в прыжке на мышь",
+      "bytes": 227943,
+      "summary": {
+        "ghosts": 0,
+        "cat": "pounce",
+        "miceOut": 1,
+        "stage": {
+          "cat": {
+            "arrived": true,
+            "pet": {
+              "ok": true,
+              "firstTime": true,
+              "count": 1
+            },
+            "state": "pet",
+            "trust": 0.14
+          },
+          "eat": {
+            "state": "eat",
+            "eatTimer": 1.8833333333333355,
+            "bites": 1
+          },
+          "mice": {
+            "ok": true,
+            "state": {
+              "total": 4,
+              "hidden": 1,
+              "out": 3,
+              "peek": 1,
+              "run": 1,
+              "freeze": 1,
+              "gnaw": 0,
+              "groom": 0,
+              "flee": 0,
+              "return": 0,
+              "alert": 2,
+              "fleeing": 0,
+              "mood": "uneasy"
+            }
+          },
+          "hunt": {
+            "ok": true,
+            "waited": 4.08,
+            "state": "pounce"
+          }
+        }
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "consoleWarnings": [
+    "[.WebGL-0x5b0c00623c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x5b0c00623c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x5b0c00623c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[ghosts] неизвестный id призрака: definitely-not-a-ghost",
+    "[.WebGL-0x5b0c00623c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "previewUrl": "file:///D:/repos/tempchat/miniGhost/qa/entities-preview.html"
+}

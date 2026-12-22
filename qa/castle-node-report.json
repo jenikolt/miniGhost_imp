@@ -1,0 +1,263 @@
+{
+  "checks": {
+    "noMergeWarnings": true,
+    "allMaterialsMerged": true,
+    "sixPointLights": true,
+    "noShadows": true,
+    "hallWarm": true,
+    "roomLightDistance": true,
+    "roomLightDecay": true,
+    "unlitRatio": true,
+    "setRoomLitSmooth": true,
+    "doorsClear": true,
+    "doorBlockers": [],
+    "routesClear": true,
+    "wallsCovered": true,
+    "floorsContinuous": true,
+    "noLeaks": true,
+    "api": true,
+    "hasFlamesAndGlows": true,
+    "updateSafe": true
+  },
+  "stats": {
+    "mergedByMaterial": {
+      "stoneFloor": 10,
+      "woodFloor": 4,
+      "stone": 9260,
+      "stoneLight": 7720,
+      "woodDark": 1598,
+      "woodLight": 546,
+      "brick": 262,
+      "rugBlue": 8,
+      "whiteTile": 70,
+      "wallStone": 860,
+      "wallStoneDark": 14,
+      "wallPlasterGreen": 244,
+      "wallPlaster": 246,
+      "mossStone": 516,
+      "glass": 212,
+      "metal": 13368,
+      "brass": 3604,
+      "wood": 1656,
+      "ink": 12,
+      "woodRed": 792,
+      "windowMoon": 26,
+      "stainedGlass": 2,
+      "candleWax": 1316,
+      "accentRed": 12
+    },
+    "totalTriangles": 42358,
+    "totalVertices": 127074,
+    "mergedMeshes": 24,
+    "buildMs": 122.3,
+    "missingMerged": [],
+    "lightKeys": [
+      "hall",
+      "library",
+      "dining",
+      "kitchen",
+      "chapel",
+      "orangery"
+    ],
+    "unlit": {
+      "hall": {
+        "i": 40.78,
+        "c": "#ffc57c"
+      },
+      "library": {
+        "i": 14.13,
+        "c": "#9db7d6"
+      },
+      "dining": {
+        "i": 14.22,
+        "c": "#a8b5cf"
+      },
+      "kitchen": {
+        "i": 15.15,
+        "c": "#b3aab2"
+      },
+      "chapel": {
+        "i": 17.03,
+        "c": "#7e9bd2"
+      },
+      "orangery": {
+        "i": 14.86,
+        "c": "#769fbb"
+      }
+    },
+    "lit": {
+      "hall": {
+        "i": 40.78,
+        "c": "#ffc57c"
+      },
+      "library": {
+        "i": 26.32,
+        "c": "#ffd28a"
+      },
+      "dining": {
+        "i": 26.55,
+        "c": "#ffbf76"
+      },
+      "kitchen": {
+        "i": 29.22,
+        "c": "#ff9e55"
+      },
+      "chapel": {
+        "i": 33.05,
+        "c": "#c9dcff"
+      },
+      "orangery": {
+        "i": 27.8,
+        "c": "#a9e4d6"
+      }
+    },
+    "unlitRatio": {
+      "hall": 1,
+      "library": 0.54,
+      "dining": 0.54,
+      "kitchen": 0.52,
+      "chapel": 0.52,
+      "orangery": 0.53
+    },
+    "smooth": {
+      "a": 14.76,
+      "b": 16.72,
+      "d": 26.14,
+      "e": 15.09,
+      "hallBefore": 37.77,
+      "hallAfter": 37.77
+    },
+    "colliders": 47,
+    "colliderTags": {
+      "wall:partition-north": 3,
+      "wall:partition-south": 3,
+      "wall:hall-west": 1,
+      "wall:hall-east": 2,
+      "wall:library-west": 1,
+      "wall:library-north": 1,
+      "wall:library-east": 1,
+      "wall:dining-west": 1,
+      "wall:dining-south": 1,
+      "wall:dining-east": 1,
+      "wall:kitchen-west": 1,
+      "wall:kitchen-south": 1,
+      "wall:kitchen-east": 1,
+      "wall:chapel-west": 1,
+      "wall:chapel-north": 1,
+      "wall:chapel-east": 1,
+      "column:orangery-pier": 6,
+      "wall:orangery-north": 1,
+      "wall:orangery-east": 1,
+      "wall:orangery-south": 1,
+      "column:chapel-respond": 5,
+      "column:hall-door": 8,
+      "column:hall-arch": 2,
+      "column:chapel-candelabrum": 2
+    },
+    "routes": {
+      "hall-library": true,
+      "hall-dining": true,
+      "hall-chapel": true,
+      "hall-kitchen": true,
+      "hall-orangery": true,
+      "orangery-fountain": true,
+      "orangery-candle": true,
+      "orangery-swing": true,
+      "hall-chest": true,
+      "hall-fireplace": true,
+      "chapel-altar": true
+    },
+    "uncoveredWallProbe": [],
+    "floorHits": [
+      {
+        "x": -7.2,
+        "z": -3.3,
+        "y": 0.033,
+        "mat": "merged:stoneLight"
+      },
+      {
+        "x": -6.4,
+        "z": -3.3,
+        "y": 0.033,
+        "mat": "merged:stoneLight"
+      },
+      {
+        "x": -8,
+        "z": -3.3,
+        "y": 0.033,
+        "mat": "merged:stoneLight"
+      },
+      {
+        "x": -7.2,
+        "z": 3.3,
+        "y": 0.033,
+        "mat": "merged:stoneLight"
+      },
+      {
+        "x": -6.4,
+        "z": 3.3,
+        "y": 0.033,
+        "mat": "merged:stoneLight"
+      },
+      {
+        "x": 7.2,
+        "z": -3.3,
+        "y": 0.033,
+        "mat": "merged:stoneLight"
+      },
+      {
+        "x": 7.8,
+        "z": -3.3,
+        "y": 0.033,
+        "mat": "merged:stoneLight"
+      },
+      {
+        "x": 7.2,
+        "z": 3.3,
+        "y": 0.033,
+        "mat": "merged:stoneLight"
+      },
+      {
+        "x": 10.6,
+        "z": 0,
+        "y": 0.006,
+        "mat": "merged:stone"
+      },
+      {
+        "x": 11,
+        "z": 0,
+        "y": 0.033,
+        "mat": "merged:stoneLight"
+      },
+      {
+        "x": 11.4,
+        "z": 0,
+        "y": 0,
+        "mat": "merged:stoneFloor"
+      },
+      {
+        "x": 11,
+        "z": 0.8,
+        "y": 0.033,
+        "mat": "merged:stoneLight"
+      },
+      {
+        "x": 11,
+        "z": -0.8,
+        "y": 0.033,
+        "mat": "merged:stoneLight"
+      }
+    ],
+    "rays": 7360,
+    "leakRays": 0,
+    "missSample": {},
+    "dynamic": {
+      "sprites": 92,
+      "flames": 47,
+      "children": 139
+    }
+  },
+  "warnings": [],
+  "leaks": [],
+  "ok": true
+}

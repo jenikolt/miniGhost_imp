@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>miniGhost · звуковая мастерская</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#0b1217; --panel:#122026; --panel2:#172b31; --line:#2b4344; --ink:#e8dcc2; --muted:#8ea59f; --amber:#d8a557; --amber2:#ffc477; --moon:#86b7c7; --red:#6b2e36; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: radial-gradient(1100px 600px at 50% -10%, #1a2e31 0%, var(--bg) 60%); color: var(--ink); font-family: Georgia, 'Times New Roman', serif; min-height: 100%; }
+  body { padding: 28px 24px 48px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  h1 { margin: 0; font-size: 30px; font-weight: 500; letter-spacing: .02em; }
+  h1 span { color: var(--amber2); font-style: italic; }
+  .sub { margin: 6px 0 0; color: var(--muted); font-size: 13px; font-family: 'Consolas', monospace; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: #0f1c21; border-radius: 999px; padding: 5px 11px; font: 12px 'Consolas', monospace; color: var(--muted); white-space: nowrap; }
+  .chip b { color: var(--ink); font-weight: 500; }
+  .chip.on b { color: var(--amber2); }
+  .top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 6px; }
+  button { font-family: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; font-size: 13px; transition: background .15s, border-color .15s, transform .08s; }
+  button:hover { background: var(--panel2); border-color: #496a68; }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: linear-gradient(180deg, #d8a557, #a97933); color: #1c1305; border-color: #e8bd77; font-weight: 700; font-size: 15px; padding: 11px 20px; letter-spacing: .02em; }
+  button.primary:hover { background: linear-gradient(180deg, #ffc477, #c28d42); }
+  button.sound { text-align: left; padding: 8px 12px; min-height: 44px; }
+  button.sound small { display: block; color: var(--muted); font: 11px 'Consolas', monospace; margin-top: 2px; }
+  button.sound.flash { background: #3a2f17; border-color: var(--amber); }
+  button.sound.miss small { color: #e08b7a; }
+  button.zone.active { background: #233c3c; border-color: var(--amber); color: var(--amber2); }
+  label.toggle { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); cursor: pointer; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; background: var(--panel); }
+  label.toggle input { accent-color: var(--amber); }
+  input[type=range] { accent-color: var(--amber); width: 150px; }
+  .layout { display: grid; grid-template-columns: 1fr 280px; gap: 22px; margin-top: 20px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  .card { background: rgba(18,32,38,.86); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 16px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 10px; font-size: 15px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
+  .zones { display: flex; flex-wrap: wrap; gap: 7px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+  .log { font: 12px/1.55 'Consolas', monospace; color: var(--muted); max-height: 330px; overflow: hidden; }
+  .log div { border-bottom: 1px dashed #213638; padding: 4px 0; }
+  .log b { color: var(--ink); font-weight: 500; }
+  .log .bad { color: #e08b7a; }
+  .hint { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 8px 0 0; }
+  .hint code { color: var(--moon); }
+  .meter { height: 8px; border-radius: 4px; background: #0d191d; border: 1px solid var(--line); overflow: hidden; margin-top: 8px; }
+  .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--moon), var(--amber2)); transition: width .15s linear; }
+  footer { margin-top: 22px; color: #627b77; font-size: 12px; font-family: 'Consolas', monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>miniGhost · <span>звуковая мастерская</span></h1>
+      <p class="sub">процедурный Web Audio · без файлов · qa/audio-preview.html</p>
+    </div>
+    <div class="chips" id="chips">
+      <span class="chip" id="st-context">контекст: <b>—</b></span>
+      <span class="chip" id="st-snd">звук: <b>—</b></span>
+      <span class="chip" id="st-mus">музыка: <b>—</b></span>
+      <span class="chip" id="st-zone">комната: <b>—</b></span>
+      <span class="chip" id="st-voices">голоса: <b>—</b></span>
+    </div>
+  </header>
+
+  <div class="top">
+    <button id="unlock" class="primary">Включить звук</button>
+    <label class="toggle"><input type="checkbox" id="cb-sound" checked> Звук</label>
+    <label class="toggle"><input type="checkbox" id="cb-music" checked> Музыка</label>
+    <label class="toggle">Мастер <input type="range" id="master" min="0" max="1" step="0.01" value="0.8"></label>
+    <button id="btn-suspend">suspend</button>
+    <button id="btn-resume">resume</button>
+    <button id="btn-dispose">dispose</button>
+  </div>
+  <p class="hint" id="hint">Нажмите «Включить звук» (жест пользователя создаст AudioContext). Без этого <code>play()</code> тихо возвращает false. Страница работает через локальный сервер: <code>node qa/audio-test.mjs</code>.</p>
+
+  <div class="layout">
+    <main>
+      <section class="card">
+        <h2>Эмбиент комнаты</h2>
+        <div class="zones" id="zones"></div>
+        <div class="meter" title="число активных голосов"><i id="meter"></i></div>
+      </section>
+      <section class="card">
+        <h2>Звуки</h2>
+        <div id="sounds"></div>
+      </section>
+    </main>
+    <aside>
+      <section class="card">
+        <h2>Журнал</h2>
+        <div class="log" id="log"></div>
+      </section>
+      <section class="card">
+        <h2>Подсказки</h2>
+        <p class="hint">шаги — <code>play('stepStone')</code>, <code>stepWood</code>, <code>stepCarpet</code>.<br>
+        призрак — <code>update(dt, time, { ghost: 0.8 })</code>.<br>
+        <code>play('bell', { strong: true })</code> — сильный удар.<br>
+        <code>play('clockTick', { tock: true })</code> — «ток».<br>
+        выключите «Музыка» — пэд и вальс умолкнут, звуки останутся.</p>
+      </section>
+    </aside>
+  </div>
+  <footer>miniGhost · qa/audio-preview.html · звук синтезируется на лету; никаких сетевых запросов</footer>
+</div>
+
+<script type="module">
+import { CastleAudio } from '../js/core/audio.js';
+
+const audio = new CastleAudio();
+window.CastleAudio = CastleAudio;
+window.audio = audio;
+
+const ZONES = [
+  ['hall', 'Галерея'], ['library', 'Библиотека'], ['dining', 'Трапезная'],
+  ['kitchen', 'Кухня'], ['chapel', 'Часовня'], ['orangery', 'Зимний сад'],
+];
+const GROUPS = [
+  ['Интерфейс', [['uiClick', 'Щелчок'], ['uiOpen', 'Открыть'], ['uiClose', 'Закрыть'], ['notePickup', 'Записка'], ['chime', 'Отклик-колокольчик'], ['deny', 'Отказ'], ['unlock', 'Замок открыт']]],
+  ['Шаги', [['stepStone', 'Камень'], ['stepWood', 'Дерево'], ['stepCarpet', 'Ковёр']]],
+  ['Огонь и часы', [['candleLight', 'Свеча зажглась'], ['candleFlare', 'Вспышка свечи'], ['fireStoke', 'Камин: дрова'], ['clockTick', 'Тик часов']]],
+  ['Книги и вещи', [['bookOpen', 'Книга'], ['pageTurn', 'Страница'], ['globeSpin', 'Глобус'], ['ladderCreak', 'Стремянка'], ['chestOpen', 'Сундук']]],
+  ['Музыка', [['musicBox', 'Шкатулка · вальс'], ['organ', 'Орган · аккорды'], ['bellSmall', 'Малый колокол'], ['bell', 'Полночный колокол'], ['ending', 'Финал']]],
+  ['Кот и мыши', [['catMeow', 'Мяу'], ['catPurr', 'Мурчание'], ['catPounce', 'Прыжок'], ['mouseSqueak', 'Писк мыши'], ['cheeseTake', 'Сыр'], ['bowlPlace', 'Миска'], ['cauldronStir', 'Котёл']]],
+  ['Сад и призраки', [['fountainStart', 'Фонтан'], ['swingCreak', 'Качели'], ['ghostAppear', 'Призрак: появление'], ['ghostWhisper', 'Шёпот'], ['ghostVanish', 'Исчезновение']]],
+];
+const NAMES = GROUPS.flatMap(function (g) { return g[1].map(function (x) { return x[0]; }); });
+
+const $ = function (id) { return document.getElementById(id); };
+const logEl = $('log');
+function log(text, bad) {
+  const d = document.createElement('div');
+  if (bad) d.className = 'bad';
+  d.textContent = new Date().toLocaleTimeString('ru-RU', { hour12: false }) + '  ' + text;
+  logEl.prepend(d);
+  while (logEl.children.length > 14) logEl.lastChild.remove();
+}
+
+// Комнаты
+const zonesEl = $('zones');
+ZONES.forEach(function (z) {
+  const b = document.createElement('button');
+  b.className = 'zone' + (z[0] === audio.zone ? ' active' : '');
+  b.dataset.zone = z[0];
+  b.textContent = z[1];
+  b.addEventListener('click', function () {
+    audio.setZone(z[0]);
+    document.querySelectorAll('.zone').forEach(function (x) { x.classList.toggle('active', x.dataset.zone === z[0]); });
+    log('setZone(' + z[0] + ')');
+  });
+  zonesEl.appendChild(b);
+});
+
+// Звуки
+const soundsEl = $('sounds');
+GROUPS.forEach(function (g) {
+  const h = document.createElement('p');
+  h.className = 'sub';
+  h.style.margin = '14px 0 6px';
+  h.textContent = g[0];
+  soundsEl.appendChild(h);
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  g[1].forEach(function (it) {
+    const b = document.createElement('button');
+    b.className = 'sound';
+    b.dataset.sound = it[0];
+    b.innerHTML = it[1] + '<small>' + it[0] + '</small>';
+    b.addEventListener('click', function () {
+      const ok = audio.play(it[0]);
+      b.classList.add('flash');
+      if (!ok) b.classList.add('miss');
+      setTimeout(function () { b.classList.remove('flash', 'miss'); }, 180);
+      log('play("' + it[0] + '") → ' + ok, !ok);
+    });
+    grid.appendChild(b);
+  });
+  soundsEl.appendChild(grid);
+});
+
+// Кнопки состояния
+$('unlock').addEventListener('click', async function () {
+  const btn = $('unlock');
+  btn.disabled = true;
+  const t0 = performance.now();
+  let ok = false;
+  try { ok = await audio.unlock(); } catch (e) { ok = false; }
+  const ms = Math.round(performance.now() - t0);
+  btn.disabled = false;
+  btn.textContent = ok ? 'Звук включён' : 'Звук недоступен';
+  $('hint').textContent = ok
+    ? 'AudioContext запущен за ' + ms + ' мс. Теперь играйте звуки и переключайте комнаты.'
+    : 'AudioContext не запустился. Проверьте автозапуск / жест пользователя.';
+  log('unlock() → ' + ok + ' (' + ms + ' мс)', !ok);
+  window.__lastContext = audio._ctx || null;
+});
+$('cb-sound').addEventListener('change', function (e) { audio.setEnabled(e.target.checked); log('setEnabled(' + e.target.checked + ')'); });
+$('cb-music').addEventListener('change', function (e) { audio.setMusicEnabled(e.target.checked); log('setMusicEnabled(' + e.target.checked + ')'); });
+$('master').addEventListener('input', function (e) { audio.setMaster(Number(e.target.value)); });
+$('btn-suspend').addEventListener('click', async function () { await audio.suspend(); log('suspend()'); });
+$('btn-resume').addEventListener('click', async function () { await audio.resume(); log('resume()'); });
+$('btn-dispose').addEventListener('click', function () { audio.dispose(); log('dispose()'); });
+
+// Статус
+function paint() {
+  const i = audio.info;
+  $('st-context').innerHTML = 'контекст: <b>' + i.context + '</b>';
+  $('st-context').className = 'chip' + (i.ready ? ' on' : '');
+  $('st-snd').innerHTML = 'звук: <b>' + (i.enabled ? 'вкл' : 'выкл') + '</b>';
+  $('st-snd').className = 'chip' + (i.enabled ? ' on' : '');
+  $('st-mus').innerHTML = 'музыка: <b>' + (i.music ? 'вкл' : 'выкл') + '</b>';
+  $('st-mus').className = 'chip' + (i.music ? ' on' : '');
+  $('st-zone').innerHTML = 'комната: <b>' + i.zone + '</b>';
+  $('st-voices').innerHTML = 'голоса: <b>' + i.voices + ' / ' + i.musicVoices + '</b>';
+  $('meter').style.width = Math.min(100, Math.round((i.voices + i.musicVoices) / 56 * 100)) + '%';
+}
+setInterval(paint, 120);
+paint();
+log('модуль загружен; имён звуков: ' + NAMES.length);
+
+window.__audioPreview = {
+  audio: audio, CastleAudio: CastleAudio, names: NAMES, zones: ZONES.map(function (z) { return z[0]; }),
+  play: function (n, o) { return audio.play(n, o); },
+  ready: true,
+};
+</script>
+</body>
+</html>
