@@ -142,7 +142,8 @@ export class QuestSystem {
     const vis = this.game.visibility ? this.game.visibility.visible : null;
     for (const r of g._ghosts) {
       const q = r.resident && QUESTS[r.id];
-      if (!q) continue;
+      // Кукла у персонажа одна: гость не должен унаследовать скрытость жителя.
+      if (!q) { r.group.visible = true; continue; }
       if (vis) r.group.visible = this.game.mode === 'cinematic' || vis.has(q.room);
       if (this.game.mode === 'play' && this.game.currentRoom === q.room) this.game.state.seeGhost(r.id);
       if (g.headPosition && g.headPosition(r.id, _head)) {

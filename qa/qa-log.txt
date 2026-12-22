@@ -1,4 +1,4 @@
-miniGhost · QA  2026-12-22T15:20:17.842Z
+miniGhost · QA  2026-12-22T15:23:42.011Z
 Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe | headless GPU, если доступен | 16 CPU cores
 
 === 1. index.html по file:// — загрузка, титул, справка ===
@@ -15,7 +15,7 @@ Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe | headless GPU, е
   shot  02-help.png
   ok    Esc закрывает справку и возвращает титул
   ok    Кнопка «Начать дозор» запускает игру: HUD, режим play, титул скрыт
-  ok    Web Audio разблокирован жестом: контекст running  [{"context":"running","ready":true,"enabled":true,"music":true,"zone":"hall","master":0.8,"voices":2,"musicVoices":0,"disposed":false,"samples":19,"samplesTotal":150,"samplesFailed":0,"theme":"gallery","emitters":["hallFire","diningFire"]}]
+  ok    Web Audio разблокирован жестом: контекст running  [{"context":"running","ready":true,"enabled":true,"music":true,"zone":"hall","master":0.8,"voices":2,"musicVoices":0,"disposed":false,"samples":17,"samplesTotal":150,"samplesFailed":0,"theme":"gallery","emitters":["hallFire","diningFire"]}]
   ok    После старта курсор не захвачен (автотест, обзор перетаскиванием)
   ok    Старт: комната «Главная галерея», 5 свечей не горят, цель на месте
   shot  03-hall-intro.png
@@ -60,13 +60,13 @@ Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe | headless GPU, е
   shot  09-note-invitation.png
   ok    Кусок сыра взят со стола; hotspot исчезает из прицела  [◇Кусок сыра у вас. Угольку он понравится больше, чем мышам.]
   ok    Миска Уголька: подсказка меняется на «Положить сыр»  [Положить сыр в миску Уголька]
-  ok    Сыр положен в миску; Уголёк отправляется к ней  [cat=toBowl@9.31,7.47]
+  ok    Сыр положен в миску; Уголёк отправляется к ней  [cat=toBowl@8.95,6.89]
   shot  10-cat-arrives.png
   shot  11-cat-fed.png
-  ok    Уголёк доедает сыр из миски: событие fed, флаг catFed, доверие  [states: toBowl@9.0,7.1 → eat@6.4,4.4 → eat@6.4,4.4 | cat=follow]
+  ok    Уголёк доедает сыр из миски: событие fed, флаг catFed, доверие  [states: toBowl@8.6,6.5 → eat@6.3,4.3 → eat@6.3,4.3 | cat=follow]
   ok    После угощения Уголёк следует за игроком (follow, mood content)  [{"text":"Следует за вами","mood":"content"}]
-  ok    Мыши замечены и попали в журнал (флаги/счётчики)  [miceSeen=4, maxOut=4, flag=true]
-  ok    Кот наводится прицелом: подсказка «Погладить Уголька»  [{"ok":true,"prompt":"Погладить Уголька","at":[6.36,5.41],"cat":{"x":6.36,"z":4.36,"state":"follow","hud":{"text":"Следует за вами","mood":"content"}}}]
+  ok    Мыши замечены и попали в журнал (флаги/счётчики)  [miceSeen=4, maxOut=3, flag=true]
+  ok    Кот наводится прицелом: подсказка «Погладить Уголька»  [{"ok":true,"prompt":"Погладить Уголька","at":[6.38,5.35],"cat":{"x":6.38,"z":4.3,"state":"follow","hud":{"text":"Следует за вами","mood":"content"}}}]
   ok    Поглаживание: счётчик, мурчание, кот в состоянии pet  [pets=1, cat=pet, toast=✎Уголёк занесён в журнал · раздел «Обитатели».]
   shot  12-cat-pet.png
   ok    Котёл: «Рецепт от тоски», Старый повар и помешивание  [Рецепт от тоски / ghosts=keykeeper,scribe,lady,cook,organist,gardener]
@@ -178,16 +178,16 @@ Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe | headless GPU, е
   ok    Standalone: записки и модальное окно работают  [noteOpen=true]
 
 === 11. Реальная производительность и нагрузка CPU (headless Chrome, 1440×900) ===
-  CPU (весь хост, 16 ядер): титул 12.2% (1.96 ядра), игра 16.2% (2.61 ядра)
+  CPU (весь хост, 16 ядер): титул 24.3% (3.9 ядра), игра 23.7% (3.82 ядра)
   Рендерер: ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)
-  Игра: 55 кадров/с (реально отрисовано), движок 55 fps / 18.2 мс, буфер 576x360, вызовов 749, треугольников 332016, комнат в кадре: hall+orangery
-  Main-thread: task 0.3 мс/с, script 0.3 мс/с, layout 0 мс/с, JS heap 50.4 МБ
-  ok    Реальный темп кадров играбелен: ≥ 30 кадров/с (GPU)  [55 fps, буфер 576x360, ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct]
+  Игра: 54.6 кадров/с (реально отрисовано), движок 55 fps / 18.2 мс, буфер 576x360, вызовов 749, треугольников 332016, комнат в кадре: hall+orangery
+  Main-thread: task 0.4 мс/с, script 0.3 мс/с, layout 0 мс/с, JS heap 41.6 МБ
+  ok    Реальный темп кадров играбелен: ≥ 30 кадров/с (GPU)  [54.6 fps, буфер 576x360, ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct]
   ok    Авто-качество удерживает внутренний буфер ≤ 360p при нагрузке  [576x360 (autoIndex=0)]
-  ok    Основной поток браузера не перегружен: task < 550 мс/с, script < 300 мс/с  [task 0.3, script 0.3]
-  ok    Нагрузка на CPU умеренная для текущего рендера (не более 85% всех ядер)  [16.2% хоста, 2.61 ядра]
-  ok    Память JS в норме (< 220 МБ)  [50.4 МБ]
-  ok    Звуковой движок не копит голоса (< 28 sfx)  [voices=2]
+  ok    Основной поток браузера не перегружен: task < 550 мс/с, script < 300 мс/с  [task 0.4, script 0.3]
+  ok    Нагрузка на CPU умеренная для текущего рендера (не более 85% всех ядер)  [23.7% хоста, 3.82 ядра]
+  ok    Память JS в норме (< 220 МБ)  [41.6 МБ]
+  ok    Звуковой движок не копит голоса (< 28 sfx)  [voices=3]
 
 === 12. Титульный экран на 1280×720 и 390×844 ===
   ok    1280×720: титул без горизонтальной прокрутки, кнопка старта в кадре  [{"x":86,"y":433,"w":276,"h":65,"right":362,"bottom":498}]

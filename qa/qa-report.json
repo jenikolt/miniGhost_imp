@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-22T15:20:17.664Z",
+  "startedAt": "2026-12-22T15:23:41.822Z",
   "tool": "tools/qa.mjs",
   "node": "v24.20.0",
   "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -64,7 +64,7 @@
     {
       "name": "Web Audio разблокирован жестом: контекст running",
       "ok": true,
-      "detail": "{\"context\":\"running\",\"ready\":true,\"enabled\":true,\"music\":true,\"zone\":\"hall\",\"master\":0.8,\"voices\":2,\"musicVoices\":0,\"disposed\":false,\"samples\":19,\"samplesTotal\":150,\"samplesFailed\":0,\"theme\":\"gallery\",\"emitters\":[\"hallFire\",\"diningFire\"]}"
+      "detail": "{\"context\":\"running\",\"ready\":true,\"enabled\":true,\"music\":true,\"zone\":\"hall\",\"master\":0.8,\"voices\":2,\"musicVoices\":0,\"disposed\":false,\"samples\":17,\"samplesTotal\":150,\"samplesFailed\":0,\"theme\":\"gallery\",\"emitters\":[\"hallFire\",\"diningFire\"]}"
     },
     {
       "name": "После старта курсор не захвачен (автотест, обзор перетаскиванием)",
@@ -224,12 +224,12 @@
     {
       "name": "Сыр положен в миску; Уголёк отправляется к ней",
       "ok": true,
-      "detail": "cat=toBowl@9.31,7.47"
+      "detail": "cat=toBowl@8.95,6.89"
     },
     {
       "name": "Уголёк доедает сыр из миски: событие fed, флаг catFed, доверие",
       "ok": true,
-      "detail": "states: toBowl@9.0,7.1 → eat@6.4,4.4 → eat@6.4,4.4 | cat=follow"
+      "detail": "states: toBowl@8.6,6.5 → eat@6.3,4.3 → eat@6.3,4.3 | cat=follow"
     },
     {
       "name": "После угощения Уголёк следует за игроком (follow, mood content)",
@@ -239,12 +239,12 @@
     {
       "name": "Мыши замечены и попали в журнал (флаги/счётчики)",
       "ok": true,
-      "detail": "miceSeen=4, maxOut=4, flag=true"
+      "detail": "miceSeen=4, maxOut=3, flag=true"
     },
     {
       "name": "Кот наводится прицелом: подсказка «Погладить Уголька»",
       "ok": true,
-      "detail": "{\"ok\":true,\"prompt\":\"Погладить Уголька\",\"at\":[6.36,5.41],\"cat\":{\"x\":6.36,\"z\":4.36,\"state\":\"follow\",\"hud\":{\"text\":\"Следует за вами\",\"mood\":\"content\"}}}"
+      "detail": "{\"ok\":true,\"prompt\":\"Погладить Уголька\",\"at\":[6.38,5.35],\"cat\":{\"x\":6.38,\"z\":4.3,\"state\":\"follow\",\"hud\":{\"text\":\"Следует за вами\",\"mood\":\"content\"}}}"
     },
     {
       "name": "Поглаживание: счётчик, мурчание, кот в состоянии pet",
@@ -564,7 +564,7 @@
     {
       "name": "Реальный темп кадров играбелен: ≥ 30 кадров/с (GPU)",
       "ok": true,
-      "detail": "55 fps, буфер 576x360, ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct"
+      "detail": "54.6 fps, буфер 576x360, ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct"
     },
     {
       "name": "Авто-качество удерживает внутренний буфер ≤ 360p при нагрузке",
@@ -574,22 +574,22 @@
     {
       "name": "Основной поток браузера не перегружен: task < 550 мс/с, script < 300 мс/с",
       "ok": true,
-      "detail": "task 0.3, script 0.3"
+      "detail": "task 0.4, script 0.3"
     },
     {
       "name": "Нагрузка на CPU умеренная для текущего рендера (не более 85% всех ядер)",
       "ok": true,
-      "detail": "16.2% хоста, 2.61 ядра"
+      "detail": "23.7% хоста, 3.82 ядра"
     },
     {
       "name": "Память JS в норме (< 220 МБ)",
       "ok": true,
-      "detail": "50.4 МБ"
+      "detail": "41.6 МБ"
     },
     {
       "name": "Звуковой движок не копит голоса (< 28 sfx)",
       "ok": true,
-      "detail": "voices=2"
+      "detail": "voices=3"
     },
     {
       "name": "1280×720: титул без горизонтальной прокрутки, кнопка старта в кадре",
@@ -1220,14 +1220,14 @@
     "cat": {
       "fed": true,
       "journey": [
-        "toBowl@9.0,7.1",
-        "eat@6.4,4.4",
-        "eat@6.4,4.4"
+        "toBowl@8.6,6.5",
+        "eat@6.3,4.3",
+        "eat@6.3,4.3"
       ],
-      "observedMiceOut": 4,
+      "observedMiceOut": 3,
       "cat": {
-        "x": 6.36,
-        "z": 4.36,
+        "x": 6.38,
+        "z": 4.3,
         "state": "follow",
         "hud": {
           "text": "Следует за вами",
@@ -1280,10 +1280,11 @@
         "ghostAutoSeen": false
       },
       "interactions": 23,
-      "encounters": 249
+      "encounters": 241
     },
     "ghost_wanderer": {
       "ok": true,
+      "shown": true,
       "room": "hall",
       "active": [
         "wanderer"
@@ -1292,6 +1293,7 @@
     },
     "ghost_scribe": {
       "ok": true,
+      "shown": true,
       "room": "library",
       "active": [
         "scribe"
@@ -1300,6 +1302,7 @@
     },
     "ghost_lady": {
       "ok": true,
+      "shown": true,
       "room": "dining",
       "active": [
         "lady"
@@ -1308,6 +1311,7 @@
     },
     "ghost_cook": {
       "ok": true,
+      "shown": true,
       "room": "kitchen",
       "active": [
         "cook"
@@ -1316,6 +1320,7 @@
     },
     "ghost_organist": {
       "ok": true,
+      "shown": true,
       "room": "chapel",
       "active": [
         "organist"
@@ -1324,6 +1329,7 @@
     },
     "ghost_gardener": {
       "ok": true,
+      "shown": true,
       "room": "orangery",
       "active": [
         "gardener"
@@ -1332,6 +1338,7 @@
     },
     "ghost_dancer": {
       "ok": true,
+      "shown": true,
       "room": "dining",
       "active": [
         "dancer"
@@ -1340,6 +1347,7 @@
     },
     "ghost_child": {
       "ok": true,
+      "shown": true,
       "room": "orangery",
       "active": [
         "child"
@@ -1350,7 +1358,7 @@
       "state": {
         "version": 2,
         "started": false,
-        "createdAt": 1797952855913,
+        "createdAt": 1797953061123,
         "savedAt": 0,
         "elapsed": 0,
         "room": "hall",
@@ -1427,8 +1435,8 @@
         "qualityLabel": "Авто",
         "width": 576,
         "height": 360,
-        "calls": 740,
-        "triangles": 336170,
+        "calls": 608,
+        "triangles": 217010,
         "fps": 60,
         "frameMs": 16.7,
         "autoIndex": 0,
@@ -1459,7 +1467,7 @@
           "voices": 18,
           "musicVoices": 0,
           "disposed": false,
-          "samples": 76,
+          "samples": 74,
           "samplesTotal": 150,
           "samplesFailed": 0,
           "theme": "gallery",
@@ -1469,7 +1477,7 @@
         },
         "world": {
           "draws": 16,
-          "buildMs": 310
+          "buildMs": 305
         },
         "heroes": [
           "armor",
@@ -1634,7 +1642,7 @@
           "ghosts": [],
           "cat": {
             "x": 6.25,
-            "z": 5.38
+            "z": 5.39
           },
           "miceOut": 0
         },
@@ -1653,10 +1661,10 @@
           "qualityLabel": "Авто",
           "width": 576,
           "height": 360,
-          "calls": 564,
-          "triangles": 211974,
-          "fps": 55,
-          "frameMs": 18.3,
+          "calls": 691,
+          "triangles": 330298,
+          "fps": 54,
+          "frameMs": 18.5,
           "autoIndex": 0,
           "gl": {
             "webgl2": true,
@@ -1671,9 +1679,9 @@
       "state": {
         "version": 2,
         "started": true,
-        "createdAt": 1797952860317,
-        "savedAt": 1797952861312,
-        "elapsed": 1.007399999999255,
+        "createdAt": 1797953065616,
+        "savedAt": 1797953066594,
+        "elapsed": 1.0206999999977648,
         "room": "library",
         "visited": {
           "hall": true,
@@ -1758,14 +1766,14 @@
     "fpsGate": 30,
     "title": {
       "wallSec": 1.6,
-      "cpuPctHost": 12.2,
-      "busyCores": 1.96,
+      "cpuPctHost": 24.3,
+      "busyCores": 3.9,
       "taskMsPerSec": 0
     },
     "play": {
       "wallSec": 3.51,
-      "frames": 193,
-      "rafFps": 55,
+      "frames": 192,
+      "rafFps": 54.6,
       "engineFps": 55,
       "engineFrameMs": 18.2,
       "qualityMode": "auto",
@@ -1773,18 +1781,18 @@
       "autoIndex": 0,
       "calls": 749,
       "triangles": 332016,
-      "cpuPctHost": 16.2,
-      "busyCores": 2.61,
+      "cpuPctHost": 23.7,
+      "busyCores": 3.82,
       "cores": 16,
-      "taskMsPerSec": 0.3,
+      "taskMsPerSec": 0.4,
       "scriptMsPerSec": 0.3,
       "layoutMsPerSec": 0,
-      "jsHeapMB": 50.4,
-      "audioVoices": 2
+      "jsHeapMB": 41.6,
+      "audioVoices": 3
     },
     "note": "Headless Chrome с аппаратным GPU (ANGLE). Замеры короткие (1.6 с титул, 3.5 с игра), браузер закрывается сразу после."
   },
-  "finishedAt": "2026-12-22T15:21:13.839Z",
+  "finishedAt": "2026-12-22T15:24:39.287Z",
   "total": 122,
   "passed": 122,
   "failed": 0,

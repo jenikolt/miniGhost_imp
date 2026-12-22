@@ -539,10 +539,10 @@ async function runMain() {
       const ok = g.ghosts.spawn(id, { x: gx, z: gz, duration: 60, facePlayer: true });
       a.advance(1.15, { render: true });
       g.hud.clearTransient();
-      return { ok, room: a.info().currentRoom, active: a.activeGhosts(), strength: a.info().ghostStrength };
+      return { ok, shown: g.ghosts._ghosts.some((q) => q.id === id && q.group.visible), room: a.info().currentRoom, active: a.activeGhosts(), strength: a.info().ghostStrength };
     }, [id, px, pz, target, gx, gz]);
     report.targets['ghost_' + id] = res;
-    check('Призрак «' + id + '» отрисован в сцене (' + room + ')', res.ok && res.active.includes(id), 'strength=' + res.strength);
+    check('Призрак «' + id + '» отрисован в сцене (' + room + ')', res.ok && res.shown && res.active.includes(id), 'strength=' + res.strength);
     await shot(page, 'ghost-' + id);
   }
   await A.clearGhosts(page); await A.clear(page);
