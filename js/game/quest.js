@@ -70,7 +70,7 @@ export class QuestSystem {
     for (const id of ITEM_ORDER) {
       const d = ITEMS[id];
       this.hotspots.push({
-        id: 'item-' + id, room: d.room, verb: 'Взять', label: d.prompt, point: [d.pos[0], d.pos[1] + 0.12, d.pos[2]], range: 2.85,
+        id: 'item-' + id, room: d.room, verb: 'Взять', label: d.prompt, point: [d.pos[0], d.pos[1] + 0.12, d.pos[2]], range: 2.85, bias: 0.05,
         available: (s) => !s.items[id], onUse: () => this.takeItem(id),
       });
     }
@@ -307,6 +307,7 @@ export class QuestSystem {
     const g = this.game;
     for (const id of ITEM_ORDER) {
       const it = this.items[id];
+      it.root.visible = !this.data.items[id] && (!g.visibility || g.visibility.visible.has(it.def.room));
       if (!it.root.visible) continue;
       it.body.rotation.y = time * 0.5;
       it.glow.material.opacity = 0.26 + 0.12 * Math.sin(time * 2.3 + it.def.pos[0]);

@@ -282,7 +282,7 @@ export class Player {
       const dot = (dx * _fwd.x + dy * _fwd.y + dz * _fwd.z) / dist;
       const minDot = dist < 1.4 ? 0.78 : 0.885;
       if (dot < minDot) continue;
-      const score = (1 - dot) * 3.2 + dist * 0.085;
+      const score = (1 - dot) * 3.2 + dist * 0.085 - (h.bias || 0);
       if (score < bestScore) {
         bestScore = score;
         best = { type: 'hotspot', id: h.id, hotspot: h, distance: dist, score };
