@@ -63,7 +63,7 @@ export const GHOST_ORDER = ['scribe', 'lady', 'cook', 'organist', 'gardener', 'd
 // Ось X направлена на восток, Z — на юг. Точка входа игрока — в западной части галереи.
 export const ROOMS = {
   hall: {
-    id: 'hall', index: 0, numeral: '0', name: 'Главная галерея', shortName: 'Галерея',
+    id: 'hall', index: 0, numeral: '✦', name: 'Главная галерея', shortName: 'Галерея',
     kind: 'hall', mapCode: 'HALL', mapOrder: 0,
     bounds: { minX: -11.0, maxX: 11.0, minZ: -3.3, maxZ: 3.3 },
     tagline: 'Сердце замка. Здесь останавливается время.',

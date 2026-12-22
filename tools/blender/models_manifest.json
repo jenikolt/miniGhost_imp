@@ -1,0 +1,733 @@
+{
+  "schema": "minighost.models.manifest.v1",
+  "generatedAt": "2026-12-22T12:56:28.728Z",
+  "order": [
+    "armor",
+    "gargoyle",
+    "bust",
+    "owl",
+    "raven"
+  ],
+  "totals": {
+    "models": 5,
+    "glbBytes": 546080,
+    "glbKiB": 533.3,
+    "triangles": 6468,
+    "maxTriangles": 1454,
+    "maxTrianglesAllowed": 1500,
+    "textures": 0,
+    "animations": 0
+  },
+  "axes": {
+    "unit": "metre",
+    "up": "+Y",
+    "forward": "+Z",
+    "origin": "centre of base at ground level (y=0)"
+  },
+  "integration": {
+    "loader": "gzip-base64 in HTML data block → DecompressionStream(\"gzip\") → ArrayBuffer → GLTFLoader.parse(buffer, \"\", onLoad, onError)",
+    "note": "js/art/models.js is owned by the lead (compact loader); this manifest is metadata only and contains no base64."
+  },
+  "models": {
+    "armor": {
+      "id": "armor",
+      "title": "Дозорный",
+      "role": "Пустой доспех-страж",
+      "description": "Полный готический доспех без тела: глухой шлем с угольками в смотровой щели, наплечники с гребнями, руки на рукояти воткнутого в пол двуручника, рваный багровый плащ и табард.",
+      "file": "assets/models/armor.glb",
+      "bytes": 122932,
+      "triangles": 1448,
+      "vertices": 4344,
+      "drawCalls": 12,
+      "bounds": {
+        "min": [
+          -0.473,
+          0,
+          -0.332
+        ],
+        "max": [
+          0.473,
+          1.95,
+          0.332
+        ],
+        "size": [
+          0.947,
+          1.95,
+          0.664
+        ],
+        "center": [
+          0,
+          0.975,
+          0
+        ]
+      },
+      "height": 1.95,
+      "width": 0.947,
+      "depth": 0.664,
+      "origin": "центр основания на уровне пола (y = 0)",
+      "up": "+Y",
+      "forward": "+Z",
+      "units": "m",
+      "materials": [
+        {
+          "name": "armor_blood_gem",
+          "hex": "#8f1f2b",
+          "metallic": 0.2,
+          "roughness": 0.25,
+          "doubleSided": true,
+          "emissionHex": "#6a1018",
+          "emissiveStrength": 1
+        },
+        {
+          "name": "armor_brass",
+          "hex": "#b88c4c",
+          "metallic": 0.9,
+          "roughness": 0.34,
+          "doubleSided": true
+        },
+        {
+          "name": "armor_brass_dark",
+          "hex": "#7b5d34",
+          "metallic": 0.85,
+          "roughness": 0.46,
+          "doubleSided": true
+        },
+        {
+          "name": "armor_crimson",
+          "hex": "#6d2029",
+          "metallic": 0,
+          "roughness": 0.9,
+          "doubleSided": true
+        },
+        {
+          "name": "armor_crimson_dark",
+          "hex": "#43161d",
+          "metallic": 0,
+          "roughness": 0.95,
+          "doubleSided": true
+        },
+        {
+          "name": "armor_ember",
+          "hex": "#ffd08a",
+          "metallic": 0,
+          "roughness": 0.4,
+          "doubleSided": true,
+          "emissionHex": "#ff8c2e",
+          "emissiveStrength": 3
+        },
+        {
+          "name": "armor_iron",
+          "hex": "#4d5560",
+          "metallic": 0.85,
+          "roughness": 0.42,
+          "doubleSided": true
+        },
+        {
+          "name": "armor_iron_dark",
+          "hex": "#2b3038",
+          "metallic": 0.78,
+          "roughness": 0.5,
+          "doubleSided": true
+        },
+        {
+          "name": "armor_iron_light",
+          "hex": "#747d89",
+          "metallic": 0.82,
+          "roughness": 0.36,
+          "doubleSided": true
+        },
+        {
+          "name": "armor_leather",
+          "hex": "#4d3124",
+          "metallic": 0,
+          "roughness": 0.8,
+          "doubleSided": true
+        },
+        {
+          "name": "armor_steel",
+          "hex": "#a4acb8",
+          "metallic": 0.95,
+          "roughness": 0.27,
+          "doubleSided": true
+        },
+        {
+          "name": "armor_void",
+          "hex": "#07080b",
+          "metallic": 0,
+          "roughness": 0.95,
+          "doubleSided": true
+        }
+      ],
+      "materialCount": 12,
+      "emissiveMaterials": [
+        "armor_blood_gem",
+        "armor_ember"
+      ],
+      "textured": false,
+      "trianglesBudget": 1500,
+      "gltf": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.0.21",
+        "extensionsUsed": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "placement": {
+        "rooms": [
+          "hall",
+          "chapel"
+        ],
+        "anchor": "floor",
+        "colliderRadius": 0.42,
+        "note": "Ставить у колонн галереи, у камина или в часовне; смотрит в +Z. Базовый габарит 0.95×0.68 м (с плащом и рукоятью)."
+      },
+      "materialNotes": "Воронёная сталь, потёртая латунь, багровая ткань, тлеющие янтарные глаза."
+    },
+    "gargoyle": {
+      "id": "gargoyle",
+      "title": "Каменный страж",
+      "role": "Горгулья-хранитель",
+      "description": "Приземистая крылатая горгулья на восьмигранном замшелом постаменте: рога, клыкастая пасть, когти на краю плиты, перепончатые крылья с рёбрами и хвост, обвивающий основание.",
+      "file": "assets/models/gargoyle.glb",
+      "bytes": 111772,
+      "triangles": 1354,
+      "vertices": 4062,
+      "drawCalls": 7,
+      "bounds": {
+        "min": [
+          -0.454,
+          0,
+          -0.271
+        ],
+        "max": [
+          0.454,
+          0.85,
+          0.375
+        ],
+        "size": [
+          0.908,
+          0.85,
+          0.646
+        ],
+        "center": [
+          0,
+          0.425,
+          0.052
+        ]
+      },
+      "height": 0.85,
+      "width": 0.908,
+      "depth": 0.646,
+      "origin": "центр основания на уровне пола (y = 0)",
+      "up": "+Y",
+      "forward": "+Z",
+      "units": "m",
+      "materials": [
+        {
+          "name": "gargoyle_gargoyle_dark",
+          "hex": "#171a1d",
+          "metallic": 0,
+          "roughness": 0.85,
+          "doubleSided": true
+        },
+        {
+          "name": "gargoyle_gargoyle_ember",
+          "hex": "#ffc368",
+          "metallic": 0,
+          "roughness": 0.4,
+          "doubleSided": true,
+          "emissionHex": "#ff8a2a",
+          "emissiveStrength": 3.6
+        },
+        {
+          "name": "gargoyle_moss",
+          "hex": "#69744c",
+          "metallic": 0,
+          "roughness": 0.95,
+          "doubleSided": true
+        },
+        {
+          "name": "gargoyle_stone",
+          "hex": "#6b7175",
+          "metallic": 0,
+          "roughness": 0.93,
+          "doubleSided": true
+        },
+        {
+          "name": "gargoyle_stone_dark",
+          "hex": "#454b50",
+          "metallic": 0,
+          "roughness": 0.96,
+          "doubleSided": true
+        },
+        {
+          "name": "gargoyle_stone_light",
+          "hex": "#8d918f",
+          "metallic": 0,
+          "roughness": 0.9,
+          "doubleSided": true
+        },
+        {
+          "name": "gargoyle_stone_wing",
+          "hex": "#565d65",
+          "metallic": 0.05,
+          "roughness": 0.92,
+          "doubleSided": true
+        }
+      ],
+      "materialCount": 7,
+      "emissiveMaterials": [
+        "gargoyle_gargoyle_ember"
+      ],
+      "textured": false,
+      "trianglesBudget": 1500,
+      "gltf": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.0.21",
+        "extensionsUsed": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "placement": {
+        "rooms": [
+          "hall",
+          "chapel",
+          "orangery"
+        ],
+        "anchor": "floor",
+        "colliderRadius": 0.36,
+        "note": "Сторожит арку, лестницу или угол часовни. Постамент 0.60×0.52 м; крылья шире — до 0.91 м; лучше не ставить вплотную к стене (хвост и крылья выступают назад)."
+      },
+      "materialNotes": "Холодный серый камень, мох, тлеющие угольные глаза."
+    },
+    "bust": {
+      "id": "bust",
+      "title": "Скорбящая хозяйка",
+      "role": "Мраморный бюст на пьедестале",
+      "description": "Мраморный бюст хозяйки замка: строгий профиль, собранные волосы с пучком, резная вуаль на плечах, латунная диадема с гранатом и драпировка паллы. Тёмный пьедестал с латунной плашкой и гравировкой.",
+      "file": "assets/models/bust.glb",
+      "bytes": 122436,
+      "triangles": 1454,
+      "vertices": 4362,
+      "drawCalls": 11,
+      "bounds": {
+        "min": [
+          -0.297,
+          0,
+          -0.258
+        ],
+        "max": [
+          0.297,
+          1.15,
+          0.258
+        ],
+        "size": [
+          0.594,
+          1.15,
+          0.515
+        ],
+        "center": [
+          0,
+          0.575,
+          0
+        ]
+      },
+      "height": 1.15,
+      "width": 0.594,
+      "depth": 0.515,
+      "origin": "центр основания на уровне пола (y = 0)",
+      "up": "+Y",
+      "forward": "+Z",
+      "units": "m",
+      "materials": [
+        {
+          "name": "bust_blood_gem",
+          "hex": "#8f1f2b",
+          "metallic": 0.2,
+          "roughness": 0.25,
+          "doubleSided": true,
+          "emissionHex": "#6a1018",
+          "emissiveStrength": 1
+        },
+        {
+          "name": "bust_brass",
+          "hex": "#b88c4c",
+          "metallic": 0.9,
+          "roughness": 0.34,
+          "doubleSided": true
+        },
+        {
+          "name": "bust_brass_dark",
+          "hex": "#7b5d34",
+          "metallic": 0.85,
+          "roughness": 0.46,
+          "doubleSided": true
+        },
+        {
+          "name": "bust_marble",
+          "hex": "#d8d0c1",
+          "metallic": 0,
+          "roughness": 0.42,
+          "doubleSided": true
+        },
+        {
+          "name": "bust_marble_hair",
+          "hex": "#8e8478",
+          "metallic": 0,
+          "roughness": 0.56,
+          "doubleSided": true
+        },
+        {
+          "name": "bust_marble_light",
+          "hex": "#ece5d9",
+          "metallic": 0,
+          "roughness": 0.36,
+          "doubleSided": true
+        },
+        {
+          "name": "bust_marble_lip",
+          "hex": "#c2b2a3",
+          "metallic": 0,
+          "roughness": 0.48,
+          "doubleSided": true
+        },
+        {
+          "name": "bust_marble_shadow",
+          "hex": "#a79e90",
+          "metallic": 0,
+          "roughness": 0.52,
+          "doubleSided": true
+        },
+        {
+          "name": "bust_plinth",
+          "hex": "#30323a",
+          "metallic": 0.1,
+          "roughness": 0.54,
+          "doubleSided": true
+        },
+        {
+          "name": "bust_plinth_dark",
+          "hex": "#1d1f25",
+          "metallic": 0.1,
+          "roughness": 0.62,
+          "doubleSided": true
+        },
+        {
+          "name": "bust_plinth_edge",
+          "hex": "#4c4f59",
+          "metallic": 0.18,
+          "roughness": 0.44,
+          "doubleSided": true
+        }
+      ],
+      "materialCount": 11,
+      "emissiveMaterials": [
+        "bust_blood_gem"
+      ],
+      "textured": false,
+      "trianglesBudget": 1500,
+      "gltf": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.0.21",
+        "extensionsUsed": []
+      },
+      "placement": {
+        "rooms": [
+          "library",
+          "dining",
+          "hall"
+        ],
+        "anchor": "floor",
+        "colliderRadius": 0.32,
+        "note": "Ростовой бюст на пьедестале у книжных шкафов, буфета или в простенке галереи; ориентирован в +Z; основание 0.59×0.52 м."
+      },
+      "materialNotes": "Тёплый мрамор трёх оттенков, тёмный полированный камень, латунь, гранат."
+    },
+    "owl": {
+      "id": "owl",
+      "title": "Сова-хранительница",
+      "role": "Пернатая свидетельница",
+      "description": "Низкополигональная сова с крупной головой, поднятыми «ушами», круглыми светящимися янтарными глазами, крючковатым клювом, складчатыми крыльями и когтистыми лапами. Сидит на поверхности без постамента.",
+      "file": "assets/models/owl.glb",
+      "bytes": 91764,
+      "triangles": 1072,
+      "vertices": 3216,
+      "drawCalls": 11,
+      "bounds": {
+        "min": [
+          -0.144,
+          0,
+          -0.191
+        ],
+        "max": [
+          0.144,
+          0.5,
+          0.15
+        ],
+        "size": [
+          0.288,
+          0.5,
+          0.341
+        ],
+        "center": [
+          0,
+          0.25,
+          -0.02
+        ]
+      },
+      "height": 0.5,
+      "width": 0.288,
+      "depth": 0.341,
+      "origin": "центр основания на уровне пола (y = 0)",
+      "up": "+Y",
+      "forward": "+Z",
+      "units": "m",
+      "materials": [
+        {
+          "name": "owl_feather_dark",
+          "hex": "#2c2737",
+          "metallic": 0.12,
+          "roughness": 0.68,
+          "doubleSided": true
+        },
+        {
+          "name": "owl_feather_mid",
+          "hex": "#40374f",
+          "metallic": 0.18,
+          "roughness": 0.58,
+          "doubleSided": true
+        },
+        {
+          "name": "owl_feather_wing",
+          "hex": "#3b3650",
+          "metallic": 0.26,
+          "roughness": 0.52,
+          "doubleSided": true
+        },
+        {
+          "name": "owl_owl_beak",
+          "hex": "#c79d57",
+          "metallic": 0.25,
+          "roughness": 0.45,
+          "doubleSided": true
+        },
+        {
+          "name": "owl_owl_chest",
+          "hex": "#9b876d",
+          "metallic": 0,
+          "roughness": 0.85,
+          "doubleSided": true
+        },
+        {
+          "name": "owl_owl_eye_dark",
+          "hex": "#1c1512",
+          "metallic": 0,
+          "roughness": 0.35,
+          "doubleSided": true
+        },
+        {
+          "name": "owl_owl_face",
+          "hex": "#dac8a8",
+          "metallic": 0,
+          "roughness": 0.8,
+          "doubleSided": true
+        },
+        {
+          "name": "owl_owl_feet",
+          "hex": "#b88e4c",
+          "metallic": 0.15,
+          "roughness": 0.55,
+          "doubleSided": true
+        },
+        {
+          "name": "owl_owl_glint",
+          "hex": "#fff4d6",
+          "metallic": 0,
+          "roughness": 0.2,
+          "doubleSided": true,
+          "emissionHex": "#ffe7b0",
+          "emissiveStrength": 2.2
+        },
+        {
+          "name": "owl_owl_iris",
+          "hex": "#ffbd57",
+          "metallic": 0,
+          "roughness": 0.28,
+          "doubleSided": true,
+          "emissionHex": "#ff9026",
+          "emissiveStrength": 3.6
+        },
+        {
+          "name": "owl_owl_pupil",
+          "hex": "#0b0908",
+          "metallic": 0,
+          "roughness": 0.25,
+          "doubleSided": true
+        }
+      ],
+      "materialCount": 11,
+      "emissiveMaterials": [
+        "owl_owl_glint",
+        "owl_owl_iris"
+      ],
+      "textured": false,
+      "trianglesBudget": 1500,
+      "gltf": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.0.21",
+        "extensionsUsed": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "placement": {
+        "rooms": [
+          "library",
+          "dining",
+          "hall"
+        ],
+        "anchor": "surface",
+        "colliderRadius": 0.15,
+        "note": "Ставить на подоконник, этажерку, перила или стол; опорная точка — лапы на y=0, смотрит в +Z. Хорошо смотрится на высоте 0.6–1.2 м."
+      },
+      "materialNotes": "Тёмное сливовое оперение, тёплая охра груди, кремовые лицевые диски, янтарные светящиеся глаза."
+    },
+    "raven": {
+      "id": "raven",
+      "title": "Ворон-вестник",
+      "role": "Предвестник на кривой ветви",
+      "description": "Чёрный ворон с синеватым отливом на складчатых крыльях и хвосте, длинным крючковатым клювом, хохолком и тлеющими красно-янтарными глазами. Сидит на кривой ветви, укреплённой на маленьком замшелом основании.",
+      "file": "assets/models/raven.glb",
+      "bytes": 97176,
+      "triangles": 1140,
+      "vertices": 3420,
+      "drawCalls": 10,
+      "bounds": {
+        "min": [
+          -0.174,
+          0,
+          -0.277
+        ],
+        "max": [
+          0.177,
+          0.47,
+          0.218
+        ],
+        "size": [
+          0.35,
+          0.47,
+          0.495
+        ],
+        "center": [
+          0.001,
+          0.235,
+          -0.03
+        ]
+      },
+      "height": 0.47,
+      "width": 0.35,
+      "depth": 0.495,
+      "origin": "центр основания на уровне пола (y = 0)",
+      "up": "+Y",
+      "forward": "+Z",
+      "units": "m",
+      "materials": [
+        {
+          "name": "raven_bark",
+          "hex": "#4b3629",
+          "metallic": 0,
+          "roughness": 0.9,
+          "doubleSided": true
+        },
+        {
+          "name": "raven_bark_light",
+          "hex": "#66503c",
+          "metallic": 0,
+          "roughness": 0.88,
+          "doubleSided": true
+        },
+        {
+          "name": "raven_moss",
+          "hex": "#69744c",
+          "metallic": 0,
+          "roughness": 0.95,
+          "doubleSided": true
+        },
+        {
+          "name": "raven_raven_beak",
+          "hex": "#373a48",
+          "metallic": 0.5,
+          "roughness": 0.36,
+          "doubleSided": true
+        },
+        {
+          "name": "raven_raven_black",
+          "hex": "#252938",
+          "metallic": 0.35,
+          "roughness": 0.42,
+          "doubleSided": true
+        },
+        {
+          "name": "raven_raven_blue",
+          "hex": "#3a4a77",
+          "metallic": 0.68,
+          "roughness": 0.3,
+          "doubleSided": true
+        },
+        {
+          "name": "raven_raven_eye",
+          "hex": "#ff985c",
+          "metallic": 0,
+          "roughness": 0.3,
+          "doubleSided": true,
+          "emissionHex": "#ff5424",
+          "emissiveStrength": 4.2
+        },
+        {
+          "name": "raven_raven_wing",
+          "hex": "#2c344f",
+          "metallic": 0.56,
+          "roughness": 0.36,
+          "doubleSided": true
+        },
+        {
+          "name": "raven_stone",
+          "hex": "#6b7175",
+          "metallic": 0,
+          "roughness": 0.93,
+          "doubleSided": true
+        },
+        {
+          "name": "raven_stone_dark",
+          "hex": "#454b50",
+          "metallic": 0,
+          "roughness": 0.96,
+          "doubleSided": true
+        }
+      ],
+      "materialCount": 10,
+      "emissiveMaterials": [
+        "raven_raven_eye"
+      ],
+      "textured": false,
+      "trianglesBudget": 1500,
+      "gltf": {
+        "version": "2.0",
+        "generator": "Khronos glTF Blender I/O v5.0.21",
+        "extensionsUsed": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "placement": {
+        "rooms": [
+          "hall",
+          "chapel",
+          "library"
+        ],
+        "anchor": "surface",
+        "colliderRadius": 0.18,
+        "note": "Подойдёт для стола, каминной полки, ступени или подставки. Основание 0.34×0.29 м, хвост выступает назад; смотрит в +Z."
+      },
+      "materialNotes": "Угольно-синее оперение с металлическим отливом, тёмный клюв, кора, мох, тлеющие глаза."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-22T12:54:32.751Z",
+  "engine": "CYCLES (CPU)",
+  "device": "CPU",
+  "samples": 48,
+  "denoise": true,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "exposure": 0.32,
+  "view_transform": "AgX",
+  "look": "AgX - Medium High Contrast",
+  "rawRender": "qa/blender-models.render.png",
+  "rawRenderBytes": 1954020,
+  "rawRenderSeconds": 49.1,
+  "composite": "qa/blender-models.png",
+  "compositeBytes": 2769566,
+  "compositeScript": "tools/blender/compose_sheet.py",
+  "renderScript": "tools/blender/render_sheet.py",
+  "importedTriangles": {
+    "armor": 1448,
+    "gargoyle": 1354,
+    "bust": 1454,
+    "owl": 1072,
+    "raven": 1140
+  },
+  "cleanup": {
+    "restored_scene": true,
+    "host_file_unchanged": true,
+    "leftovers": {},
+    "lost": {},
+    "saved": false,
+    "temp_scene_removed": true
+  }
+}

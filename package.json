@@ -1,0 +1,25 @@
+{
+  "name": "minighost",
+  "version": "1.0.0",
+  "description": "miniGhost — Тихий дозор: пиксельный инди-хоррор от первого лица в старом замке. Three.js, без сервера и без сети.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check-modules.mjs",
+    "qa": "node tools/qa.mjs",
+    "qa:file": "node tools/qa.mjs --target index",
+    "qa:standalone": "node tools/qa.mjs --target standalone",
+    "qa:quick": "node tools/qa.mjs --quick",
+    "serve": "node tools/serve.mjs"
+  },
+  "keywords": ["threejs", "horror", "pixel-art", "castle", "ghosts", "cat", "offline", "game"],
+  "license": "MIT",
+  "dependencies": {
+    "playwright-core": "1.49.0",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  }
+}

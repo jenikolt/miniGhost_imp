@@ -39,6 +39,30 @@ const _quat = new THREE.Quaternion();
 const _euler = new THREE.Euler();
 const _scale = new THREE.Vector3();
 
+// Совместимость имен материалов: пропсы и архитектура используют ключи контракта,
+// но пара исторических синонимов (камень стен) встречается в обоих наборах.
+const MAT_ALIASES = {
+  stoneWallDark: 'wallStoneDark',
+  stoneWall: 'wallStone',
+};
+
+// Приведение геометрии к единому виду перед слиянием: неиндексированная,
+// только position/normal/uv. Иначе mergeGeometries падает на смеси indexed/non-indexed.
+function normalizeGeometry(geometry) {
+  let g = geometry.index ? geometry.toNonIndexed() : geometry.clone();
+  for (const name of Object.keys(g.attributes)) {
+    if (name !== 'position' && name !== 'normal' && name !== 'uv') g.deleteAttribute(name);
+  }
+  if (!g.attributes.normal) g.computeVertexNormals();
+  if (!g.attributes.uv) {
+    const n = g.attributes.position.count;
+    g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+  }
+  g.morphAttributes = {};
+  if (g.clearGroups) g.clearGroups();
+  return g;
+}
+
 // Вспомогательные материалы для огня и свечения. Создаются лениво, если художник их не передал.
 function fallbackFlameMaterial(color) {
   return new THREE.MeshBasicMaterial({ color, fog: false, toneMapped: false });
@@ -58,9 +82,13 @@ export class BuildKit {
     return b;
   }
 
+  matFor(key) {
+    return this.mats[key] || this.mats[MAT_ALIASES[key] || ''] || null;
+  }
+
   // Добавить произвольную геометрию. Все координаты — центр объекта в мировых метрах.
   addGeo(key, geometry, opts = {}) {
-    const g = geometry.clone();
+    const g = normalizeGeometry(geometry);
     const uv = opts.uv;
     if (uv && g.attributes.uv) {
       const arr = g.attributes.uv.array;
@@ -99,7 +127,7 @@ export class BuildKit {
     grp.position.set((ax + bx) / 2, (ay + by) / 2, (az + bz) / 2);
     grp.lookAt(bx, by, bz);
     grp.updateMatrix();
-    const g = geo.clone();
+    const g = normalizeGeometry(geo);
     g.applyMatrix4(grp.matrix);
     this._bucket(key).push(g);
     return this;
@@ -133,7 +161,7 @@ export class BuildKit {
 
   // Динамический (не слитый) меш с материалом из палитры. Удобно для дверец, книг, огня.
   mesh(key, geometry, x = 0, y = 0, z = 0, opts = {}) {
-    const mat = this.mats[key] || new THREE.MeshLambertMaterial({ color: 0x999999 });
+    const mat = this.matFor(key) || new THREE.MeshLambertMaterial({ color: 0x999999 });
     const m = new THREE.Mesh(geometry, mat);
     m.position.set(x, y, z);
     if (opts.rx) m.rotation.x = opts.rx;
@@ -152,7 +180,7 @@ export class BuildKit {
     let draws = 0;
     for (const [key, geos] of this.buckets) {
       if (!geos.length) continue;
-      const mat = this.mats[key];
+      const mat = this.matFor(key);
       if (!mat) {
         console.warn('[kit] Нет материала для ключа:', key);
         continue;

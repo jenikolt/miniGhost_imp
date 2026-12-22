@@ -1,0 +1,9 @@
+{
+  "res_x": 1920,
+  "res_y": 1080,
+  "samples": 48,
+  "denoise": true,
+  "out": "qa/blender-models.render.png",
+  "exposure": 0.32,
+  "look": "AgX - Medium High Contrast"
+}

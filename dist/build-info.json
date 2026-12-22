@@ -1,0 +1,35 @@
+{
+  "builtAt": "2026-12-22T13:43:11.180Z",
+  "buildMs": 214,
+  "bundle": {
+    "path": "dist/miniGhost.bundle.js",
+    "bytes": 1215728,
+    "sha256": "617ffea89490c58074c4d45eefd4d39a07907886b03574f7784fde6564a42407"
+  },
+  "standalone": {
+    "path": "miniGhost-standalone.html",
+    "bytes": 2728434,
+    "sha256": "70f4d34f594c5e73affdd27d2218c2191ee0e1e5ed37e4daf441e07574df5510"
+  },
+  "cssBytes": 1343114,
+  "embeddedFonts": 12,
+  "models": {
+    "keys": [
+      "armor",
+      "bust",
+      "gargoyle",
+      "owl",
+      "raven"
+    ],
+    "expected": [
+      "armor",
+      "gargoyle",
+      "bust",
+      "owl",
+      "raven"
+    ],
+    "rawBytes": 546080,
+    "base64Bytes": 150516,
+    "embeddedIn": "index.html + miniGhost-standalone.html (script#mg-model-data, gzip+base64)"
+  }
+}

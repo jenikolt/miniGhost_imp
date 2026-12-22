@@ -1,0 +1,246 @@
+{
+  "generatedAt": "2026-12-22T12:56:28.869Z",
+  "runtime": "Node v24.20.0",
+  "three": "r170",
+  "loader": "three/addons/loaders/GLTFLoader.js · GLTFLoader.parse(ArrayBuffer)",
+  "ok": true,
+  "models": {
+    "armor": {
+      "ok": true,
+      "file": "assets/models/armor.glb",
+      "bytes": 122932,
+      "loadMs": 8.2,
+      "triangles": 1448,
+      "expectedTriangles": 1448,
+      "vertices": 4344,
+      "expectedVertices": 4344,
+      "meshes": 12,
+      "indexed": 12,
+      "materialCount": 12,
+      "textureCount": 0,
+      "emissiveMaterials": [
+        "armor_blood_gem",
+        "armor_ember"
+      ],
+      "bounds": {
+        "min": [
+          -0.4735,
+          0,
+          -0.332
+        ],
+        "max": [
+          0.4735,
+          1.95,
+          0.332
+        ],
+        "size": [
+          0.9469,
+          1.95,
+          0.6641
+        ]
+      },
+      "checks": {
+        "triangles": true,
+        "vertices": true,
+        "height": true,
+        "width": true,
+        "depth": true,
+        "grounded": true,
+        "centeredX": true,
+        "noTextures": true,
+        "noUv": true,
+        "materialCount": true,
+        "doubleSided": true
+      }
+    },
+    "gargoyle": {
+      "ok": true,
+      "file": "assets/models/gargoyle.glb",
+      "bytes": 111772,
+      "loadMs": 1.5,
+      "triangles": 1354,
+      "expectedTriangles": 1354,
+      "vertices": 4062,
+      "expectedVertices": 4062,
+      "meshes": 7,
+      "indexed": 7,
+      "materialCount": 7,
+      "textureCount": 0,
+      "emissiveMaterials": [
+        "gargoyle_gargoyle_ember"
+      ],
+      "bounds": {
+        "min": [
+          -0.4541,
+          0,
+          -0.2711
+        ],
+        "max": [
+          0.4541,
+          0.85,
+          0.3752
+        ],
+        "size": [
+          0.9082,
+          0.85,
+          0.6463
+        ]
+      },
+      "checks": {
+        "triangles": true,
+        "vertices": true,
+        "height": true,
+        "width": true,
+        "depth": true,
+        "grounded": true,
+        "centeredX": true,
+        "noTextures": true,
+        "noUv": true,
+        "materialCount": true,
+        "doubleSided": true
+      }
+    },
+    "bust": {
+      "ok": true,
+      "file": "assets/models/bust.glb",
+      "bytes": 122436,
+      "loadMs": 2.3,
+      "triangles": 1454,
+      "expectedTriangles": 1454,
+      "vertices": 4362,
+      "expectedVertices": 4362,
+      "meshes": 11,
+      "indexed": 11,
+      "materialCount": 11,
+      "textureCount": 0,
+      "emissiveMaterials": [
+        "bust_blood_gem"
+      ],
+      "bounds": {
+        "min": [
+          -0.2968,
+          0,
+          -0.2575
+        ],
+        "max": [
+          0.2968,
+          1.15,
+          0.2575
+        ],
+        "size": [
+          0.5937,
+          1.15,
+          0.515
+        ]
+      },
+      "checks": {
+        "triangles": true,
+        "vertices": true,
+        "height": true,
+        "width": true,
+        "depth": true,
+        "grounded": true,
+        "centeredX": true,
+        "noTextures": true,
+        "noUv": true,
+        "materialCount": true,
+        "doubleSided": true
+      }
+    },
+    "owl": {
+      "ok": true,
+      "file": "assets/models/owl.glb",
+      "bytes": 91764,
+      "loadMs": 1.5,
+      "triangles": 1072,
+      "expectedTriangles": 1072,
+      "vertices": 3216,
+      "expectedVertices": 3216,
+      "meshes": 11,
+      "indexed": 11,
+      "materialCount": 11,
+      "textureCount": 0,
+      "emissiveMaterials": [
+        "owl_owl_glint",
+        "owl_owl_iris"
+      ],
+      "bounds": {
+        "min": [
+          -0.144,
+          0,
+          -0.1909
+        ],
+        "max": [
+          0.144,
+          0.5,
+          0.1501
+        ],
+        "size": [
+          0.288,
+          0.5,
+          0.341
+        ]
+      },
+      "checks": {
+        "triangles": true,
+        "vertices": true,
+        "height": true,
+        "width": true,
+        "depth": true,
+        "grounded": true,
+        "centeredX": true,
+        "noTextures": true,
+        "noUv": true,
+        "materialCount": true,
+        "doubleSided": true
+      }
+    },
+    "raven": {
+      "ok": true,
+      "file": "assets/models/raven.glb",
+      "bytes": 97176,
+      "loadMs": 1.1,
+      "triangles": 1140,
+      "expectedTriangles": 1140,
+      "vertices": 3420,
+      "expectedVertices": 3420,
+      "meshes": 10,
+      "indexed": 10,
+      "materialCount": 10,
+      "textureCount": 0,
+      "emissiveMaterials": [
+        "raven_raven_eye"
+      ],
+      "bounds": {
+        "min": [
+          -0.1737,
+          0,
+          -0.2774
+        ],
+        "max": [
+          0.1767,
+          0.47,
+          0.2177
+        ],
+        "size": [
+          0.3503,
+          0.47,
+          0.495
+        ]
+      },
+      "checks": {
+        "triangles": true,
+        "vertices": true,
+        "height": true,
+        "width": true,
+        "depth": true,
+        "grounded": true,
+        "centeredX": true,
+        "noTextures": true,
+        "noUv": true,
+        "materialCount": true,
+        "doubleSided": true
+      }
+    }
+  }
+}
