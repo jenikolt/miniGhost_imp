@@ -118,7 +118,9 @@ export class PixelEngine {
     const cssW = Math.max(1, window.innerWidth || 1280);
     const cssH = Math.max(1, window.innerHeight || 720);
     this.aspect = cssW / cssH;
-    const h = this._targetHeight();
+    // Качество задаёт короткую сторону кадра, иначе в портрете остаётся ~160 пикселей по ширине.
+    const q = this._targetHeight();
+    const h = this.aspect >= 1 ? q : Math.round(Math.min(q / this.aspect, q * 2.2) / 2) * 2;
     const w = Math.max(160, Math.round((h * this.aspect) / 2) * 2);
     // Канвас — в физических пикселях экрана (не больше 2560 по ширине): крупные пиксели рисует blit.
     const k = Math.min(window.devicePixelRatio || 1, 2560 / cssW, 2);

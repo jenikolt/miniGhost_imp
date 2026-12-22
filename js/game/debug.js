@@ -95,7 +95,7 @@ export const debugMethods = {
     if (this.mice && this.mice.dispose) this.mice.dispose();
     if (this.audio) this.audio.dispose();
     if (this.engine) this.engine.dispose();
-    if (this._onResize) window.removeEventListener('resize', this._onResize);
+    if (this._onResize) { window.removeEventListener('resize', this._onResize); window.removeEventListener('orientationchange', this._onResize); clearTimeout(this._resizeTimer); }
     if (this._onVisibility) document.removeEventListener('visibilitychange', this._onVisibility);
     if (this._onPageHide) window.removeEventListener('pagehide', this._onPageHide);
     if (this._onMotionPreference && this._media) this._media.removeEventListener('change', this._onMotionPreference);

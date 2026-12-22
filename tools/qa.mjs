@@ -195,7 +195,7 @@ async function runMain() {
   check('Blender-модели загружены из HTML-блока, без ошибок', boot.info.heroes.length >= 5 && boot.info.heroErrors.length === 0, boot.info.heroes.join(', '));
   check('Титул: заголовок, кнопка «Начать дозор», сохранений нет', boot.title.includes('miniGhost') && boot.startLabel === 'Начать дозор' && boot.resetHidden && boot.saveHidden, boot.title);
   check('Захват курсора в автотесте отключён (курсор не блокируется)', boot.pointerLock === false, 'pointerLockElement=null');
-  check('Скрипты и стили index.html — только локальные', boot.externalScripts.every((s) => s.startsWith('file:')) && boot.styles.length === 3, boot.styles.join(', '));
+  check('Скрипты и стили index.html — только локальные', boot.externalScripts.every((s) => s.startsWith('file:')) && boot.styles.length === 4, boot.styles.join(', '));
   const httpRes = boot.resourceUrls.filter((u) => /^https?:/i.test(u));
   check('Нет сетевых ресурсов при загрузке (интернет не нужен)', httpRes.length === 0 && net.http.length === 0, [...httpRes, ...net.http].join(', ').slice(0, 160));
   await shot(page, 'title');

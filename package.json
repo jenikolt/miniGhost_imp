@@ -6,6 +6,8 @@
   "private": true,
   "scripts": {
     "build": "node tools/build.mjs",
+    "pwa": "node tools/build-pwa.mjs",
+    "pwa:deploy": "node tools/deploy-pages.mjs",
     "check": "node tools/check-modules.mjs",
     "qa": "node tools/qa.mjs",
     "qa:file": "node tools/qa.mjs --target index",

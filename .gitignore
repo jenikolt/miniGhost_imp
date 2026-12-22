@@ -11,3 +11,4 @@ qa/tmp/
 qa/_*
 *.tmp
 __pycache__/
+site/

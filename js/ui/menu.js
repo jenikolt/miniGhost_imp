@@ -20,11 +20,23 @@ const CONTROL_ROWS = [
   { keys: ['Esc'], title: 'Пауза', note: 'настройки и выход на титульный экран' },
 ];
 
+const TOUCH_ROWS = [
+  { keys: ['Левый палец'], title: 'Ходьба', note: 'джойстик появляется там, где вы коснулись' },
+  { keys: ['…за край круга'], title: 'Бег', note: 'уведите палец дальше вперёд' },
+  { keys: ['Правый палец'], title: 'Осмотреться', note: 'ведите по правой части экрана' },
+  { keys: ['Касание'], title: 'Взаимодействие', note: 'наведите прицел; можно и кнопкой с ладонью' },
+  { keys: ['Лампа'], title: 'Фонарь', note: 'выключить или снова зажечь' },
+  { keys: ['Книга'], title: 'Журнал и карта', note: 'цель, комнаты, призраки, записки' },
+];
+const isTouch = () => document.body.classList.contains('is-touch');
+
 function kbd(k) { return '<kbd>' + esc(k) + '</kbd>'; }
 
 function helpHtml() {
-  const controls = CONTROL_ROWS.map((row) => (
-    '<div class="help-item"><div class="help-keys">' + row.keys.map(kbd).join('') + '</div>'
+  const touch = isTouch();
+  const key = touch ? (k) => '<b>' + esc(k) + '</b>' : kbd;
+  const controls = (touch ? TOUCH_ROWS : CONTROL_ROWS).map((row) => (
+    '<div class="help-item"><div class="help-keys">' + row.keys.map(key).join('') + '</div>'
     + '<div class="help-text">' + esc(row.title) + '<small>' + esc(row.note) + '</small></div></div>'
   )).join('');
   return ''
@@ -33,12 +45,12 @@ function helpHtml() {
     + '<div class="menu-body">'
     + '  <div class="menu-block"><h3 class="menu-block-title">Управление</h3><div class="help-grid">' + controls + '</div></div>'
     + '  <div class="menu-block"><h3 class="menu-block-title">Что делать</h3><ul class="help-tips">'
-    + '    <li>Отыщите по свече памяти в каждой комнате: в Библиотеке, Трапезной, Кухне, Часовне и Зимнем саду. Наведите прицел и нажмите <b>E</b>.</li>'
+    + '    <li>Отыщите по свече памяти в каждой комнате: в Библиотеке, Трапезной, Кухне, Часовне и Зимнем саду. Наведите прицел и ' + (touch ? 'коснитесь экрана' : 'нажмите <b>E</b>') + '.</li>'
     + '    <li>Когда все пять свечей загорятся, вернитесь в Главную галерею и позвоните в <b>Полночный колокол</b> у северной стены.</li>'
     + '    <li>Призраки приходят сами по себе или откликаются на предметы: книгу, шкатулку, орган, качели. Встреча записывается в журнал.</li><li>Хранитель комнаты остаётся, когда горит его свеча. Поговорите с ним: он что-то потерял и помнит букву забытого имени.</li>'
     + '    <li>Уголёк — местный кот, он сторожит мышей. Его можно погладить. Кусок сыра с кухонного стола можно положить в миску у входа на кухню: кот подобреет и начнёт следовать за вами.</li>'
     + '    <li>Записки лежат в сундуке, книге, у камина, в котле, у витража и в фонтане. Они подсказывают, где искать, и остаются в журнале.</li>'
-    + '    <li>Игра сохраняется сама. <b>J</b> — журнал, <b>M</b> — карта, <b>Esc</b> — пауза и настройки качества.</li>'
+    + '    <li>Игра сохраняется сама. ' + (touch ? 'Кнопки журнала и паузы — справа вверху.' : '<b>J</b> — журнал, <b>M</b> — карта, <b>Esc</b> — пауза и настройки качества.') + '</li>'
     + '  </ul></div>'
     + '  <div class="menu-actions"><button type="button" class="btn btn-primary" data-action="close-help"><span class="btn-text"><span class="btn-title">Понятно</span><span class="btn-sub">вернуться к тишине</span></span><span class="btn-go" aria-hidden="true">→</span></button></div>'
     + '</div>';

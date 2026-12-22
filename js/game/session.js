@@ -66,7 +66,7 @@ class GameSession {
   _armLockHint() {
     clearTimeout(this._lockHintTimer);
     this._lockHintTimer = setTimeout(() => {
-      if (this.mode === 'play' && !this.manual && window.__MINIGHOST_NO_LOCK__ !== true && this.input && !this.input.pointerLocked && !this._lockHintShown) {
+      if (this.mode === 'play' && !this.manual && window.__MINIGHOST_NO_LOCK__ !== true && this.input && !this.input.touchMode && !this.input.pointerLocked && !this._lockHintShown) {
         this._lockHintShown = true;
         this.hud.toast('Захват мыши недоступен: зажмите ЛКМ и ведите мышью, чтобы осматриваться. Стрелки тоже работают.', {
           icon: '☼', duration: 5200,
@@ -81,6 +81,7 @@ class GameSession {
     this.hud.setCrosshairVisible(true);
     this._lastTs = performance.now();
     this._frameAccum = 0;
+    this._wakeAudio();
     this.input.requestPointerLock();
     this._armLockHint();
     this.refreshPrompt();

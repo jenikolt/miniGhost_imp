@@ -6,6 +6,7 @@ import { CANDLE_ROOMS, GHOSTS, PLAYER, ROOMS } from '../core/config.js';
 import { GameState, hasProgress, loadSettings, saveSettings } from '../core/state.js';
 import { PixelEngine, webglAvailable } from '../core/engine.js';
 import { Input } from '../core/input.js';
+import { TouchControls } from '../ui/touch.js';
 import { CastleAudio } from '../core/audio.js';
 import { buildTextures } from '../art/textures.js';
 import { createMaterials } from '../art/materials.js';
@@ -264,11 +265,25 @@ export class Game {
     });
     this.input.attach();
     this.input.setEnabled(false);
+    this.touch = new TouchControls(this.canvas, this.input, {
+      onAct: () => this.interactCurrent(),
+      onLantern: () => this.toggleLantern(),
+      onJournal: () => this.openJournal('goal'),
+      onMenu: () => this.pauseGame(),
+      onGesture: () => { if (this.mode === 'play') this._wakeAudio(); },
+    });
+    this.input.onReset = () => this.touch.reset();
     this.state.on((type, payload) => this._onStateEvent(type, payload));
   }
 
   _attachGlobalEvents() {
-    this._onResize = () => this._resize();
+    // iOS сообщает новый размер с опозданием после поворота: уточняем его ещё раз.
+    this._onResize = () => {
+      this._resize();
+      clearTimeout(this._resizeTimer);
+      this._resizeTimer = setTimeout(() => this._resize(), 350);
+    };
+    window.addEventListener('orientationchange', this._onResize);
     window.addEventListener('resize', this._onResize);
     this._onVisibility = () => {
       if (document.hidden && this.mode === 'play') this.pauseGame();
@@ -296,6 +311,13 @@ export class Game {
     }
     this.engine.resize();
     if (this.manual || this.mode === 'title' || this.mode === 'play' || this.mode === 'cinematic') this._renderFrame();
+  }
+
+  // В портретной ориентации расширяем вертикальный угол, чтобы по горизонтали было видно ~50°.
+  _baseFov() {
+    const a = this.camera.aspect;
+    if (a >= 1) return PLAYER.fov;
+    return Math.min(92, Math.max(PLAYER.fov, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(25)) / a))));
   }
 
   _reducedMotion() {
@@ -387,6 +409,11 @@ export class Game {
     }
   }
 
+  // iOS усыпляет звук при звонке и сворачивании; будим его ближайшим жестом.
+  _wakeAudio() {
+    if (this.settings.sound && this.audio && !this.audio.info.ready) this._unlockAudio();
+  }
+
   _applyMotionPrefs() {
     const reduced = this._reducedMotion();
     if (this.player) {
@@ -442,6 +469,10 @@ export class Game {
   _onContextLost(lost) {
     if (lost) {
       this.hud.toast('Свечи дрогнули: WebGL-контекст потерян. Пробуем восстановить…', { icon: '◌', tone: 'warn', duration: 4200 });
+    } else if (this.input && this.input.touchMode) {
+      // Телефон отобрал память у свёрнутой игры. Запечённые тени и витраж потеряны — проще войти заново.
+      if (this._onPageHide) this._onPageHide();
+      window.location.reload();
     }
   }
 
@@ -684,7 +715,7 @@ export class Game {
 
     if (res && res.stepped) this._onFootstep(res);
     // Лёгкое расширение FOV на бегу.
-    const targetFov = PLAYER.fov + (player.sprinting && player.moving ? 2.0 : 0);
+    const targetFov = this._baseFov() + (player.sprinting && player.moving ? 2.0 : 0);
     if (Math.abs(this.camera.fov - targetFov) > 0.02) {
       this.camera.fov += (targetFov - this.camera.fov) * (1 - Math.exp(-6 * dt));
       this.camera.updateProjectionMatrix();

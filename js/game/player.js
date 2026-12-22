@@ -127,7 +127,8 @@ export class Player {
     let tx = (_fwd.x * axis.z + _right.x * axis.x);
     let tz = (_fwd.z * axis.z + _right.z * axis.x);
     const tl = Math.hypot(tx, tz);
-    if (tl > 0.0001) { tx = (tx / tl) * maxSpeed; tz = (tz / tl) * maxSpeed; }
+    // Клавиши дают длину 1; джойстик — меньше, тогда герой идёт медленнее.
+    if (tl > 0.0001) { const k = maxSpeed * Math.min(1, tl) / tl; tx *= k; tz *= k; }
     const accel = wantMove ? PLAYER.acceleration : PLAYER.damping;
     this.vx = damp(this.vx, tx, accel, dt);
     this.vz = damp(this.vz, tz, accel, dt);

@@ -100,14 +100,14 @@ for (const name of await readdir(fontDir)) {
 if (/url\(["']?\.\.\/assets\/fonts\//.test(fontCss)) {
   throw new Error('Не все шрифты встроены в standalone: осталась относительная ссылка.');
 }
-const styleCss = await read('css/style.css') + '\n' + await read('css/story.css');
+const styleCss = await read('css/style.css') + '\n' + await read('css/story.css') + '\n' + await read('css/touch.css');
 let allCss = '/* ===== fonts.css (шрифты встроены как data URI) ===== */\n' + fontCss + '\n/* ===== style.css ===== */\n' + styleCss + '\n';
 allCss = allCss.replace(/<\/style/gi, '<\\/style');
 
 // ---- 4. standalone: убираем внешние ссылки, встраиваем CSS и JS -----------------
-const linkRe = /^[ \t]*<link rel="stylesheet" href="\.\/css\/(?:fonts|style|story)\.css">\r?\n?/gm;
+const linkRe = /^[ \t]*<link rel="stylesheet" href="\.\/css\/(?:fonts|style|story|touch)\.css">\r?\n?/gm;
 const linkMatches = index.match(linkRe) || [];
-if (linkMatches.length !== 3) throw new Error('В index.html ожидались три <link rel="stylesheet"> (fonts, style, story), найдено: ' + linkMatches.length);
+if (linkMatches.length !== 4) throw new Error('В index.html ожидались четыре <link rel="stylesheet"> (fonts, style, story, touch), найдено: ' + linkMatches.length);
 index = index.replace(linkRe, '');
 const inlineCss = '  <!-- Автономная сборка: fonts.css + style.css, шрифты встроены как data URI. -->\n  <style>\n' + allCss + '  </style>\n';
 index = index.replace('</head>', () => inlineCss + '</head>');

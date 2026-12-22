@@ -24,6 +24,10 @@ export class Input {
     this.lockPending = false;
     this.lockUnavailable = false;
     this._lastDrag = null;
+    // Сенсорный режим включает js/ui/touch.js; джойстик складывается с клавишами.
+    this.touchMode = false;
+    this.stick = { x: 0, z: 0, run: false };
+    this.onReset = null;
     this._bound = false;
     this._onKeyDown = this._onKeyDown.bind(this);
     this._onKeyUp = this._onKeyUp.bind(this);
@@ -71,11 +75,22 @@ export class Input {
       this.dragging = false;
       this.mouseDX = 0;
       this.mouseDY = 0;
+      this._resetTouch();
     }
   }
 
+  setStick(x, z, run) {
+    const on = this.enabled;
+    this.stick.x = on ? x : 0; this.stick.z = on ? z : 0; this.stick.run = on && !!run;
+  }
+  addLook(dx, dy) { this.mouseDX += dx; this.mouseDY += dy; }
+  _resetTouch() {
+    this.setStick(0, 0, false);
+    if (this.onReset) this.onReset();
+  }
+
   isDown(code) { return this.keys.has(code); }
-  isShift() { return this.keys.has('ShiftLeft') || this.keys.has('ShiftRight'); }
+  isShift() { return this.keys.has('ShiftLeft') || this.keys.has('ShiftRight') || this.stick.run; }
 
   // Возвращает и обнуляет накопленное движение мыши.
   consumeMouseDelta() {
@@ -95,7 +110,7 @@ export class Input {
   }
 
   moveAxis() {
-    let x = 0, z = 0;
+    let x = this.stick.x, z = this.stick.z;
     if (this.keys.has('KeyW')) z += 1;
     if (this.keys.has('KeyS')) z -= 1;
     if (this.keys.has('KeyD')) x += 1;
@@ -165,6 +180,7 @@ export class Input {
 
   requestPointerLock() {
     if (this.pointerLocked || this.lockPending) return;
+    if (this.touchMode) return; // пальцу захват курсора не нужен
     // В автоматических тестах (QA/Playwright) и по явному флагу не захватываем курсор:
     // обзор тогда идёт перетаскиванием ЛКМ / стрелками, а курсор пользователя свободен.
     if (window.__MINIGHOST_NO_LOCK__ === true || window.__MINIGHOST_MANUAL__ === true || navigator.webdriver === true) {
@@ -213,6 +229,7 @@ export class Input {
   _onBlur() {
     this.keys.clear();
     this.dragging = false;
+    this._resetTouch();
     if (this.onBlur) this.onBlur();
   }
 
