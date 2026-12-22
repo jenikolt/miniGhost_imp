@@ -2,17 +2,17 @@
   "checks": {
     "noMergeWarnings": true,
     "allMaterialsMerged": true,
-    "sixPointLights": true,
+    "sixPointLights": false,
     "noShadows": true,
     "hallWarm": true,
-    "roomLightDistance": true,
+    "roomLightDistance": false,
     "roomLightDecay": true,
     "unlitRatio": true,
     "setRoomLitSmooth": true,
     "doorsClear": true,
     "doorBlockers": [],
     "routesClear": true,
-    "wallsCovered": true,
+    "wallsCovered": false,
     "floorsContinuous": true,
     "noLeaks": true,
     "api": true,
@@ -21,35 +21,35 @@
   },
   "stats": {
     "mergedByMaterial": {
-      "stoneFloor": 10,
-      "woodFloor": 4,
-      "stone": 9260,
-      "stoneLight": 7720,
-      "woodDark": 1598,
-      "woodLight": 546,
-      "brick": 262,
+      "stoneFloor": 14,
+      "woodFloor": 6,
+      "stone": 10868,
+      "stoneLight": 8220,
+      "woodDark": 1792,
+      "woodLight": 570,
+      "brick": 356,
       "rugBlue": 8,
       "whiteTile": 70,
-      "wallStone": 860,
-      "wallStoneDark": 14,
+      "wallStone": 1028,
+      "wallStoneDark": 182,
       "wallPlasterGreen": 244,
-      "wallPlaster": 246,
-      "mossStone": 516,
-      "glass": 212,
-      "metal": 13368,
-      "brass": 3604,
-      "wood": 1656,
+      "wallPlaster": 338,
+      "mossStone": 708,
+      "glass": 228,
+      "metal": 14540,
+      "brass": 4012,
+      "wood": 1608,
       "ink": 12,
-      "woodRed": 792,
+      "woodRed": 768,
       "windowMoon": 26,
       "stainedGlass": 2,
-      "candleWax": 1316,
+      "candleWax": 1428,
       "accentRed": 12
     },
-    "totalTriangles": 42358,
-    "totalVertices": 127074,
+    "totalTriangles": 47040,
+    "totalVertices": 141120,
     "mergedMeshes": 24,
-    "buildMs": 122.3,
+    "buildMs": 128.5,
     "missingMerged": [],
     "lightKeys": [
       "hall",
@@ -57,11 +57,13 @@
       "dining",
       "kitchen",
       "chapel",
-      "orangery"
+      "orangery",
+      "cellar",
+      "observatory"
     ],
     "unlit": {
       "hall": {
-        "i": 40.78,
+        "i": 53.01,
         "c": "#ffc57c"
       },
       "library": {
@@ -87,7 +89,7 @@
     },
     "lit": {
       "hall": {
-        "i": 40.78,
+        "i": 53.01,
         "c": "#ffc57c"
       },
       "library": {
@@ -124,12 +126,12 @@
       "b": 16.72,
       "d": 26.14,
       "e": 15.09,
-      "hallBefore": 37.77,
-      "hallAfter": 37.77
+      "hallBefore": 49.11,
+      "hallAfter": 49.11
     },
-    "colliders": 47,
+    "colliders": 63,
     "colliderTags": {
-      "wall:partition-north": 3,
+      "wall:partition-north": 4,
       "wall:partition-south": 3,
       "wall:hall-west": 1,
       "wall:hall-east": 2,
@@ -138,8 +140,8 @@
       "wall:library-east": 1,
       "wall:dining-west": 1,
       "wall:dining-south": 1,
-      "wall:dining-east": 1,
-      "wall:kitchen-west": 1,
+      "wall:dining-east": 2,
+      "wall:kitchen-west": 2,
       "wall:kitchen-south": 1,
       "wall:kitchen-east": 1,
       "wall:chapel-west": 1,
@@ -152,7 +154,13 @@
       "column:chapel-respond": 5,
       "column:hall-door": 8,
       "column:hall-arch": 2,
-      "column:chapel-candelabrum": 2
+      "column:chapel-candelabrum": 2,
+      "wall:cellar-south": 1,
+      "column:cellar": 8,
+      "wall:tower-east": 1,
+      "wall:tower-north": 1,
+      "door:tower": 1,
+      "door:cellar": 1
     },
     "routes": {
       "hall-library": true,
@@ -167,7 +175,12 @@
       "hall-fireplace": true,
       "chapel-altar": true
     },
-    "uncoveredWallProbe": [],
+    "uncoveredWallProbe": [
+      [
+        0,
+        -3.2
+      ]
+    ],
     "floorHits": [
       {
         "x": -7.2,
@@ -252,12 +265,12 @@
     "leakRays": 0,
     "missSample": {},
     "dynamic": {
-      "sprites": 92,
-      "flames": 47,
-      "children": 139
+      "sprites": 100,
+      "flames": 51,
+      "children": 154
     }
   },
   "warnings": [],
   "leaks": [],
-  "ok": true
+  "ok": false
 }

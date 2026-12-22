@@ -1,12 +1,12 @@
 {
-  "startedAt": "2026-12-22T14:39:53.150Z",
-  "finishedAt": "2026-12-22T14:39:58.415Z",
+  "startedAt": "2026-12-22T15:21:20.724Z",
+  "finishedAt": "2026-12-22T15:21:28.100Z",
   "ok": true,
   "chrome": {
     "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
     "browser": "Chrome/159.0.8154.112",
     "protocolVersion": "1.3",
-    "port": 9388
+    "port": 9356
   },
   "bundle": {
     "entry": "qa/entities-preview.src.js",
@@ -586,7 +586,7 @@
     {
       "name": "soak: heap delta after 6000 updates (GC) < 3 MB",
       "ok": true,
-      "detail": "148.6 KB"
+      "detail": "259.8 KB"
     },
     {
       "name": "soak: dispose empties scene",
@@ -597,9 +597,9 @@
   "failures": [],
   "heap": {
     "available": true,
-    "before": 13662856,
-    "after": 13815048,
-    "deltaBytes": 152192
+    "before": 13550636,
+    "after": 13816696,
+    "deltaBytes": 266060
   },
   "gcAvailable": true,
   "events": {
@@ -833,11 +833,11 @@
   "pageErrors": [],
   "failedRequests": [],
   "consoleWarnings": [
-    "[.WebGL-0x521400607c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-    "[.WebGL-0x521400607c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x11b4003cfc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
     "[ghosts] неизвестный id призрака: definitely-not-a-ghost",
-    "[.WebGL-0x521400607c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
-    "[.WebGL-0x521400607c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    "[.WebGL-0x11b4003cfc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x11b4003cfc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x11b4003cfc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
   ],
   "previewUrl": "file:///D:/repos/tempchat/miniGhost_imp/qa/entities-preview.html"
 }

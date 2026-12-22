@@ -1,0 +1,102 @@
+{
+  "startedAt": "2026-12-22T14:36:49.129Z",
+  "tool": "tools/qa.mjs",
+  "node": "v24.20.0",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "quick": false,
+  "target": "perf",
+  "checks": [
+    {
+      "name": "Реальный темп кадров играбелен: ≥ 30 кадров/с (GPU)",
+      "ok": true,
+      "detail": "55.1 fps, буфер 576x360, ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct"
+    },
+    {
+      "name": "Авто-качество удерживает внутренний буфер ≤ 360p при нагрузке",
+      "ok": true,
+      "detail": "576x360 (autoIndex=0)"
+    },
+    {
+      "name": "Основной поток браузера не перегружен: task < 550 мс/с, script < 300 мс/с",
+      "ok": true,
+      "detail": "task 0.4, script 0.3"
+    },
+    {
+      "name": "Нагрузка на CPU умеренная для текущего рендера (не более 85% всех ядер)",
+      "ok": true,
+      "detail": "30.6% хоста, 4.95 ядра"
+    },
+    {
+      "name": "Память JS в норме (< 220 МБ)",
+      "ok": true,
+      "detail": "37.5 МБ"
+    },
+    {
+      "name": "Звуковой движок не копит голоса (< 28 sfx)",
+      "ok": true,
+      "detail": "voices=4"
+    },
+    {
+      "name": "За весь прогон нет ошибок в консоли браузера",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "За весь прогон нет необработанных исключений на странице",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "За весь прогон нет http(s)-запросов и неудачных загрузок",
+      "ok": true,
+      "detail": "http=0, failed="
+    }
+  ],
+  "failures": [],
+  "shots": [],
+  "timings": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "networkRequests": [],
+  "httpRequests": [],
+  "targets": null,
+  "perf": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "software": false,
+    "fpsGate": 30,
+    "title": {
+      "wallSec": 1.61,
+      "cpuPctHost": 42.5,
+      "busyCores": 6.89,
+      "taskMsPerSec": 0
+    },
+    "play": {
+      "wallSec": 3.52,
+      "frames": 194,
+      "rafFps": 55.1,
+      "engineFps": 55,
+      "engineFrameMs": 18.2,
+      "qualityMode": "auto",
+      "buffer": "576x360",
+      "autoIndex": 0,
+      "calls": 784,
+      "triangles": 220144,
+      "cpuPctHost": 30.6,
+      "busyCores": 4.95,
+      "cores": 16,
+      "taskMsPerSec": 0.4,
+      "scriptMsPerSec": 0.3,
+      "layoutMsPerSec": 0,
+      "jsHeapMB": 37.5,
+      "audioVoices": 4
+    },
+    "note": "Headless Chrome с аппаратным GPU (ANGLE). Замеры короткие (1.6 с титул, 3.5 с игра), браузер закрывается сразу после."
+  },
+  "finishedAt": "2026-12-22T14:37:06.366Z",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "ok": true,
+  "fatal": null
+}

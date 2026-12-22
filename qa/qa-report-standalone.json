@@ -1,0 +1,391 @@
+{
+  "startedAt": "2026-12-22T15:17:49.570Z",
+  "tool": "tools/qa.mjs",
+  "node": "v24.20.0",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "quick": false,
+  "target": "standalone",
+  "checks": [
+    {
+      "name": "Standalone открывается по file:// как один файл",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "В standalone нет внешних скриптов и стилей",
+      "ok": true,
+      "detail": "inline CSS 1316 КБ"
+    },
+    {
+      "name": "Standalone: ни одного http(s)-запроса; из file:// — только сам документ",
+      "ok": true,
+      "detail": "http=0, file=1 (miniGhost-standalone.html)"
+    },
+    {
+      "name": "Standalone: WebGL2 и Blender-модели на месте",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Standalone: старт, HUD, сцена и модели работают",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Standalone: взаимодействие работает (свеча в библиотеке + Переписчик)",
+      "ok": true,
+      "detail": "ghosts=scribe,keykeeper"
+    },
+    {
+      "name": "Standalone: записки и модальное окно работают",
+      "ok": true,
+      "detail": "noteOpen=true"
+    },
+    {
+      "name": "За весь прогон нет ошибок в консоли браузера",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "За весь прогон нет необработанных исключений на странице",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "За весь прогон нет http(s)-запросов и неудачных загрузок",
+      "ok": true,
+      "detail": "http=0, failed="
+    }
+  ],
+  "failures": [],
+  "shots": [
+    "01-standalone-title.png",
+    "02-standalone-hall.png"
+  ],
+  "timings": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "networkRequests": [],
+  "httpRequests": [],
+  "targets": {
+    "standalone": {
+      "info": {
+        "ready": true,
+        "mode": "play",
+        "manual": true,
+        "elapsed": 0.7,
+        "currentRoom": "library",
+        "target": "library-tome",
+        "ghostStrength": 0.01,
+        "audio": {
+          "context": "running",
+          "ready": true,
+          "enabled": true,
+          "music": true,
+          "zone": "library",
+          "master": 0.8,
+          "voices": 19,
+          "musicVoices": 0,
+          "disposed": false,
+          "samples": 71,
+          "samplesTotal": 150,
+          "samplesFailed": 0,
+          "theme": "gallery",
+          "emitters": [
+            "hallFire"
+          ]
+        },
+        "world": {
+          "draws": 16,
+          "buildMs": 418
+        },
+        "heroes": [
+          "armor",
+          "bust",
+          "gargoyle",
+          "owl",
+          "raven"
+        ],
+        "heroInfo": [
+          {
+            "key": "armor",
+            "meshes": 12,
+            "tris": 1448
+          },
+          {
+            "key": "bat",
+            "meshes": 15,
+            "tris": 1064
+          },
+          {
+            "key": "bust",
+            "meshes": 11,
+            "tris": 1454
+          },
+          {
+            "key": "butter_churn",
+            "meshes": 9,
+            "tris": 1418
+          },
+          {
+            "key": "censer",
+            "meshes": 8,
+            "tris": 2266
+          },
+          {
+            "key": "chess_table",
+            "meshes": 15,
+            "tris": 3464
+          },
+          {
+            "key": "cuckoo_clock",
+            "meshes": 25,
+            "tris": 2548
+          },
+          {
+            "key": "dollhouse",
+            "meshes": 27,
+            "tris": 2982
+          },
+          {
+            "key": "flytrap",
+            "meshes": 22,
+            "tris": 2276
+          },
+          {
+            "key": "garden_gnome",
+            "meshes": 16,
+            "tris": 1722
+          },
+          {
+            "key": "gargoyle",
+            "meshes": 7,
+            "tris": 1354
+          },
+          {
+            "key": "gramophone",
+            "meshes": 17,
+            "tris": 2024
+          },
+          {
+            "key": "harp",
+            "meshes": 9,
+            "tris": 1856
+          },
+          {
+            "key": "item_horse",
+            "meshes": 9,
+            "tris": 1156
+          },
+          {
+            "key": "item_quill",
+            "meshes": 5,
+            "tris": 528
+          },
+          {
+            "key": "item_ring",
+            "meshes": 8,
+            "tris": 1238
+          },
+          {
+            "key": "item_salt",
+            "meshes": 12,
+            "tris": 1234
+          },
+          {
+            "key": "item_score",
+            "meshes": 6,
+            "tris": 972
+          },
+          {
+            "key": "item_seed",
+            "meshes": 8,
+            "tris": 1138
+          },
+          {
+            "key": "owl",
+            "meshes": 11,
+            "tris": 1072
+          },
+          {
+            "key": "pot_rack",
+            "meshes": 36,
+            "tris": 2790
+          },
+          {
+            "key": "raven",
+            "meshes": 10,
+            "tris": 1140
+          },
+          {
+            "key": "samovar",
+            "meshes": 12,
+            "tris": 2244
+          },
+          {
+            "key": "scales",
+            "meshes": 15,
+            "tris": 1292
+          },
+          {
+            "key": "skull_candle",
+            "meshes": 13,
+            "tris": 2030
+          },
+          {
+            "key": "spinning_wheel",
+            "meshes": 13,
+            "tris": 2678
+          },
+          {
+            "key": "stag_head",
+            "meshes": 13,
+            "tris": 1806
+          },
+          {
+            "key": "trophy_shield",
+            "meshes": 18,
+            "tris": 1662
+          },
+          {
+            "key": "weeping_angel",
+            "meshes": 10,
+            "tris": 2862
+          }
+        ],
+        "heroErrors": [],
+        "roomsVisible": [
+          "hall",
+          "orangery"
+        ],
+        "entities": {
+          "ghosts": [],
+          "cat": {
+            "x": 6.25,
+            "z": 5.06
+          },
+          "miceOut": 0
+        },
+        "content": {
+          "candles": 1,
+          "ghosts": 1,
+          "notes": 1,
+          "visited": 2,
+          "quietHour": false,
+          "hasCheese": false,
+          "catFed": false,
+          "catPets": 0
+        },
+        "perf": {
+          "mode": "auto",
+          "qualityLabel": "Авто",
+          "width": 576,
+          "height": 360,
+          "calls": 564,
+          "triangles": 211974,
+          "fps": 43,
+          "frameMs": 23.1,
+          "autoIndex": 0,
+          "gl": {
+            "webgl2": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+          }
+        },
+        "gl": {
+          "webgl2": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      },
+      "state": {
+        "version": 2,
+        "started": true,
+        "createdAt": 1797952678471,
+        "savedAt": 1797952679717,
+        "elapsed": 0.7228999999985098,
+        "room": "library",
+        "visited": {
+          "hall": true,
+          "library": true,
+          "dining": false,
+          "kitchen": false,
+          "chapel": false,
+          "orangery": false,
+          "cellar": false,
+          "observatory": false
+        },
+        "candles": {
+          "library": true,
+          "dining": false,
+          "kitchen": false,
+          "chapel": false,
+          "orangery": false
+        },
+        "notes": [
+          "n_margin"
+        ],
+        "ghosts": {
+          "scribe": {
+            "seen": true,
+            "count": 4
+          }
+        },
+        "hasCheese": false,
+        "quietHour": false,
+        "endingSeen": false,
+        "flags": {
+          "chestOpen": false,
+          "tomeRead": true,
+          "globeSpun": false,
+          "ladderNudged": false,
+          "musicBoxPlayed": false,
+          "portraitSeen": false,
+          "cauldronStirred": false,
+          "organPlayed": false,
+          "windowSeen": false,
+          "fountainStarted": false,
+          "swingPushed": false,
+          "cheeseTaken": false,
+          "cheesePlaced": false,
+          "catFed": false,
+          "mirrorSeen": false,
+          "clockSeen": false,
+          "fireStoked": false,
+          "bellTried": false,
+          "catSpotted": false,
+          "miceSpotted": false,
+          "ghostAutoSeen": false
+        },
+        "counters": {
+          "interactions": 2,
+          "ghostEncounters": 4,
+          "catPets": 0,
+          "catFed": 0,
+          "miceSeen": 0,
+          "bellAttempts": 0,
+          "notesRead": 0
+        },
+        "stats": {
+          "endings": 0,
+          "steps": 0,
+          "distance": 0
+        },
+        "items": {},
+        "letters": [],
+        "asked": {},
+        "uses": {},
+        "cellarOpen": false,
+        "towerOpen": false,
+        "sixth": false,
+        "dawn": false
+      }
+    }
+  },
+  "perf": null,
+  "finishedAt": "2026-12-22T15:18:00.223Z",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "ok": true,
+  "fatal": null
+}

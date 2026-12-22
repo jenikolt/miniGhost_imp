@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-22T13:38:04.816Z",
+  "startedAt": "2026-12-22T15:20:17.664Z",
   "tool": "tools/qa.mjs",
   "node": "v24.20.0",
   "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -17,9 +17,9 @@
       "detail": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 "
     },
     {
-      "name": "Blender-модели загружены из HTML-блока: 5 из 5, без ошибок",
+      "name": "Blender-модели загружены из HTML-блока, без ошибок",
       "ok": true,
-      "detail": "armor, gargoyle, bust, owl, raven"
+      "detail": "armor, bust, gargoyle, owl, raven"
     },
     {
       "name": "Титул: заголовок, кнопка «Начать дозор», сохранений нет",
@@ -34,7 +34,7 @@
     {
       "name": "Скрипты и стили index.html — только локальные",
       "ok": true,
-      "detail": "./css/fonts.css, ./css/style.css"
+      "detail": "./css/fonts.css, ./css/style.css, ./css/story.css"
     },
     {
       "name": "Нет сетевых ресурсов при загрузке (интернет не нужен)",
@@ -64,7 +64,7 @@
     {
       "name": "Web Audio разблокирован жестом: контекст running",
       "ok": true,
-      "detail": "{\"context\":\"running\",\"ready\":true,\"enabled\":true,\"music\":true,\"zone\":\"hall\",\"master\":0.8,\"voices\":5,\"musicVoices\":0,\"disposed\":false}"
+      "detail": "{\"context\":\"running\",\"ready\":true,\"enabled\":true,\"music\":true,\"zone\":\"hall\",\"master\":0.8,\"voices\":2,\"musicVoices\":0,\"disposed\":false,\"samples\":19,\"samplesTotal\":150,\"samplesFailed\":0,\"theme\":\"gallery\",\"emitters\":[\"hallFire\",\"diningFire\"]}"
     },
     {
       "name": "После старта курсор не захвачен (автотест, обзор перетаскиванием)",
@@ -79,7 +79,7 @@
     {
       "name": "Призрак появляется сам: режиссёр выпустил гостя за 33 с тишины",
       "ok": true,
-      "detail": "встреч: 1, активны: wanderer"
+      "detail": "встреч: 1, активны: child"
     },
     {
       "name": "W двигает игрока вперёд (восток из спавна)",
@@ -94,7 +94,7 @@
     {
       "name": "Стена останавливает игрока (z ≈ -2.87, не проходим насквозь)",
       "ok": true,
-      "detail": "x=0.5, z=-2.87"
+      "detail": "x=-1.3, z=-2.87"
     },
     {
       "name": "Проём галерея→библиотека проходим: игрок в библиотеке",
@@ -112,14 +112,14 @@
       "detail": "z=-6.13"
     },
     {
-      "name": "Все 22 hotspot'а наводятся прицелом и показывают подсказку E",
+      "name": "Все доступные hotspot'ы наводятся прицелом и показывают подсказку E",
       "ok": true,
-      "detail": "ok 22/22"
+      "detail": "ok 73/73"
     },
     {
-      "name": "Целями охвачены все 6 комнат",
+      "name": "Целями охвачены 7 комнат (башня ещё заперта)",
       "ok": true,
-      "detail": "hall, library, dining, kitchen, chapel, orangery"
+      "detail": "hall, library, dining, kitchen, chapel, orangery, cellar, observatory"
     },
     {
       "name": "Камин: «Пошевелить угли» — флаг и ответная реплика",
@@ -149,37 +149,37 @@
     {
       "name": "Часы: осмотр будят Полуночного странника",
       "ok": true,
-      "detail": "ghosts=wanderer"
+      "detail": "ghosts=wanderer,keykeeper"
     },
     {
       "name": "Зеркало: за стеклом появляется Хозяйка Вереска",
       "ok": true,
-      "detail": "ghosts=lady"
+      "detail": "ghosts=lady,keykeeper"
     },
     {
       "name": "Свеча памяти «library»: зажжена, призрак scribe явился",
       "ok": true,
-      "detail": "candles=1/5, ghosts=scribe, toasts=◌Новый призрак в журнале: Переписчик"
+      "detail": "candles=1/5, ghosts=scribe,keykeeper, toasts=◌Новый призрак в журнале: Переписчик"
     },
     {
       "name": "Свеча памяти «dining»: зажжена, призрак lady явился",
       "ok": true,
-      "detail": "candles=2/5, ghosts=lady, toasts=✦Хозяйка Вереска кивает вам из-за стола. Одна из пар за столом — лишняя."
+      "detail": "candles=2/5, ghosts=lady,keykeeper,scribe, toasts=✦Хозяйка Вереска кивает вам из-за стола. Одна из пар за столом — лишняя."
     },
     {
       "name": "Свеча памяти «kitchen»: зажжена, призрак cook явился",
       "ok": true,
-      "detail": "candles=3/5, ghosts=cook, toasts=◌Новый призрак в журнале: Старый повар"
+      "detail": "candles=3/5, ghosts=cook,keykeeper,scribe,lady, toasts=◌Новый призрак в журнале: Старый повар"
     },
     {
       "name": "Свеча памяти «chapel»: зажжена, призрак organist явился",
       "ok": true,
-      "detail": "candles=4/5, ghosts=organist, toasts=◌Новый призрак в журнале: Органист"
+      "detail": "candles=4/5, ghosts=organist,keykeeper,scribe,lady,cook, toasts=◌Новый призрак в журнале: Органист"
     },
     {
       "name": "Свеча памяти «orangery»: зажжена, призрак gardener явился",
       "ok": true,
-      "detail": "candles=5/5, ghosts=gardener, toasts=◈Все пять свечей памяти горят. Полночный колокол ждёт в Главной галерее."
+      "detail": "candles=5/5, ghosts=gardener,keykeeper,scribe,lady,cook,organist, toasts=◈Все пять свечей памяти горят. Полночный колокол ждёт в Главной галерее."
     },
     {
       "name": "Все 5 свечей памяти горят; цель меняется на Полночный колокол",
@@ -189,12 +189,12 @@
     {
       "name": "Библиотека: раскрытый том даёт записку «На полях…» и Переписчика",
       "ok": true,
-      "detail": "На полях «Книги забытых имён» / ghosts=scribe"
+      "detail": "На полях «Книги забытых имён» / ghosts=keykeeper,scribe,lady,cook,organist,gardener"
     },
     {
       "name": "Глобус: крутится и приводит странника",
       "ok": true,
-      "detail": "ghosts=wanderer"
+      "detail": "ghosts=wanderer,keykeeper,scribe,lady,cook,organist,gardener"
     },
     {
       "name": "Стремянка: скрипит и сдвигается",
@@ -204,12 +204,12 @@
     {
       "name": "Музыкальная шкатулка: вальс и Танцующая тень",
       "ok": true,
-      "detail": "ghosts=dancer"
+      "detail": "ghosts=dancer,keykeeper,scribe,lady,cook,organist,gardener"
     },
     {
       "name": "Портрет хозяйки: записка «Приглашение…» и гостья",
       "ok": true,
-      "detail": "Приглашение на поздний ужин / ghosts=lady"
+      "detail": "Приглашение на поздний ужин / ghosts=keykeeper,scribe,lady,cook,organist,gardener"
     },
     {
       "name": "Кусок сыра взят со стола; hotspot исчезает из прицела",
@@ -224,12 +224,12 @@
     {
       "name": "Сыр положен в миску; Уголёк отправляется к ней",
       "ok": true,
-      "detail": "cat=toBowl@8.95,7.07"
+      "detail": "cat=toBowl@9.31,7.47"
     },
     {
       "name": "Уголёк доедает сыр из миски: событие fed, флаг catFed, доверие",
       "ok": true,
-      "detail": "states: toBowl@8.6,6.7 → eat@6.3,4.3 → eat@6.3,4.3 | cat=follow"
+      "detail": "states: toBowl@9.0,7.1 → eat@6.4,4.4 → eat@6.4,4.4 | cat=follow"
     },
     {
       "name": "После угощения Уголёк следует за игроком (follow, mood content)",
@@ -239,12 +239,12 @@
     {
       "name": "Мыши замечены и попали в журнал (флаги/счётчики)",
       "ok": true,
-      "detail": "miceSeen=3, maxOut=4, flag=true"
+      "detail": "miceSeen=4, maxOut=4, flag=true"
     },
     {
       "name": "Кот наводится прицелом: подсказка «Погладить Уголька»",
       "ok": true,
-      "detail": "{\"ok\":true,\"prompt\":\"Погладить Уголька\",\"at\":[6.38,5.35],\"cat\":{\"x\":6.38,\"z\":4.3,\"state\":\"follow\",\"hud\":{\"text\":\"Следует за вами\",\"mood\":\"content\"}}}"
+      "detail": "{\"ok\":true,\"prompt\":\"Погладить Уголька\",\"at\":[6.36,5.41],\"cat\":{\"x\":6.36,\"z\":4.36,\"state\":\"follow\",\"hud\":{\"text\":\"Следует за вами\",\"mood\":\"content\"}}}"
     },
     {
       "name": "Поглаживание: счётчик, мурчание, кот в состоянии pet",
@@ -254,32 +254,32 @@
     {
       "name": "Котёл: «Рецепт от тоски», Старый повар и помешивание",
       "ok": true,
-      "detail": "Рецепт от тоски / ghosts=cook"
+      "detail": "Рецепт от тоски / ghosts=keykeeper,scribe,lady,cook,organist,gardener"
     },
     {
       "name": "Орган: играет, является Органист",
       "ok": true,
-      "detail": "ghosts=organist, toast=♫Орган оживает. Трубы вздыхают, и в часовне становится на одного слушателя больше."
+      "detail": "ghosts=keykeeper,scribe,lady,cook,organist,gardener, toast=♫Орган оживает. Трубы вздыхают, и в часовне становится на одного слушателя больше."
     },
     {
       "name": "Витраж: «Гимн полуночи» и странник в часовне",
       "ok": true,
-      "detail": "Гимн полуночи / ghosts=wanderer"
+      "detail": "Гимн полуночи / ghosts=wanderer,keykeeper,scribe,lady,cook,organist,gardener"
     },
     {
       "name": "Фонтан: оживает, даёт «Записку садовника» и Садовника",
       "ok": true,
-      "detail": "Записка садовника / ghosts=gardener"
+      "detail": "Записка садовника / ghosts=keykeeper,scribe,lady,cook,organist,gardener"
     },
     {
       "name": "Качели: качаются, на них Маленький гость",
       "ok": true,
-      "detail": "ghosts=child, toast=◌Новый призрак в журнале: Маленький гость"
+      "detail": "ghosts=child,keykeeper,scribe,lady,cook,organist,gardener, toast=◌Веревки натягиваются, доски взлетают вверх. Ветер здесь ни при чём."
     },
     {
-      "name": "Все 8 призраков встречены (5 свечей + 3 предметных/случайных)",
+      "name": "Все 8 призраков первого акта встречены",
       "ok": true,
-      "detail": "wanderer, lady, scribe, cook, organist, gardener, dancer, child"
+      "detail": "child, keykeeper, wanderer, lady, scribe, cook, organist, gardener, dancer"
     },
     {
       "name": "Все 6 записок найдены и сохранены в журнале",
@@ -344,7 +344,7 @@
     {
       "name": "В журнале 5 разделов: Цель, Комнаты, Призраки, Записки, Обитатели",
       "ok": true,
-      "detail": "✦Цель! | ⌂Комнаты6/6 | ◌Призраки8/8 | ✎Записки6/6 | ◇Обитатели"
+      "detail": "✦Цель! | ⌂Комнаты8/8 | ◌Призраки9/10 | ✎Записки6/9 | ◇Обитатели"
     },
     {
       "name": "Цель в журнале: все свечи горят, остался колокол",
@@ -352,9 +352,9 @@
       "detail": "ЦЕЛЬ ДОЗОРА Остался один удар колокола  Все пять свечей памяти горят. "
     },
     {
-      "name": "Карта замка: SVG с 6 комнатами, текущая — галерея",
+      "name": "Карта замка: SVG с 8 комнатами, текущая — галерея",
       "ok": true,
-      "detail": "{\"cards\":6,\"rects\":12}"
+      "detail": "{\"cards\":8,\"rects\":16}"
     },
     {
       "name": "Карта подписана по-русски (все комнаты)",
@@ -362,9 +362,9 @@
       "detail": "ГАЛЕРЕЯвы здесьБИБЛИОТЕКАсвеча горитТРАПЕЗНАЯсвеча горитКУХНЯсвеча горитЧАСОВНЯсвеча горитЗИМНИЙ САДсвеча гори"
     },
     {
-      "name": "Журнал призраков: 8 карточек, все 8 встречены",
+      "name": "Журнал призраков: 10 карточек, не меньше 8 встречены",
       "ok": true,
-      "detail": "{\"cards\":8,\"seen\":8}"
+      "detail": "{\"cards\":10,\"seen\":9}"
     },
     {
       "name": "Журнал обитателей: Уголёк (сыр съеден, поглаживания) и мыши",
@@ -372,9 +372,9 @@
       "detail": "ТЕ, КТО НЕ ПРИЗРАК Обитатели замка Пока смотритель зажигает свечи, кто-то должен следить за мышами. Этим в замке занимается кот Уголёк — с переменным успехом. У"
     },
     {
-      "name": "Журнал записок: 6 найденных, 0 закрытых",
+      "name": "Журнал записок: 6 найденных, 3 закрытых (погреб и башня)",
       "ok": true,
-      "detail": "{\"cards\":6,\"readable\":6,\"locked\":0}"
+      "detail": "{\"cards\":9,\"readable\":6,\"locked\":3}"
     },
     {
       "name": "Записка из журнала открывается в режиме чтения",
@@ -417,14 +417,14 @@
       "detail": ""
     },
     {
-      "name": "Настройка «Низкое качество»: внутренний буфер 180p и сохраняется",
+      "name": "Настройка «Низкое качество»: внутренний буфер 240p и сохраняется",
       "ok": true,
-      "detail": "{\"mode\":\"low\",\"h\":180,\"saved\":\"low\"}"
+      "detail": "{\"mode\":\"low\",\"h\":240,\"saved\":\"low\"}"
     },
     {
-      "name": "Возврат «Авто»: качество снова 270p",
+      "name": "Возврат «Авто»: качество снова 360p",
       "ok": true,
-      "detail": "{\"mode\":\"auto\",\"h\":270}"
+      "detail": "{\"mode\":\"auto\",\"h\":360}"
     },
     {
       "name": "Чувствительность мыши меняется ползунком (1.4×)",
@@ -487,9 +487,9 @@
       "detail": "mode=ending"
     },
     {
-      "name": "Финал: 5/5 свечей, 8/8 призраков, 6/6 записок, поглаживания и время",
+      "name": "Финал: свечи, призраки, записки, поглаживания и время",
       "ok": true,
-      "detail": "5/5 | СВЕЧЕЙ ПАМЯТИ | 8/8 | ПРИЗРАКОВ ВСТРЕЧЕНО | 6/6 | ЗАПИСОК НАЙДЕНО | 1 | ПОГЛАЖИВАНИЙ УГОЛЬКА | 01:00 | ВРЕМЯ ДОЗОРА"
+      "detail": "5/5 | СВЕЧЕЙ ПАМЯТИ | 9/10 | ПРИЗРАКОВ ВСТРЕЧЕНО | 6/9 | ЗАПИСОК НАЙДЕНО | 1 | ПОГЛАЖИВАНИЙ УГОЛЬКА | 01:04 | ВРЕМЯ ДОЗОРА"
     },
     {
       "name": "«Остаться в замке»: игра продолжается в тихом часе, HUD снова виден",
@@ -504,7 +504,7 @@
     {
       "name": "После перезагрузки сохранение подхвачено: «Вернуться в замок», тихий час",
       "ok": true,
-      "detail": "Вернуться в замок | Дозор сохранён · Свечей: 5/5 · Призраков: 8/8 · Записок: 6/6 · В замке: 01:00 · Тихий час наступил"
+      "detail": "Вернуться в замок | Дозор сохранён · Свечей: 5/5 · Призраков: 9/10 · Записок: 6/9 · В замке: 01:04 · Тихий час наступил"
     },
     {
       "name": "Продолжение тихого часа: свечи, записки, призраки и цель восстановлены",
@@ -534,7 +534,7 @@
     {
       "name": "В standalone нет внешних скриптов и стилей",
       "ok": true,
-      "detail": "inline CSS 1311 КБ"
+      "detail": "inline CSS 1316 КБ"
     },
     {
       "name": "Standalone: ни одного http(s)-запроса; из file:// — только сам документ",
@@ -542,19 +542,19 @@
       "detail": "http=0, file=1 (miniGhost-standalone.html)"
     },
     {
-      "name": "Standalone: WebGL2 и 5 Blender-моделей на месте",
+      "name": "Standalone: WebGL2 и Blender-модели на месте",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "Standalone: старт, HUD, сцена и все 5 моделей работают",
+      "name": "Standalone: старт, HUD, сцена и модели работают",
       "ok": true,
       "detail": ""
     },
     {
       "name": "Standalone: взаимодействие работает (свеча в библиотеке + Переписчик)",
       "ok": true,
-      "detail": "ghosts=scribe"
+      "detail": "ghosts=scribe,keykeeper"
     },
     {
       "name": "Standalone: записки и модальное окно работают",
@@ -564,32 +564,32 @@
     {
       "name": "Реальный темп кадров играбелен: ≥ 30 кадров/с (GPU)",
       "ok": true,
-      "detail": "55 fps, буфер 432x270, ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct"
+      "detail": "55 fps, буфер 576x360, ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct"
     },
     {
-      "name": "Авто-качество удерживает внутренний буфер ≤ 270p при нагрузке",
+      "name": "Авто-качество удерживает внутренний буфер ≤ 360p при нагрузке",
       "ok": true,
-      "detail": "432x270 (autoIndex=0)"
+      "detail": "576x360 (autoIndex=0)"
     },
     {
       "name": "Основной поток браузера не перегружен: task < 550 мс/с, script < 300 мс/с",
       "ok": true,
-      "detail": "task 0.3, script 0.2"
+      "detail": "task 0.3, script 0.3"
     },
     {
       "name": "Нагрузка на CPU умеренная для текущего рендера (не более 85% всех ядер)",
       "ok": true,
-      "detail": "41.3% хоста, 6.68 ядра"
+      "detail": "16.2% хоста, 2.61 ядра"
     },
     {
       "name": "Память JS в норме (< 220 МБ)",
       "ok": true,
-      "detail": "27.9 МБ"
+      "detail": "50.4 МБ"
     },
     {
       "name": "Звуковой движок не копит голоса (< 28 sfx)",
       "ok": true,
-      "detail": "voices=0"
+      "detail": "voices=2"
     },
     {
       "name": "1280×720: титул без горизонтальной прокрутки, кнопка старта в кадре",
@@ -599,7 +599,7 @@
     {
       "name": "390×844: титул адаптируется без горизонтального переполнения",
       "ok": true,
-      "detail": "{\"startW\":350,\"overflow\":0,\"canvas\":{\"w\":160,\"h\":270}}"
+      "detail": "{\"startW\":350,\"overflow\":0,\"canvas\":{\"w\":390,\"h\":844}}"
     },
     {
       "name": "За весь прогон нет ошибок в консоли браузера",
@@ -679,10 +679,10 @@
         "perf": {
           "mode": "auto",
           "qualityLabel": "Авто",
-          "width": 432,
-          "height": 270,
-          "calls": 468,
-          "triangles": 95050,
+          "width": 576,
+          "height": 360,
+          "calls": 608,
+          "triangles": 217010,
           "fps": 60,
           "frameMs": 16.7,
           "autoIndex": 0,
@@ -693,8 +693,8 @@
         },
         "heroes": [
           "armor",
-          "gargoyle",
           "bust",
+          "gargoyle",
           "owl",
           "raven"
         ],
@@ -858,19 +858,376 @@
         "target": "orangery-swing",
         "prompt": "Толкнуть старые качели",
         "ok": true
+      },
+      {
+        "id": "cellar-rack",
+        "room": "cellar",
+        "target": "cellar-rack",
+        "prompt": "Достать бутылку с годом",
+        "ok": true
+      },
+      {
+        "id": "cellar-table",
+        "room": "cellar",
+        "target": "cellar-table",
+        "prompt": "Поднять пыльный кубок",
+        "ok": true
+      },
+      {
+        "id": "cellar-keys",
+        "room": "cellar",
+        "target": "cellar-keys",
+        "prompt": "Тронуть доску со ста ключами",
+        "ok": true
+      },
+      {
+        "id": "cellar-barrel",
+        "room": "cellar",
+        "target": "cellar-barrel",
+        "prompt": "Постучать по большому чану",
+        "ok": true
+      },
+      {
+        "id": "cellar-press",
+        "room": "cellar",
+        "target": "cellar-press",
+        "prompt": "Повернуть винт старого пресса",
+        "ok": true
+      },
+      {
+        "id": "cellar-niche",
+        "room": "cellar",
+        "target": "cellar-niche",
+        "prompt": "Заглянуть в замурованную нишу",
+        "ok": true
+      },
+      {
+        "id": "cellar-drawing",
+        "room": "cellar",
+        "target": "cellar-drawing",
+        "prompt": "Рассмотреть рисунок мелом",
+        "ok": true
+      },
+      {
+        "id": "cellar-grate",
+        "room": "cellar",
+        "target": "cellar-grate",
+        "prompt": "Заглянуть под решётку",
+        "ok": true
+      },
+      {
+        "id": "cellar-chains",
+        "room": "cellar",
+        "target": "cellar-chains",
+        "prompt": "Качнуть цепь с крюком",
+        "ok": true
+      },
+      {
+        "id": "cellar-mousehole",
+        "room": "cellar",
+        "target": "cellar-mousehole",
+        "prompt": "Постучать в крошечную дверь",
+        "ok": true
+      },
+      {
+        "id": "observatory-telescope",
+        "room": "observatory",
+        "target": "observatory-telescope",
+        "prompt": "Посмотреть в телескоп",
+        "ok": true
+      },
+      {
+        "id": "observatory-orrery",
+        "room": "observatory",
+        "target": "observatory-orrery",
+        "prompt": "Запустить модель небесных сфер",
+        "ok": true
+      },
+      {
+        "id": "observatory-candle",
+        "room": "observatory",
+        "target": "observatory-candle",
+        "prompt": "Зажечь безымянную свечу",
+        "ok": true
+      },
+      {
+        "id": "observatory-book",
+        "room": "observatory",
+        "target": "observatory-book",
+        "prompt": "Прочитать Книгу смотрителей",
+        "ok": true
+      },
+      {
+        "id": "observatory-chart",
+        "room": "observatory",
+        "target": "observatory-chart",
+        "prompt": "Изучить карту неба",
+        "ok": true
+      },
+      {
+        "id": "observatory-suitcase",
+        "room": "observatory",
+        "target": "observatory-suitcase",
+        "prompt": "Открыть старый чемодан",
+        "ok": true
+      },
+      {
+        "id": "observatory-bed",
+        "room": "observatory",
+        "target": "observatory-bed",
+        "prompt": "Поправить лоскутный плед",
+        "ok": true
+      },
+      {
+        "id": "observatory-board",
+        "room": "observatory",
+        "target": "observatory-board",
+        "prompt": "Прочитать расчёты на доске",
+        "ok": true
+      },
+      {
+        "id": "observatory-jar",
+        "room": "observatory",
+        "target": "observatory-jar",
+        "prompt": "Постучать по банке со звездой",
+        "ok": true
+      },
+      {
+        "id": "observatory-globe",
+        "room": "observatory",
+        "target": "observatory-globe",
+        "prompt": "Крутить глобус звёздного неба",
+        "ok": true
+      },
+      {
+        "id": "observatory-meteor",
+        "room": "observatory",
+        "target": "observatory-meteor",
+        "prompt": "Коснуться стеклянного колпака",
+        "ok": true
+      },
+      {
+        "id": "observatory-stars",
+        "room": "observatory",
+        "target": "observatory-stars",
+        "prompt": "Качнуть бумажные звёзды",
+        "ok": true
+      },
+      {
+        "id": "extra-chess",
+        "room": "hall",
+        "target": "extra-chess",
+        "prompt": "Сделать ход начатая партия",
+        "ok": true
+      },
+      {
+        "id": "extra-wheel",
+        "room": "hall",
+        "target": "extra-wheel",
+        "prompt": "Качнуть старая прялка",
+        "ok": true
+      },
+      {
+        "id": "extra-stag",
+        "room": "hall",
+        "target": "extra-stag",
+        "prompt": "Поздороваться с оленем на стене",
+        "ok": true
+      },
+      {
+        "id": "extra-shield",
+        "room": "hall",
+        "target": "extra-shield",
+        "prompt": "Тронуть щит с вересковым гербом",
+        "ok": true
+      },
+      {
+        "id": "extra-harp",
+        "room": "library",
+        "target": "extra-harp",
+        "prompt": "Коснуться струн арфа",
+        "ok": true
+      },
+      {
+        "id": "extra-cuckoo",
+        "room": "library",
+        "target": "extra-cuckoo",
+        "prompt": "Подтолкнуть часы с кукушкой",
+        "ok": true
+      },
+      {
+        "id": "extra-scales",
+        "room": "library",
+        "target": "extra-scales",
+        "prompt": "Качнуть весы переписчика",
+        "ok": true
+      },
+      {
+        "id": "extra-skull",
+        "room": "library",
+        "target": "extra-skull",
+        "prompt": "Расспросить череп-подсвечник",
+        "ok": true
+      },
+      {
+        "id": "extra-samovar",
+        "room": "dining",
+        "target": "extra-samovar",
+        "prompt": "Раздуть самовар",
+        "ok": true
+      },
+      {
+        "id": "extra-dollhouse",
+        "room": "dining",
+        "target": "extra-dollhouse",
+        "prompt": "Заглянуть в кукольный замок",
+        "ok": true
+      },
+      {
+        "id": "extra-gramophone",
+        "room": "dining",
+        "target": "extra-gramophone",
+        "prompt": "Завести граммофон",
+        "ok": true
+      },
+      {
+        "id": "extra-pans",
+        "room": "kitchen",
+        "target": "extra-pans",
+        "prompt": "Провести рукой по медным кастрюлям",
+        "ok": true
+      },
+      {
+        "id": "extra-churn",
+        "room": "kitchen",
+        "target": "extra-churn",
+        "prompt": "Сбить масло",
+        "ok": true
+      },
+      {
+        "id": "extra-angel",
+        "room": "chapel",
+        "target": "extra-angel",
+        "prompt": "Утешить плачущего ангела",
+        "ok": true
+      },
+      {
+        "id": "extra-censer",
+        "room": "chapel",
+        "target": "extra-censer",
+        "prompt": "Качнуть кадило",
+        "ok": true
+      },
+      {
+        "id": "extra-bat",
+        "room": "chapel",
+        "target": "extra-bat",
+        "prompt": "Окликнуть летучую мышь",
+        "ok": true
+      },
+      {
+        "id": "extra-flytrap",
+        "room": "orangery",
+        "target": "extra-flytrap",
+        "prompt": "Погладить хищный цветок",
+        "ok": true
+      },
+      {
+        "id": "extra-gnome",
+        "room": "orangery",
+        "target": "extra-gnome",
+        "prompt": "Поприветствовать садового гнома",
+        "ok": true
+      },
+      {
+        "id": "extra-chimes",
+        "room": "orangery",
+        "target": "extra-chimes",
+        "prompt": "Тронуть музыку ветра",
+        "ok": true
+      },
+      {
+        "id": "item-quill",
+        "room": "chapel",
+        "target": "item-quill",
+        "prompt": "Взять серебряное перо",
+        "ok": true
+      },
+      {
+        "id": "item-ring",
+        "room": "orangery",
+        "target": "item-ring",
+        "prompt": "Взять кольцо с вереском",
+        "ok": true
+      },
+      {
+        "id": "item-salt",
+        "room": "cellar",
+        "target": "item-salt",
+        "prompt": "Взять солонку-домик",
+        "ok": true
+      },
+      {
+        "id": "item-score",
+        "room": "library",
+        "target": "item-score",
+        "prompt": "Взять нотный лист",
+        "ok": true
+      },
+      {
+        "id": "item-seed",
+        "room": "dining",
+        "target": "item-seed",
+        "prompt": "Взять светящееся семя",
+        "ok": true
+      },
+      {
+        "id": "item-horse",
+        "room": "kitchen",
+        "target": "item-horse",
+        "prompt": "Взять деревянную лошадку",
+        "ok": true
+      },
+      {
+        "id": "tower-lock",
+        "room": "hall",
+        "target": "tower-lock",
+        "prompt": "Осмотреть буквенный замок",
+        "ok": true
+      },
+      {
+        "id": "cellar-lever",
+        "room": "cellar",
+        "target": "cellar-lever",
+        "prompt": "Отодвинуть засов",
+        "ok": true
+      },
+      {
+        "id": "cellar-door",
+        "room": "dining",
+        "target": "cellar-door",
+        "prompt": "Толкнуть дверь погреба",
+        "ok": true
+      },
+      {
+        "id": "talk-keykeeper",
+        "room": "cellar",
+        "target": "talk-keykeeper",
+        "prompt": "Поговорить с Ключником",
+        "ok": true
       }
     ],
     "cat": {
       "fed": true,
       "journey": [
-        "toBowl@8.6,6.7",
-        "eat@6.3,4.3",
-        "eat@6.3,4.3"
+        "toBowl@9.0,7.1",
+        "eat@6.4,4.4",
+        "eat@6.4,4.4"
       ],
       "observedMiceOut": 4,
       "cat": {
-        "x": 6.38,
-        "z": 4.3,
+        "x": 6.36,
+        "z": 4.36,
         "state": "follow",
         "hud": {
           "text": "Следует за вами",
@@ -881,14 +1238,15 @@
     },
     "progress": {
       "ghostsSeen": [
+        "child",
+        "keykeeper",
         "wanderer",
         "lady",
         "scribe",
         "cook",
         "organist",
         "gardener",
-        "dancer",
-        "child"
+        "dancer"
       ],
       "notes": [
         "n_charter",
@@ -922,7 +1280,7 @@
         "ghostAutoSeen": false
       },
       "interactions": 23,
-      "encounters": 17
+      "encounters": 249
     },
     "ghost_wanderer": {
       "ok": true,
@@ -992,7 +1350,7 @@
       "state": {
         "version": 2,
         "started": false,
-        "createdAt": 1797946719776,
+        "createdAt": 1797952855913,
         "savedAt": 0,
         "elapsed": 0,
         "room": "hall",
@@ -1002,7 +1360,9 @@
           "dining": false,
           "kitchen": false,
           "chapel": false,
-          "orangery": false
+          "orangery": false,
+          "cellar": false,
+          "observatory": false
         },
         "candles": {
           "library": false,
@@ -1052,15 +1412,23 @@
           "endings": 0,
           "steps": 0,
           "distance": 0
-        }
+        },
+        "items": {},
+        "letters": [],
+        "asked": {},
+        "uses": {},
+        "cellarOpen": false,
+        "towerOpen": false,
+        "sixth": false,
+        "dawn": false
       },
       "perf": {
         "mode": "auto",
         "qualityLabel": "Авто",
-        "width": 432,
-        "height": 270,
-        "calls": 468,
-        "triangles": 95050,
+        "width": 576,
+        "height": 360,
+        "calls": 740,
+        "triangles": 336170,
         "fps": 60,
         "frameMs": 16.7,
         "autoIndex": 0,
@@ -1071,7 +1439,7 @@
       },
       "checks": 104
     },
-    "indexFileRequests": 40,
+    "indexFileRequests": 46,
     "standalone": {
       "info": {
         "ready": true,
@@ -1080,7 +1448,7 @@
         "elapsed": 1,
         "currentRoom": "library",
         "target": "library-tome",
-        "ghostStrength": 0,
+        "ghostStrength": 0.02,
         "audio": {
           "context": "running",
           "ready": true,
@@ -1088,18 +1456,25 @@
           "music": true,
           "zone": "library",
           "master": 0.8,
-          "voices": 24,
+          "voices": 18,
           "musicVoices": 0,
-          "disposed": false
+          "disposed": false,
+          "samples": 76,
+          "samplesTotal": 150,
+          "samplesFailed": 0,
+          "theme": "gallery",
+          "emitters": [
+            "hallFire"
+          ]
         },
         "world": {
-          "draws": 0,
-          "buildMs": 269
+          "draws": 16,
+          "buildMs": 310
         },
         "heroes": [
           "armor",
-          "gargoyle",
           "bust",
+          "gargoyle",
           "owl",
           "raven"
         ],
@@ -1110,9 +1485,9 @@
             "tris": 1448
           },
           {
-            "key": "gargoyle",
-            "meshes": 7,
-            "tris": 1354
+            "key": "bat",
+            "meshes": 15,
+            "tris": 1064
           },
           {
             "key": "bust",
@@ -1120,14 +1495,134 @@
             "tris": 1454
           },
           {
+            "key": "butter_churn",
+            "meshes": 9,
+            "tris": 1418
+          },
+          {
+            "key": "censer",
+            "meshes": 8,
+            "tris": 2266
+          },
+          {
+            "key": "chess_table",
+            "meshes": 15,
+            "tris": 3464
+          },
+          {
+            "key": "cuckoo_clock",
+            "meshes": 25,
+            "tris": 2548
+          },
+          {
+            "key": "dollhouse",
+            "meshes": 27,
+            "tris": 2982
+          },
+          {
+            "key": "flytrap",
+            "meshes": 22,
+            "tris": 2276
+          },
+          {
+            "key": "garden_gnome",
+            "meshes": 16,
+            "tris": 1722
+          },
+          {
+            "key": "gargoyle",
+            "meshes": 7,
+            "tris": 1354
+          },
+          {
+            "key": "gramophone",
+            "meshes": 17,
+            "tris": 2024
+          },
+          {
+            "key": "harp",
+            "meshes": 9,
+            "tris": 1856
+          },
+          {
+            "key": "item_horse",
+            "meshes": 9,
+            "tris": 1156
+          },
+          {
+            "key": "item_quill",
+            "meshes": 5,
+            "tris": 528
+          },
+          {
+            "key": "item_ring",
+            "meshes": 8,
+            "tris": 1238
+          },
+          {
+            "key": "item_salt",
+            "meshes": 12,
+            "tris": 1234
+          },
+          {
+            "key": "item_score",
+            "meshes": 6,
+            "tris": 972
+          },
+          {
+            "key": "item_seed",
+            "meshes": 8,
+            "tris": 1138
+          },
+          {
             "key": "owl",
             "meshes": 11,
             "tris": 1072
           },
           {
+            "key": "pot_rack",
+            "meshes": 36,
+            "tris": 2790
+          },
+          {
             "key": "raven",
             "meshes": 10,
             "tris": 1140
+          },
+          {
+            "key": "samovar",
+            "meshes": 12,
+            "tris": 2244
+          },
+          {
+            "key": "scales",
+            "meshes": 15,
+            "tris": 1292
+          },
+          {
+            "key": "skull_candle",
+            "meshes": 13,
+            "tris": 2030
+          },
+          {
+            "key": "spinning_wheel",
+            "meshes": 13,
+            "tris": 2678
+          },
+          {
+            "key": "stag_head",
+            "meshes": 13,
+            "tris": 1806
+          },
+          {
+            "key": "trophy_shield",
+            "meshes": 18,
+            "tris": 1662
+          },
+          {
+            "key": "weeping_angel",
+            "meshes": 10,
+            "tris": 2862
           }
         ],
         "heroErrors": [],
@@ -1139,7 +1634,7 @@
           "ghosts": [],
           "cat": {
             "x": 6.25,
-            "z": 5.39
+            "z": 5.38
           },
           "miceOut": 0
         },
@@ -1156,12 +1651,12 @@
         "perf": {
           "mode": "auto",
           "qualityLabel": "Авто",
-          "width": 432,
-          "height": 270,
-          "calls": 468,
-          "triangles": 95050,
-          "fps": 56,
-          "frameMs": 17.9,
+          "width": 576,
+          "height": 360,
+          "calls": 564,
+          "triangles": 211974,
+          "fps": 55,
+          "frameMs": 18.3,
           "autoIndex": 0,
           "gl": {
             "webgl2": true,
@@ -1176,9 +1671,9 @@
       "state": {
         "version": 2,
         "started": true,
-        "createdAt": 1797946723664,
-        "savedAt": 1797946724636,
-        "elapsed": 1.0212000000022354,
+        "createdAt": 1797952860317,
+        "savedAt": 1797952861312,
+        "elapsed": 1.007399999999255,
         "room": "library",
         "visited": {
           "hall": true,
@@ -1186,7 +1681,9 @@
           "dining": false,
           "kitchen": false,
           "chapel": false,
-          "orangery": false
+          "orangery": false,
+          "cellar": false,
+          "observatory": false
         },
         "candles": {
           "library": true,
@@ -1201,7 +1698,7 @@
         "ghosts": {
           "scribe": {
             "seen": true,
-            "count": 2
+            "count": 4
           }
         },
         "hasCheese": false,
@@ -1232,7 +1729,7 @@
         },
         "counters": {
           "interactions": 2,
-          "ghostEncounters": 2,
+          "ghostEncounters": 4,
           "catPets": 0,
           "catFed": 0,
           "miceSeen": 0,
@@ -1243,7 +1740,15 @@
           "endings": 0,
           "steps": 0,
           "distance": 0
-        }
+        },
+        "items": {},
+        "letters": [],
+        "asked": {},
+        "uses": {},
+        "cellarOpen": false,
+        "towerOpen": false,
+        "sixth": false,
+        "dawn": false
       }
     }
   },
@@ -1253,8 +1758,8 @@
     "fpsGate": 30,
     "title": {
       "wallSec": 1.6,
-      "cpuPctHost": 37.4,
-      "busyCores": 6.07,
+      "cpuPctHost": 12.2,
+      "busyCores": 1.96,
       "taskMsPerSec": 0
     },
     "play": {
@@ -1264,22 +1769,22 @@
       "engineFps": 55,
       "engineFrameMs": 18.2,
       "qualityMode": "auto",
-      "buffer": "432x270",
+      "buffer": "576x360",
       "autoIndex": 0,
-      "calls": 524,
-      "triangles": 96530,
-      "cpuPctHost": 41.3,
-      "busyCores": 6.68,
+      "calls": 749,
+      "triangles": 332016,
+      "cpuPctHost": 16.2,
+      "busyCores": 2.61,
       "cores": 16,
       "taskMsPerSec": 0.3,
-      "scriptMsPerSec": 0.2,
+      "scriptMsPerSec": 0.3,
       "layoutMsPerSec": 0,
-      "jsHeapMB": 27.9,
-      "audioVoices": 0
+      "jsHeapMB": 50.4,
+      "audioVoices": 2
     },
     "note": "Headless Chrome с аппаратным GPU (ANGLE). Замеры короткие (1.6 с титул, 3.5 с игра), браузер закрывается сразу после."
   },
-  "finishedAt": "2026-12-22T13:38:56.763Z",
+  "finishedAt": "2026-12-22T15:21:13.839Z",
   "total": 122,
   "passed": 122,
   "failed": 0,

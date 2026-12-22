@@ -1,0 +1,21 @@
+miniGhost · QA  2026-12-22T15:17:49.766Z
+Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe | headless GPU, если доступен | 16 CPU cores
+
+=== 10. Автономный miniGhost-standalone.html (один файл, без сети) ===
+  ok    Standalone открывается по file:// как один файл
+  ok    В standalone нет внешних скриптов и стилей  [inline CSS 1316 КБ]
+  ok    Standalone: ни одного http(s)-запроса; из file:// — только сам документ  [http=0, file=1 (miniGhost-standalone.html)]
+  ok    Standalone: WebGL2 и Blender-модели на месте
+  shot  01-standalone-title.png
+  ok    Standalone: старт, HUD, сцена и модели работают
+  shot  02-standalone-hall.png
+  ok    Standalone: взаимодействие работает (свеча в библиотеке + Переписчик)  [ghosts=scribe,keykeeper]
+  ok    Standalone: записки и модальное окно работают  [noteOpen=true]
+
+=== Сквозные проверки ===
+  ok    За весь прогон нет ошибок в консоли браузера
+  ok    За весь прогон нет необработанных исключений на странице
+  ok    За весь прогон нет http(s)-запросов и неудачных загрузок  [http=0, failed=]
+
+Итог: 10 / 10 проверок пройдено; скриншотов: 2; ошибок: 0
+Скриншоты: screenshots/01-…-02…; отчёт: qa/qa-report.json

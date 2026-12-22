@@ -1,3 +1,4 @@
+/* miniGhost · qa/art-preview.bundle.js — собран esbuild из qa/art-preview.js; офлайн-превью для file://. */
 (() => {
   // node_modules/three/build/three.module.js
   var REVISION = "170";
@@ -22430,9 +22431,9 @@ void main() {
       const g = draw(), tex = new CanvasTexture(toCanvas(g));
       tex.name = "miniGhost:" + name;
       tex.magFilter = NearestFilter;
-      tex.minFilter = NearestFilter;
-      tex.generateMipmaps = false;
-      tex.anisotropy = 1;
+      tex.minFilter = LinearMipmapLinearFilter;
+      tex.generateMipmaps = true;
+      tex.anisotropy = 8;
       tex.colorSpace = SRGBColorSpace;
       tex.wrapS = tex.wrapT = repeat ? RepeatWrapping : ClampToEdgeWrapping;
       tex.needsUpdate = true;
