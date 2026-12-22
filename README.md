@@ -203,7 +203,7 @@ miniGhost/
 ├─ index.html                     — оболочка игры (ссылки на css/ и dist/)
 ├─ miniGhost-standalone.html      — автономная сборка «всё в одном» (~13,4 МБ, из них ~9,7 МБ — звук)
 ├─ css/                           — fonts.css, style.css (UI и HUD), story.css (диалоги, замок)
-├─ assets/fonts/                  — Georgia + JetBrains Mono (кириллица)
+├─ assets/fonts/                  — PT Serif + JetBrains Mono (кириллица)
 ├─ assets/models/*.glb            — Blender-модели (исходные GLB)
 ├─ assets/audio/                  — звуковые сэмплы и лицензии
 ├─ dist/miniGhost.bundle.js       — собранный IIFE-бандл; miniGhost.audio.js — звуки; build-info.json
@@ -296,7 +296,7 @@ node tools/art-qa.mjs          # текстуры и материалы
 - **Видимость комнат:** реквизит дальней комнаты появляется в рендере, когда вы подходите к её двери или поворачиваетесь к ней; это оптимизация под CPU. Стены, полы, потолки и свет присутствуют всегда.
 - **Призраки** не наносят урона; «смерти» и проигрыша нет — это атмосферный дозор, а не экшен.
 - **Модели Blender** встроены в HTML data-блоком, а не в JS: так исходники остаются в лимите 30 000 токенов. Для пересборки моделей нужен Blender MCP на `127.0.0.1:9876`; для обычной сборки игры достаточно `npm run build`.
-- **Шрифты** Georgia и JetBrains Mono лежат локально в `assets/fonts`; в standalone встроены как data URI.
+- **Шрифты** PT Serif и JetBrains Mono (лицензия SIL OFL) лежат локально в `assets/fonts`; в standalone встроены как data URI.
 - **Внешние ассеты** не загружаются: ни одного http(s)-запроса за весь прогон.
 
 ## Команда и процесс

@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-22T18:07:04.840Z",
-  "buildMs": 383,
+  "builtAt": "2026-12-22T18:13:40.014Z",
+  "buildMs": 384,
   "bundle": {
     "path": "dist/miniGhost.bundle.js",
     "bytes": 1579664,
@@ -8,11 +8,11 @@
   },
   "standalone": {
     "path": "miniGhost-standalone.html",
-    "bytes": 13709118,
-    "sha256": "f0f7fabbe0277eae017c6e07219fa8e32b9d2e95e946ccd9679932ed21c35a79"
+    "bytes": 12867931,
+    "sha256": "774d1b44663d9ad22ebeafea7ef131000fad675041d88c71b6c2323a1746a026"
   },
-  "cssBytes": 1353871,
-  "embeddedFonts": 12,
+  "cssBytes": 512684,
+  "embeddedFonts": 16,
   "audio": {
     "keys": 154,
     "rawBytes": 7308836

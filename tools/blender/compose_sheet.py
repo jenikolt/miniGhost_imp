@@ -13,9 +13,9 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 RAW = os.path.join(ROOT, "qa", "blender-models.render.png")
 OUT = os.path.join(ROOT, "qa", "blender-models.png")
 
-SERIF = os.path.join(ROOT, "assets", "fonts", "georgia.ttf")
-SERIF_B = os.path.join(ROOT, "assets", "fonts", "georgiab.ttf")
-SERIF_I = os.path.join(ROOT, "assets", "fonts", "georgiai.ttf")
+SERIF = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", "georgia.ttf")
+SERIF_B = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", "georgiab.ttf")
+SERIF_I = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", "georgiai.ttf")
 MONO = "C:/Windows/Fonts/consola.ttf"
 MONO_B = "C:/Windows/Fonts/consolab.ttf"
 for p in (SERIF, SERIF_B, SERIF_I):
