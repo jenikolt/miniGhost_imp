@@ -4,6 +4,7 @@
 // работают с его состоянием (this), поэтому игровое ядро остаётся компактным.
 import { NOTES, PLAYER } from '../core/config.js';
 import { hasProgress } from '../core/state.js';
+import { QUIET_HOOK } from '../core/story.js';
 
 class GameSession {
   startFromTitle() {
@@ -293,6 +294,9 @@ class GameSession {
           this._sound('uiClick', { gain: 0.6 });
         }
         break;
+      case 'lock':
+        if (this.quest.lock.key(code)) event.preventDefault();
+        break;
       case 'pause':
         if (code === 'KeyJ') { this.openJournal('goal', { fromPause: true }); }
         break;
@@ -306,6 +310,7 @@ class GameSession {
 
   _handleEscape() {
     switch (this.mode) {
+      case 'lock': this.quest.closeLock(); break;
       case 'play': this.pauseGame(); break;
       case 'journal': this.closeJournal(); break;
       case 'note': this.closeNote(); break;
@@ -318,6 +323,7 @@ class GameSession {
   }
 
   interactCurrent() {
+    if (this.mode === 'play' && this.quest && this.quest.dialogue.isOpen) { this.quest.dialogue.advance(); return; }
     if (this.mode !== 'play' || !this.currentTarget) return;
     const target = this.currentTarget;
     this._unlockAudio();
@@ -326,8 +332,9 @@ class GameSession {
   }
 
   // ====================== ФИНАЛЬНЫЙ КИНЕМАТИК ===================================
-  startEndingSequence() {
+  startEndingSequence(opts = {}) {
     if (this.mode !== 'play') return;
+    if (this.quest) this.quest.dialogue.close();
     this.mode = 'cinematic';
     this.input.setEnabled(false);
     this.input.exitPointerLock();
@@ -337,7 +344,8 @@ class GameSession {
     this.hud.clearTransient();
     this.director.stop();
     this.ghostStrength = 0;
-    this._cinematic = { t: 0, spawned: false, duration: 4.6, aim: true };
+    this._cinematic = opts.dawn ? { t: 0, spawned: false, duration: 15, aim: true, dawn: true } : { t: 0, spawned: false, duration: 4.6, aim: true };
+    this.ghosts.clear({ residents: true });
     this.player.vx = 0; this.player.vz = 0;
     this.audio.setZone('hall');
     this._sound('chime', { gain: 0.55 });
@@ -347,6 +355,7 @@ class GameSession {
     const c = this._cinematic;
     if (!c) return;
     c.t += dt;
+    if (c.dawn) { this._updateDawnCinematic(c, dt); return; }
     if (!c.spawned && c.t >= 0.12) {
       c.spawned = true;
       // Прощальный круг призраков в галерее: те, кто был рядом всю ночь.
@@ -372,6 +381,36 @@ class GameSession {
     }
   }
 
+  // Истинный финал: хранители выходят в галерею, Мартин вспоминает себя, окна светлеют.
+  _updateDawnCinematic(c, dt) {
+    if (!c.spawned && c.t > 0.3) {
+      c.spawned = true;
+      this.flash = Math.max(this.flash, 0.25);
+      // Полукруг в центре галереи; камера отходит к западу и смотрит на них.
+      const cast = [['wanderer', 0.6, 0.0], ['child', -0.35, 1.15], ['scribe', 1.5, -1.55], ['lady', 1.5, 1.6], ['cook', 2.9, -1.35], ['gardener', 2.9, 1.45], ['organist', 4.2, -0.75], ['keykeeper', 4.3, 0.85], ['stargazer', 5.4, 0.1]];
+      for (const [id, x, z] of cast) this.ghosts.spawn(id, { x, z, yaw: Math.atan2(-3.7 - x, 0.15 - z), resident: true, facePlayer: true });
+      this._sound('ghostAppear', { gain: 0.35 });
+    }
+    const p = this.player, k = 1 - Math.exp(-1.6 * dt);
+    p.x += (-3.7 - p.x) * k; p.z += (0.15 - p.z) * k;
+    p.aimAt(1.6, 1.45, 0.05, 2.4, dt);
+    if (c.t > 3 && !c.sun) { c.sun = true; this.quest.setDawn(1); this._sound('starChime', { gain: 0.5 }); }
+    if (c.sun && this.ghosts.setTint) {
+      const g = Math.min(1, (c.t - 3) / 6);
+      for (const id of this.ghosts.residentIds) this.ghosts.setTint(id, id === 'wanderer' ? g : g * 0.7);
+    }
+    if (c.t > 6 && !c.joy) { c.joy = true; for (const id of this.ghosts.residentIds) this.ghosts.setEmotion(id, 'joy'); }
+    if (c.t > 11.5 && !c.gone) { c.gone = true; for (const id of [...this.ghosts.residentIds]) this.ghosts.remove(id, { fade: true }); this._sound('ghostVanish', { gain: 0.3 }); }
+    if (c.t >= c.duration) {
+      this._cinematic = null;
+      this.state.finishDawn();
+      this.quest.refresh();
+      this.mode = 'ending';
+      this.hud.setCatStatus({ text: 'Встречает утро', mood: 'content' });
+      this.hud.showEnding(this.state.summary());
+    }
+  }
+
   stayAfterEnding() {
     if (this.mode !== 'ending') return;
     this.hud.closeEnding(true);
@@ -382,7 +421,9 @@ class GameSession {
     this.currentTarget = null;
     this.hud.clearTransient();
     this.hud.setRoom(this.currentRoom, { chapter: false });
-    this.hud.toast('Тихий час. В замке тихо — только свечи, сонный Уголёк и вы.', {
+    if (this.state.data.dawn) this.hud.toast('Утро. Замок впервые отбрасывает тени в другую сторону.', { icon: '☀', tone: 'good', duration: 5200 });
+    else this.hud.toast(QUIET_HOOK, { icon: '◌', tone: 'ghost', duration: 7200 });
+    if (!this.state.data.dawn) this.hud.toast('Тихий час. В замке тихо — только свечи, сонный Уголёк и вы.', {
       icon: '☾', duration: 4400,
     });
     this._refreshHud();

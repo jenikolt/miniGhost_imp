@@ -1,7 +1,8 @@
 // miniGhost · js/ui/hud.js
 // Игровой HUD, титульный экран, загрузчик, тосты, подсказка взаимодействия,
 // чтение записок и финальный экран. Только DOM; игровая логика остаётся в game.js.
-import { CANDLE_ROOMS, ENDING, INTRO_LINES, ROOMS } from '../core/config.js';
+import { CANDLE_ROOMS, ENDING, GHOST_ORDER, INTRO_LINES, NOTE_ORDER, ROOMS } from '../core/config.js';
+import { ENDING_DAWN } from '../core/story.js';
 import { formatElapsed } from '../core/state.js';
 
 function $(id) { return document.getElementById(id); }
@@ -159,10 +160,11 @@ export class Hud {
     if (hasSave && summary) {
       const bits = [];
       bits.push('Свечей: ' + summary.candles + '/5');
-      bits.push('Призраков: ' + summary.ghosts + '/8');
-      bits.push('Записок: ' + summary.notes + '/6');
+      bits.push('Призраков: ' + summary.ghosts + '/' + GHOST_ORDER.length);
+      bits.push('Записок: ' + summary.notes + '/' + NOTE_ORDER.length);
       if (summary.elapsed) bits.push('В замке: ' + formatElapsed(summary.elapsed));
-      if (quietHour) bits.push('Тихий час наступил');
+      if (summary.letters && !summary.dawn) bits.push('Букв имени: ' + summary.letters + '/6');
+      if (summary.dawn) bits.push('Наступило утро'); else if (quietHour) bits.push('Тихий час наступил');
       this.el.titleSave.textContent = 'Дозор сохранён · ' + bits.join(' · ');
       this.el.titleSave.hidden = false;
     } else {
@@ -244,6 +246,7 @@ export class Hud {
       const left = total - lit;
       text = 'Отыщите свечи в комнатах замка. Осталось ' + left + ' из ' + total + '. Затем — Полночный колокол в галерее.';
     }
+    if (derived.objective) ({ title, text, meta } = derived.objective);
     if (this.el.objectiveTitle.textContent !== title) this.el.objectiveTitle.textContent = title;
     if (this.el.objectiveText.textContent !== text) this.el.objectiveText.textContent = text;
     if (this.el.objectiveMeta.textContent !== meta) this.el.objectiveMeta.textContent = meta;
@@ -330,15 +333,17 @@ export class Hud {
   // ---- Финальный экран -------------------------------------------------------
   showEnding(summary) {
     this.endingOpen = true;
-    this.el.endingEyebrow.textContent = ENDING.overline;
-    this.el.endingTitle.textContent = ENDING.title;
+    const E = summary.dawn ? ENDING_DAWN : ENDING;
+    this.el.ending.classList.toggle('is-dawn', !!summary.dawn);
+    this.el.endingEyebrow.textContent = E.overline;
+    this.el.endingTitle.textContent = E.title;
     this.el.endingLines.textContent = '';
-    for (const line of ENDING.lines) this.el.endingLines.appendChild(el('p', '', line));
-    this.el.endingFoot.textContent = ENDING.footNote;
+    for (const line of E.lines) this.el.endingLines.appendChild(el('p', '', line));
+    this.el.endingFoot.textContent = E.footNote;
     const stats = [
-      { value: (summary.candles || 5) + '/5', label: 'свечей памяти' },
-      { value: (summary.ghosts || 0) + '/8', label: 'призраков встречено' },
-      { value: (summary.notes || 0) + '/6', label: 'записок найдено' },
+      { value: summary.dawn ? '6/6' : (summary.candles || 5) + '/5', label: 'свечей памяти' },
+      { value: (summary.ghosts || 0) + '/' + GHOST_ORDER.length, label: 'призраков встречено' },
+      { value: (summary.notes || 0) + '/' + NOTE_ORDER.length, label: 'записок найдено' },
       { value: String(summary.catPets || 0), label: 'поглаживаний Уголька' },
       { value: formatElapsed(summary.elapsed || 0), label: 'время дозора' },
     ];

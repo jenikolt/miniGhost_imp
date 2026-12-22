@@ -1,0 +1,49 @@
+/* miniGhost v2: диалоги, памятные вещи, буквенный замок, рассветный финал */
+.dialogue {
+  position: absolute; left: 50%; bottom: 74px; z-index: 12; width: min(680px, calc(100vw - 32px)); transform: translateX(-50%);
+  padding: 18px 22px 16px; pointer-events: auto; cursor: pointer;
+  background: linear-gradient(180deg, rgba(10, 18, 23, 0.93), rgba(7, 12, 16, 0.96));
+  border: 1px solid color-mix(in srgb, var(--ghost) 38%, transparent); box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+}
+.dialogue[hidden], .keepsakes[hidden], .name-letters[hidden], .lock-modal[hidden] { display: none; }
+.dialogue-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.dialogue-head strong { font: 700 18px/1.2 Georgia, serif; color: var(--ghost); }
+.dialogue-head span { font: 500 12px/1.2 "JetBrains Mono", monospace; color: #93a6a3; }
+.dialogue p { min-height: 3em; margin: 0; padding-right: 92px; font: 400 18px/1.5 Georgia, serif; color: #f2ecdc; text-wrap: pretty; }
+.dialogue-more { position: absolute; right: 18px; bottom: 14px; font: 500 12px/1 "JetBrains Mono", monospace; color: #93a6a3; opacity: 0.35; }
+.dialogue.is-done .dialogue-more { opacity: 1; }
+.story-strip { position: absolute; left: 34px; bottom: 52px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.keepsakes { display: flex; gap: 6px; }
+.keepsake { width: 38px; height: 38px; padding: 6px; background: rgba(9, 16, 20, 0.78); border: 1px solid rgba(255, 196, 119, 0.45); }
+.keepsake svg { width: 100%; height: 100%; display: block; }
+.keepsake.is-given { border-color: rgba(147, 166, 163, 0.18); opacity: 0.38; }
+.name-letters { display: flex; gap: 5px; }
+.name-letters b { width: 26px; height: 30px; display: grid; place-items: center; font: 700 17px/1 Georgia, serif; color: #5f706f; background: rgba(9, 16, 20, 0.7); border-bottom: 2px solid #33464a; }
+.name-letters b.is-known { color: #ffd591; border-color: #d8a557; }
+
+.lock-modal { display: grid; place-items: center; }
+.lock-card { position: relative; width: min(600px, calc(100vw - 28px)); padding: 28px 30px 26px; text-align: center; background: #10191d; border: 1px solid #55472f; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65); }
+.lock-kicker { font: 500 12px/1 "JetBrains Mono", monospace; color: #b79a68; }
+.lock-card h2 { margin: 8px 0 20px; font: 700 28px/1.15 Georgia, serif; color: #f5ead2; }
+.lock-wheels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.lock-wheel button { width: 100%; height: 34px; border: 0; background: transparent; color: #b79a68; font-size: 14px; cursor: pointer; }
+.lock-wheel button:hover { color: #ffe2a3; }
+.lock-wheel button:focus-visible { outline: 2px solid #ffc477; outline-offset: -2px; }
+.lock-letter { height: 74px; display: grid; place-items: center; font: 700 38px/1 Georgia, serif; color: #2b1c0c; background: linear-gradient(180deg, #7d5b26, #e0b766 32%, #f3d592 50%, #d3a552 68%, #6f4f20); }
+.lock-wheel.is-sel .lock-letter { outline: 2px solid #ffe2a3; outline-offset: 2px; }
+.lock-wheel small { font: 700 14px/1 Georgia, serif; color: #8fa19e; }
+.lock-hint { min-height: 3em; margin: 16px auto 18px; max-width: 44ch; font: 400 16px/1.5 Georgia, serif; color: #c9cfc4; text-wrap: balance; }
+.lock-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.is-wrong .lock-wheels { animation: lock-shake 0.36s; }
+@keyframes lock-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.ending-screen.is-dawn { background: radial-gradient(ellipse at 50% 108%, rgba(255, 178, 98, 0.62), rgba(94, 52, 48, 0.72) 46%, rgba(20, 20, 32, 0.9) 100%); }
+@media (max-width: 720px) {
+  .dialogue { bottom: 60px; padding: 14px 16px; } .dialogue p { font-size: 16px; padding-right: 0; padding-bottom: 20px; }
+  .story-strip { left: 14px; bottom: 116px; } .lock-card { padding: 20px 14px; } .lock-letter { height: 56px; font-size: 28px; } .lock-wheels { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .is-wrong .lock-wheels { animation: none; } }
+.j-letters { margin: 10px 0 12px; }
+.hud:has(#chapterCard:not([hidden])) .toasts { top: clamp(262px, 38vh, 340px); }
+.toasts { transition: top 0.3s; }
+.toasts, .chapter-card { transition: opacity 0.25s, top 0.3s; }
+.hud:has(#dialogue:not([hidden])) :is(.toasts, .chapter-card, .prompt) { opacity: 0; }

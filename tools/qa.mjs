@@ -1,7 +1,7 @@
 // miniGhost · tools/qa.mjs
 // Полный QA-прогон в реальном headless Chrome без сервера (file://).
-// Проверяет загрузку index.html и standalone, движение и коллизии, все 22 hotspot'а
-// и 8 призраков, кота/мышей, записки, журнал/карту, паузу/настройки, финал,
+// Проверяет загрузку index.html и standalone, движение и коллизии, все доступные hotspot'ы
+// и призраков, кота/мышей, записки, журнал/карту, паузу/настройки, финал,
 // сохранение/сброс, отсутствие сети и ошибок, снимает скриншоты и меряет CPU/производительность.
 // Запуск:  node tools/qa.mjs            (всё)
 //          node tools/qa.mjs --quick    (без standalone/мобильного/перф-замера)
@@ -129,7 +129,7 @@ const A = {
   dom: (page) => page.evaluate(() => window.__MINIGHOST__.dom()),
   clear: (page) => page.evaluate(() => window.__MINIGHOST__.game.hud.clearTransient()),
   advance: (page, s, opts) => page.evaluate(([sec, o]) => window.__MINIGHOST__.advance(sec, o), [s, opts || { render: true }]),
-  ghostIds: (page) => page.evaluate(() => window.__MINIGHOST__.activeGhosts()),
+  ghostIds: (page) => page.evaluate(() => [...window.__MINIGHOST__.activeGhosts(), ...window.__MINIGHOST__.game.ghosts.residentIds]),
   clearGhosts: (page) => page.evaluate(() => window.__MINIGHOST__.clearGhosts()),
   press: async (page, key, wait = 80) => { await page.keyboard.press(key); await page.waitForTimeout(wait); },
   setManual: (page, on) => page.evaluate((v) => window.__MINIGHOST__.setManual(v), on),
@@ -192,10 +192,10 @@ async function runMain() {
   report.targets.index = { boot: { mode: boot.dom.mode, perf: boot.info.perf, heroes: boot.info.heroes, gl: boot.info.gl } };
   check('file://: index.html загрузился без сервера и дошёл до титула', boot.info.ready && boot.dom.mode === 'title' && !boot.dom.titleHidden, boot.dom.mode);
   check('WebGL2-рендерер запущен (SwiftShader в headless)', boot.info.gl.webgl2 === true, boot.info.gl.renderer?.slice(0, 70));
-  check('Blender-модели загружены из HTML-блока: 5 из 5, без ошибок', boot.info.heroes.length === 5 && boot.info.heroErrors.length === 0, boot.info.heroes.join(', '));
+  check('Blender-модели загружены из HTML-блока, без ошибок', boot.info.heroes.length >= 5 && boot.info.heroErrors.length === 0, boot.info.heroes.join(', '));
   check('Титул: заголовок, кнопка «Начать дозор», сохранений нет', boot.title.includes('miniGhost') && boot.startLabel === 'Начать дозор' && boot.resetHidden && boot.saveHidden, boot.title);
   check('Захват курсора в автотесте отключён (курсор не блокируется)', boot.pointerLock === false, 'pointerLockElement=null');
-  check('Скрипты и стили index.html — только локальные', boot.externalScripts.every((s) => s.startsWith('file:')) && boot.styles.length === 2, boot.styles.join(', '));
+  check('Скрипты и стили index.html — только локальные', boot.externalScripts.every((s) => s.startsWith('file:')) && boot.styles.length === 3, boot.styles.join(', '));
   const httpRes = boot.resourceUrls.filter((u) => /^https?:/i.test(u));
   check('Нет сетевых ресурсов при загрузке (интернет не нужен)', httpRes.length === 0 && net.http.length === 0, [...httpRes, ...net.http].join(', ').slice(0, 160));
   await shot(page, 'title');
@@ -251,12 +251,12 @@ async function runMain() {
   check('Время дозора идёт вместе с симуляцией', afterWalk.t - beforeWalk.t >= 0.95, 'Δt=' + round(afterWalk.t - beforeWalk.t, 2));
 
   // Стена: идём в северную стену галереи (не в проём).
-  await page.evaluate(() => { const a = window.__MINIGHOST__; a.teleport(0.5, 1.2, 0, 0); });
+  await page.evaluate(() => { const a = window.__MINIGHOST__; a.teleport(-1.3, 1.2, 0, 0); });
   await page.keyboard.down('KeyW');
   await A.advance(page, 2.2, { render: false });
   await page.keyboard.up('KeyW');
   const wall = await page.evaluate(() => ({ x: window.__MINIGHOST__.game.player.x, z: window.__MINIGHOST__.game.player.z, room: window.__MINIGHOST__.info().currentRoom }));
-  check('Стена останавливает игрока (z ≈ -2.87, не проходим насквозь)', wall.z > -3.0 && wall.z < -2.7 && Math.abs(wall.x - 0.5) < 0.12 && wall.room === 'hall', 'x=' + round(wall.x, 2) + ', z=' + round(wall.z, 2));
+  check('Стена останавливает игрока (z ≈ -2.87, не проходим насквозь)', wall.z > -3.0 && wall.z < -2.7 && Math.abs(wall.x + 1.3) < 0.12 && wall.room === 'hall', 'x=' + round(wall.x, 2) + ', z=' + round(wall.z, 2));
 
   // Проход через дверь в библиотеку.
   await page.evaluate(() => { const a = window.__MINIGHOST__; a.teleport(-7.2, -2.2, 0, 0); a.game.hud.clearTransient(); });
@@ -282,8 +282,8 @@ async function runMain() {
   // ============================================================================================
   // 3. Прицеливание по всем 22 hotspot'ам
   // ============================================================================================
-  say('\n=== 3. Все 22 hotspot\'а: прицел, подсказка, доступность ===');
-  const hs = await page.evaluate(() => window.__MINIGHOST__.hotspots());
+  say('\n=== 3. Все доступные hotspot\'ы: прицел, подсказка, доступность ===');
+  const hs = await page.evaluate(() => { const a = window.__MINIGHOST__, on = new Set(a.game.interactions.availableHotspots().map((h) => h.id)); return a.hotspots().filter((h) => on.has(h.id)); });
   const targetFailures = [];
   const targetRows = [];
   for (const h of hs) {
@@ -292,9 +292,9 @@ async function runMain() {
     if (!aim.ok) targetFailures.push({ id: h.id, target: aim.target, error: aim.error || '' });
   }
   report.targets.hotspots = targetRows;
-  check('Все 22 hotspot\'а наводятся прицелом и показывают подсказку E', targetFailures.length === 0 && targetRows.length === 22, 'ok ' + targetRows.filter((r) => r.ok).length + '/22' + (targetFailures.length ? '; сбои: ' + JSON.stringify(targetFailures) : ''));
+  check('Все доступные hotspot\'ы наводятся прицелом и показывают подсказку E', targetFailures.length === 0 && targetRows.length >= 40, 'ok ' + targetRows.filter((r) => r.ok).length + '/' + targetRows.length + (targetFailures.length ? '; сбои: ' + JSON.stringify(targetFailures) : ''));
   const roomsSeen = new Set(targetRows.map((r) => r.room));
-  check('Целями охвачены все 6 комнат', roomsSeen.size === 6, [...roomsSeen].join(', '));
+  check('Целями охвачены 7 комнат (башня ещё заперта)', roomsSeen.size >= 7, [...roomsSeen].join(', '));
   await A.clear(page);
 
   // ============================================================================================
@@ -490,7 +490,7 @@ async function runMain() {
   const allGhostsSeen = ['wanderer', 'scribe', 'lady', 'cook', 'organist', 'gardener', 'dancer', 'child'].every((id) => !!collected.data.ghosts[id]);
   const allNotes = ['n_charter', 'n_margin', 'n_invitation', 'n_recipe', 'n_hymn', 'n_garden'].every((id) => collected.data.notes.includes(id));
   report.targets.progress = { ghostsSeen: Object.keys(collected.data.ghosts), notes: collected.data.notes, flags: collected.data.flags, interactions: collected.data.counters.interactions, encounters: collected.data.counters.ghostEncounters };
-  check('Все 8 призраков встречены (5 свечей + 3 предметных/случайных)', allGhostsSeen && collected.derived.ghostsCount === 8, Object.keys(collected.data.ghosts).join(', '));
+  check('Все 8 призраков первого акта встречены', allGhostsSeen && collected.derived.ghostsCount >= 8, Object.keys(collected.data.ghosts).join(', '));
   check('Все 6 записок найдены и сохранены в журнале', allNotes && collected.derived.notesCount === 6, collected.data.notes.join(', '));
   check('Все 4 «предметных» записки/флага взаимодействий сработали', collected.data.flags.musicBoxPlayed && collected.data.flags.swingPushed && collected.data.flags.organPlayed && collected.data.flags.fountainStarted && collected.data.flags.cauldronStirred && collected.data.flags.ladderNudged && collected.data.flags.globeSpun);
   check('Счётчик взаимодействий вырос на все сценарии (≥ 22)', collected.data.counters.interactions - baseInteractions >= 22, 'Δ=' + (collected.data.counters.interactions - baseInteractions));
@@ -533,6 +533,7 @@ async function runMain() {
     const res = await page.evaluate(([id, px, pz, target, gx, gz]) => {
       const a = window.__MINIGHOST__; const g = a.game;
       g.hud.clearTransient();
+      g.ghosts.clear({ residents: true }); for (const k of ['scribe', 'lady', 'cook', 'organist', 'gardener', 'child']) g.quest.wait[k] = 30;
       a.teleport(px, pz, 0, 0); a.lookAt(target[0], target[1], target[2]);
       g.hud.clearTransient(); a.advance(0.08, { render: false });
       const ok = g.ghosts.spawn(id, { x: gx, z: gz, duration: 60, facePlayer: true });
@@ -570,14 +571,14 @@ async function runMain() {
     mapText: document.querySelector('#mapFrame')?.textContent || '',
     mapRects: document.querySelectorAll('#mapFrame svg rect').length,
   }));
-  check('Карта замка: SVG с 6 комнатами, текущая — галерея', roomsInfo.mapSvg && roomsInfo.cards === 6 && roomsInfo.visited === 6 && roomsInfo.current === 1 && roomsInfo.mapRects >= 6 && /БИБЛИОТЕКА|Библиотека/i.test(roomsInfo.mapText), JSON.stringify({ cards: roomsInfo.cards, rects: roomsInfo.mapRects }));
-  check('Карта подписана по-русски (все комнаты)', ['ГАЛЕРЕЯ', 'БИБЛИОТЕКА', 'ТРАПЕЗНАЯ', 'КУХНЯ', 'ЧАСОВНЯ', 'ЗИМНИЙ САД'].every((w) => roomsInfo.mapText.toUpperCase().includes(w)), roomsInfo.mapText.replace(/\s+/g, ' ').slice(0, 110));
+  check('Карта замка: SVG с 8 комнатами, текущая — галерея', roomsInfo.mapSvg && roomsInfo.cards === 8 && roomsInfo.visited >= 6 && roomsInfo.current === 1 && roomsInfo.mapRects >= 6 && /БИБЛИОТЕКА|Библиотека/i.test(roomsInfo.mapText), JSON.stringify({ cards: roomsInfo.cards, rects: roomsInfo.mapRects }));
+  check('Карта подписана по-русски (все комнаты)', ['ГАЛЕРЕЯ', 'БИБЛИОТЕКА', 'ТРАПЕЗНАЯ', 'КУХНЯ', 'ЧАСОВНЯ', 'ЗИМНИЙ САД', 'ПОГРЕБ', 'БАШНЯ'].every((w) => roomsInfo.mapText.toUpperCase().includes(w)), roomsInfo.mapText.replace(/\s+/g, ' ').slice(0, 110));
   await shot(page, 'journal-rooms-map');
 
   await page.locator('#journalTabs [data-tab="ghosts"]').click();
   await page.waitForTimeout(140);
   const ghostsInfo = await page.evaluate(() => ({ cards: document.querySelectorAll('#journalContent .ghost-card').length, seen: document.querySelectorAll('#journalContent .ghost-card.is-seen').length, text: document.querySelector('#journalContent')?.innerText || '' }));
-  check('Журнал призраков: 8 карточек, все 8 встречены', ghostsInfo.cards === 8 && ghostsInfo.seen === 8 && /Переписчик/.test(ghostsInfo.text) && /Органист/.test(ghostsInfo.text), JSON.stringify({ cards: ghostsInfo.cards, seen: ghostsInfo.seen }));
+  check('Журнал призраков: 10 карточек, не меньше 8 встречены', ghostsInfo.cards === 10 && ghostsInfo.seen >= 8 && /Переписчик/.test(ghostsInfo.text) && /Органист/.test(ghostsInfo.text), JSON.stringify({ cards: ghostsInfo.cards, seen: ghostsInfo.seen }));
   await shot(page, 'journal-ghosts');
 
   await page.locator('#journalTabs [data-tab="caretakers"]').click();
@@ -589,7 +590,7 @@ async function runMain() {
   await page.locator('#journalTabs [data-tab="notes"]').click();
   await page.waitForTimeout(140);
   const notesInfo = await page.evaluate(() => ({ cards: document.querySelectorAll('#journalContent .note-card').length, readable: document.querySelectorAll('#journalContent .note-card[data-note]').length, locked: document.querySelectorAll('#journalContent .note-card.is-locked').length }));
-  check('Журнал записок: 6 найденных, 0 закрытых', notesInfo.cards === 6 && notesInfo.readable === 6 && notesInfo.locked === 0, JSON.stringify(notesInfo));
+  check('Журнал записок: 6 найденных, 3 закрытых (погреб и башня)', notesInfo.cards === 9 && notesInfo.readable === 6 && notesInfo.locked === 3, JSON.stringify(notesInfo));
   await shot(page, 'journal-notes');
 
   // Чтение записки из журнала и возврат.
@@ -623,16 +624,16 @@ async function runMain() {
   check('Пауза: настройки качества/звука/музыки/зерна/тряски и управление', ['Качество', 'Чувствительность мыши', 'Звук', 'Музыка', 'Зерно плёнки', 'Тряска камеры', 'Продолжить дозор'].every((w) => menuText.includes(w)) && /W\s*A\s*S\s*D/.test(menuText), menuText.replace(/\s+/g, ' ').slice(0, 140));
   check('Курсор в паузе не захвачен, HUD-кнопки доступны', (await page.evaluate(() => !!document.pointerLockElement)) === false);
 
-  // Качество: low → 180p; auto → 270p.
+  // Качество: low → 240p; auto → 360p.
   await page.selectOption('#set-quality', 'low');
   await page.waitForTimeout(320);
   let perfNow = (await A.info(page)).perf;
   const settingsLow = await page.evaluate(() => JSON.parse(localStorage.getItem('minighost.settings.v1') || '{}'));
-  check('Настройка «Низкое качество»: внутренний буфер 180p и сохраняется', perfNow.mode === 'low' && perfNow.height === 180 && settingsLow.quality === 'low', JSON.stringify({ mode: perfNow.mode, h: perfNow.height, saved: settingsLow.quality }));
+  check('Настройка «Низкое качество»: внутренний буфер 240p и сохраняется', perfNow.mode === 'low' && perfNow.height === 240 && settingsLow.quality === 'low', JSON.stringify({ mode: perfNow.mode, h: perfNow.height, saved: settingsLow.quality }));
   await page.selectOption('#set-quality', 'auto');
   await page.waitForTimeout(320);
   perfNow = (await A.info(page)).perf;
-  check('Возврат «Авто»: качество снова 270p', perfNow.mode === 'auto' && perfNow.height === 270, JSON.stringify({ mode: perfNow.mode, h: perfNow.height }));
+  check('Возврат «Авто»: качество снова 360p', perfNow.mode === 'auto' && perfNow.height === 360, JSON.stringify({ mode: perfNow.mode, h: perfNow.height }));
 
   // Чувствительность.
   await page.evaluate(() => { const el = document.getElementById('set-sens'); el.value = '1.4'; el.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -703,7 +704,7 @@ async function runMain() {
   const endText = await page.locator('#endingScreen').innerText();
   const statText = await page.locator('#endingStats').innerText();
   check('Экран финала «Тихий час» открыт, режим ending', fin.info.mode === 'ending' && fin.dom.endingOpen && !fin.dom.hudVisible && /Тихий час/.test(endText), 'mode=' + fin.info.mode);
-  check('Финал: 5/5 свечей, 8/8 призраков, 6/6 записок, поглаживания и время', /5\/5/.test(statText) && /8\/8/.test(statText) && /6\/6/.test(statText) && /поглаж/i.test(statText) && /\d\d:\d\d/.test(statText), statText.replace(/\n/g, ' | '));
+  check('Финал: свечи, призраки, записки, поглаживания и время', /5\/5/.test(statText) && /(8|9)\/10/.test(statText) && /6\/9/.test(statText) && /поглаж/i.test(statText) && /\d\d:\d\d/.test(statText), statText.replace(/\n/g, ' | '));
   await shot(page, 'ending');
   await page.locator('#endingStayBtn').click();
   await page.waitForTimeout(300);
@@ -711,7 +712,7 @@ async function runMain() {
   await A.clear(page);
   const stay = { info: await A.info(page), dom: await A.dom(page), data: await A.data(page) };
   const bellAvailable = await page.evaluate(() => window.__MINIGHOST__.game.interactions.availableHotspots().some((h) => h.id === 'hall-bell'));
-  check('«Остаться в замке»: игра продолжается в тихом часе, HUD снова виден', stay.info.mode === 'play' && !stay.dom.endingOpen && stay.dom.hudVisible && stay.dom.objectiveTitle === 'Тихий час' && stay.data.quietHour === true);
+  check('«Остаться в замке»: игра продолжается в тихом часе, HUD снова виден', stay.info.mode === 'play' && !stay.dom.endingOpen && stay.dom.hudVisible && stay.dom.objectiveTitle === 'Имя странника' && stay.data.quietHour === true);
   check('После финала колокол больше не активен, призраки не тревожат', bellAvailable === false && stay.info.entities.ghosts.length === 0 && stay.data.flags.catFed === true);
   await shot(page, 'after-ending-hall');
 
@@ -731,7 +732,7 @@ async function runMain() {
   await A.advance(page, 0.3);
   await A.clear(page);
   const resumed = { info: await A.info(page), data: await A.data(page), dom: await A.dom(page) };
-  check('Продолжение тихого часа: свечи, записки, призраки и цель восстановлены', resumed.info.mode === 'play' && resumed.data.quietHour === true && resumed.info.content.candles === 5 && resumed.info.content.notes === 6 && resumed.info.content.ghosts === 8 && resumed.dom.objectiveTitle === 'Тихий час');
+  check('Продолжение тихого часа: свечи, записки, призраки и цель восстановлены', resumed.info.mode === 'play' && resumed.data.quietHour === true && resumed.info.content.candles === 5 && resumed.info.content.notes === 6 && resumed.info.content.ghosts >= 8 && resumed.dom.objectiveTitle === 'Имя странника');
   await shot(page, 'resumed-quiet');
 
   // Возврат на титул через паузу и сброс сохранения.
@@ -787,10 +788,10 @@ report.passed = passed;
 report.failed = report.checks.length - passed;
 report.ok = report.failed === 0 && !fatal;
 report.fatal = fatal;
-await writeFile(path.join(QA_DIR, 'qa-report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
+await writeFile(path.join(QA_DIR, TARGET === 'all' ? 'qa-report.json' : 'qa-report-' + TARGET + '.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
 say('\nИтог: ' + passed + ' / ' + report.total + ' проверок пройдено; скриншотов: ' + report.shots.length + '; ошибок: ' + report.failed + (fatal ? ' (FATAL)' : ''));
 if (report.shots.length) say('Скриншоты: screenshots/01-…-' + String(report.shots.length).padStart(2, '0') + '…; отчёт: qa/qa-report.json');
-await writeFile(path.join(QA_DIR, 'qa-log.txt'), logLines.join('\n') + '\n', 'utf8');
+await writeFile(path.join(QA_DIR, TARGET === 'all' ? 'qa-log.txt' : 'qa-log-' + TARGET + '.txt'), logLines.join('\n') + '\n', 'utf8');
 if (!report.ok) {
   say('ПРОВАЛЫ:');
   for (const f of report.failures) say('  - ' + f);

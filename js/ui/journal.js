@@ -6,6 +6,7 @@ import {
   ROOMS, ROOM_ORDER,
 } from '../core/config.js';
 import { formatElapsed } from '../core/state.js';
+import { ITEMS, KEEPER_NAME, QUESTS, QUEST_ORDER } from '../core/story.js';
 
 function $(id) { return document.getElementById(id); }
 function esc(value) {
@@ -189,9 +190,9 @@ export class JournalUI {
   _renderTabs(d, lit, ghostsSeen) {
     const counts = {
       goal: lit >= 5 ? (d.quietHour ? '✓' : '!') : String(lit) + '/5',
-      rooms: ROOM_ORDER.filter((r) => d.visited[r]).length + '/6',
-      ghosts: ghostsSeen + '/8',
-      notes: (d.notes || []).length + '/6',
+      rooms: ROOM_ORDER.filter((r) => d.visited[r]).length + '/' + ROOM_ORDER.length,
+      ghosts: ghostsSeen + '/' + GHOST_ORDER.length,
+      notes: (d.notes || []).length + '/' + NOTE_ORDER.length,
       caretakers: '',
     };
     this.tabsEl.innerHTML = JOURNAL_TABS.map((t) => (
@@ -237,18 +238,37 @@ export class JournalUI {
       + '  <div class="j-goal-bar">'
       + '    <div class="j-bar-label"><span>Свечи памяти</span><span><b>' + lit + '</b> / 5</span></div>'
       + '    <div class="j-bar"><i style="--value:' + pct(lit, 5) + '%"></i></div>'
-      + '    <div class="j-bar-label"><span>Встречено призраков</span><span><b>' + seen + '</b> / 8</span></div>'
-      + '    <div class="j-bar ghost-bar"><i style="--value:' + pct(seen, 8) + '%"></i></div>'
+      + '    <div class="j-bar-label"><span>Встречено призраков</span><span><b>' + seen + '</b> / ' + GHOST_ORDER.length + '</span></div>'
+      + '    <div class="j-bar ghost-bar"><i style="--value:' + pct(seen, GHOST_ORDER.length) + '%"></i></div>'
       + '  </div>'
       + '</div>'
       + callout
       + '<ul class="j-todo">' + todo.map((t) => '<li class="' + (t.done ? 'is-done' : '') + '"><span>' + esc(t.text) + '</span></li>').join('') + '</ul>'
+      + this._storyHtml(d)
       + '<div class="j-mini-grid">'
-      + '  <div class="j-mini"><span class="j-mini-label">Призраки</span><span class="j-mini-value">' + seen + '<small>/ 8</small></span></div>'
-      + '  <div class="j-mini"><span class="j-mini-label">Записки</span><span class="j-mini-value">' + (d.notes || []).length + '<small>/ 6</small></span></div>'
+      + '  <div class="j-mini"><span class="j-mini-label">Призраки</span><span class="j-mini-value">' + seen + '<small>/ ' + GHOST_ORDER.length + '</small></span></div>'
+      + '  <div class="j-mini"><span class="j-mini-label">Записки</span><span class="j-mini-value">' + (d.notes || []).length + '<small>/ ' + NOTE_ORDER.length + '</small></span></div>'
       + '  <div class="j-mini"><span class="j-mini-label">Уголёк</span><span class="j-mini-value">' + (d.counters.catPets || 0) + '<small>поглаж.</small></span></div>'
       + '</div>'
       + (d.quietHour ? '' : '<p class="j-lead" style="margin-top:14px;font-size:12.5px;color:#88948c">Подсказка: призраки не опасны. Они появляются сами по себе, если долго бродить по замку, или откликаются на некоторые предметы. Замеченный призрак автоматически попадает в раздел «Призраки».</p>');
+  }
+
+  // «Имя странника»: кто что потерял, где искать и какая буква уже известна.
+  _storyHtml(d) {
+    const asked = d.asked || {}, items = d.items || {}, letters = d.letters || [];
+    if (!d.quietHour && !letters.length && !Object.keys(asked).length && !Object.keys(items).length) return '';
+    const word = QUEST_ORDER.map((id) => '<b class="' + (letters.includes(id) ? 'is-known' : '') + '">' + (letters.includes(id) ? KEEPER_NAME[QUESTS[id].letter] : '·') + '</b>').join('');
+    const rows = QUEST_ORDER.map((id) => {
+      const q = QUESTS[id], item = ITEMS[q.item], got = letters.includes(id);
+      let text = 'ещё не рассказал о своей потере';
+      if (got) text = item.name + ' — возвращено';
+      else if (items[q.item] === 'held') text = item.name + ' — у вас, верните хозяину';
+      else if (asked[id]) text = 'ищет: ' + item.name + ' · ' + ROOMS[item.room].name;
+      return '<li class="' + (got ? 'is-done' : '') + '"><span><strong>' + esc(GHOSTS[id].name) + '</strong> · ' + esc(ROOMS[q.room].name) + ' — ' + esc(text) + '</span></li>';
+    }).join('');
+    return '<div class="j-section-kicker" style="margin-top:20px">Имя странника</div>'
+      + '<div class="name-letters j-letters" aria-label="Известные буквы имени">' + word + '</div>'
+      + '<ul class="j-todo">' + rows + '</ul>';
   }
 
   _roomsHtml(d) {
@@ -261,6 +281,10 @@ export class JournalUI {
       let foot = '';
       if (id === 'hall') {
         foot = '<span>Вход в замок</span><span>·</span><span class="' + (d.quietHour ? 'lit' : '') + '">' + (d.quietHour ? 'Колокол умолк · тихий час' : 'Полночный колокол ждёт') + '</span>';
+      } else if (visited && id === 'cellar') {
+        foot = '<span class="' + (d.cellarOpen ? 'lit' : 'unlit') + '">' + (d.cellarOpen ? 'Проход в Трапезную открыт' : 'Дальняя дверь на засове') + '</span>';
+      } else if (id === 'observatory') {
+        foot = '<span class="' + (d.sixth ? 'lit' : 'unlit') + '">' + (d.sixth ? '✦ Шестая свеча горит' : d.towerOpen ? '◇ Шестая свеча ждёт имени' : 'Заперто на имя из шести букв') + '</span>';
       } else if (visited) {
         const lit = !!d.candles[id];
         foot = '<span class="' + (lit ? 'lit' : 'unlit') + '">' + (lit ? '✦ Свеча памяти горит' : '◇ Свеча памяти ждёт огня') + '</span>';
@@ -278,8 +302,8 @@ export class JournalUI {
     }).join('');
     return ''
       + '<div class="j-section-kicker">План замка</div>'
-      + '<h3 class="j-title">Шесть мест, где живёт ночь</h3>'
-      + '<p class="j-lead">Галерея соединяет четыре крыла и зимний сад. Комнаты, где вы ещё не были, остаются в тумане; карта справа обновляется по мере исследования.</p>'
+      + '<h3 class="j-title">Восемь мест, где живёт ночь</h3>'
+      + '<p class="j-lead">Галерея соединяет четыре крыла, зимний сад и башню; под кухней спит винный погреб. Комнаты, где вы ещё не были, остаются в тумане; карта справа обновляется по мере исследования.</p>'
       + '<div class="j-rooms-grid">' + cards + '</div>';
   }
 
@@ -305,7 +329,7 @@ export class JournalUI {
       + '<div class="j-section-kicker">Тонкий мир</div>'
       + '<h3 class="j-title">Призраки Чёрного Вереска</h3>'
       + '<p class="j-lead">Они не враги. Они — память замка, которая никак не уснёт. Каждый замеченный призрак сам занимает своё место в журнале. Всего их восемь: пятеро хранят комнаты, ещё трое приходят на зов предметов или по собственному желанию.</p>'
-      + '<div class="j-goal-progress"><div class="j-pips" style="flex:0 0 auto"><span style="font-family:var(--serif);font-size:30px;color:var(--teal);line-height:1">' + String(seen).padStart(2, '0') + '</span></div><div class="j-goal-bar"><div class="j-bar-label"><span>Записи о призраках</span><span><b>' + seen + '</b> / 8</span></div><div class="j-bar ghost-bar"><i style="--value:' + pct(seen, 8) + '%"></i></div></div></div>'
+      + '<div class="j-goal-progress"><div class="j-pips" style="flex:0 0 auto"><span style="font-family:var(--serif);font-size:30px;color:var(--teal);line-height:1">' + String(seen).padStart(2, '0') + '</span></div><div class="j-goal-bar"><div class="j-bar-label"><span>Записи о призраках</span><span><b>' + seen + '</b> / 8</span></div><div class="j-bar ghost-bar"><i style="--value:' + pct(seen, GHOST_ORDER.length) + '%"></i></div></div></div>'
       + '<div class="j-ghosts-grid">' + cards + '</div>';
   }
 
@@ -407,6 +431,8 @@ export class JournalUI {
       if (current) sub = 'вы здесь';
       else if (!visited) sub = 'в тумане';
       else if (id === 'hall') sub = d.quietHour ? 'тихий час' : 'колокол ждёт';
+      else if (id === 'cellar') sub = d.cellarOpen ? 'проход открыт' : 'сто ключей';
+      else if (id === 'observatory') sub = d.sixth ? 'свеча горит' : 'шестая свеча';
       else sub = d.candles[id] ? 'свеча горит' : 'свеча ждёт';
       const labelColor = current ? '#ffe2ac' : visited ? '#dbe8e1' : '#788b87';
       const subColor = current ? '#ffc477' : visited ? '#8ebbb3' : '#5d716e';
@@ -425,6 +451,7 @@ export class JournalUI {
       { x1: -8.4, z1: -3.3, x2: -6.0, z2: -3.3 }, { x1: -8.4, z1: 3.3, x2: -6.0, z2: 3.3 },
       { x1: 6.0, z1: -3.3, x2: 8.4, z2: -3.3 }, { x1: 6.0, z1: 3.3, x2: 8.4, z2: 3.3 },
       { x1: 11.0, z1: -1.3, x2: 11.0, z2: 1.3 },
+      { x1: -0.8, z1: -3.3, x2: 0.8, z2: -3.3 }, { x1: -2.6, z1: 10.4, x2: -2.6, z2: 12.0 }, { x1: 2.6, z1: 3.9, x2: 2.6, z2: 5.4 },
     ];
     for (const door of doors) {
       parts += '<line x1="' + mx(door.x1).toFixed(1) + '" y1="' + my(door.z1).toFixed(1) + '" x2="' + mx(door.x2).toFixed(1) + '" y2="' + my(door.z2).toFixed(1) + '" stroke="#0a1316" stroke-width="6"/>';
@@ -437,6 +464,6 @@ export class JournalUI {
     parts += '<g opacity=".72"><line x1="22" y1="424" x2="' + (22 + scaleLen).toFixed(1) + '" y2="424" stroke="#9bb0aa" stroke-width="1.4"/><line x1="22" y1="420" x2="22" y2="428" stroke="#9bb0aa" stroke-width="1.4"/><line x1="' + (22 + scaleLen).toFixed(1) + '" y1="420" x2="' + (22 + scaleLen).toFixed(1) + '" y2="428" stroke="#9bb0aa" stroke-width="1.4"/><text x="' + (28 + scaleLen).toFixed(1) + '" y="427" font-family="Dozor Mono, monospace" font-size="8" fill="#9bb0aa">3 м</text></g>';
     // Заголовок-легенда.
     parts += '<text x="22" y="26" font-family="Dozor Mono, monospace" font-size="8" letter-spacing=".12em" fill="#6f8882">ПЛАН ЗАМКА · НОЧЬ 13</text>';
-    this.mapFrame.innerHTML = '<svg class="map-svg" viewBox="0 0 640 440" role="img" aria-label="Схематичная карта замка: галерея в центре, четыре комнаты по сторонам и зимний сад справа">' + parts + '</svg>';
+    this.mapFrame.innerHTML = '<svg class="map-svg" viewBox="0 0 640 440" role="img" aria-label="Схематичная карта замка: галерея в центре, комнаты по сторонам, башня на севере, погреб на юге и зимний сад справа">' + parts + '</svg>';
   }
 }

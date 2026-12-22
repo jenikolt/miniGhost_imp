@@ -10,9 +10,11 @@ import { CastleAudio } from '../core/audio.js';
 import { buildTextures } from '../art/textures.js';
 import { createMaterials } from '../art/materials.js';
 import { loadBlenderModels, describeModels } from '../art/models.js';
-import { placeHeroModels, disposeHeroModels } from '../art/heroes.js';
+import { placeHeroModels } from '../art/heroes.js';
 import { buildWorld } from '../world/index.js';
 import { RoomVisibility } from '../world/visibility.js';
+import { clampPoints } from '../world/atmosphere.js';
+import { LightRig, markShadows, relightPictures } from '../world/lighting.js';
 import { GhostManager } from '../entities/ghosts.js';
 import { CastleCat } from '../entities/cat.js';
 import { MouseColony } from '../entities/mice.js';
@@ -23,6 +25,8 @@ import { Hud } from '../ui/hud.js';
 import { JournalUI } from '../ui/journal.js';
 import { MenuUI } from '../ui/menu.js';
 import { sessionMethods } from './session.js';
+import { debugMethods } from './debug.js';
+import { QuestSystem } from './quest.js';
 
 const tick = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -100,6 +104,7 @@ export class Game {
       quality: this.settings.quality,
       onQualityChange: (info) => this._onQualityChange(info),
       onContextLost: (lost) => this._onContextLost(lost),
+      shadows: this.settings.shadows,
     });
     this.engine.init();
     await tick(1);
@@ -109,6 +114,7 @@ export class Game {
     await tick(1);
     this.hud.setLoadingProgress(36, 'Замешиваем известь и воск…');
     const materials = createMaterials(textures);
+    relightPictures(materials);
     this.textures = textures;
     this.materials = materials;
     await tick(1);
@@ -125,6 +131,7 @@ export class Game {
       this.heroErrors = loaded.errors;
       this.heroInfo = describeModels(loaded.models);
       this.heroPlacement = placeHeroModels(this.scene, loaded.models, this.world);
+      this.world.addExtras(loaded.models);
     } catch (err) {
       console.warn('[heroes] Blender-модели не загружены:', err);
       this.heroModels = {}; this.heroErrors = [String(err && err.message || err)]; this.heroInfo = [];
@@ -134,10 +141,13 @@ export class Game {
 
     this.hud.setLoadingProgress(68, 'Будим призраков, кота и мышей…');
     this._buildEntities();
+    this._finishLighting();
     await tick(1);
 
     this.hud.setLoadingProgress(82, 'Настраиваем звук и журнал…');
     this._buildUI();
+    this.quest = new QuestSystem(this);
+    for (const h of this.quest.hotspots) this.world.hotspots.push(h);
     this._bindInput();
     this._applyStateToWorld();
     this.elapsed = Number(this.state.data.elapsed) || 0;
@@ -170,8 +180,8 @@ export class Game {
     this.visibility = new RoomVisibility(this.world, { sideRevealDist: 8.2, sideDot: 0.72 });
 
     // Мягкая база: холодное небо, тёплая земля. Точечный свет — комнаты, огонь и фонарь игрока.
-    this.hemi = new THREE.HemisphereLight(0x6a8792, 0x3a2a1e, 0.48);
-    this.ambient = new THREE.AmbientLight(0x33464e, 0.18);
+    this.hemi = new THREE.HemisphereLight(0x6f8ea6, 0x4a3524, 0.62);
+    this.ambient = new THREE.AmbientLight(0x3a4a5c, 0.34);
     scene.add(this.hemi, this.ambient);
 
     const aspect = window.innerWidth / window.innerHeight;
@@ -186,6 +196,19 @@ export class Game {
     this.titleCam = new THREE.PerspectiveCamera(56, aspect, 0.08, 44);
     this.titleCam.position.set(-8.9, 1.95, 1.55);
     this.titleCam.lookAt(0.8, 1.32, -0.45);
+  }
+
+  // Тени, витраж и запекание статичных карт. Вызывается, когда в сцене уже всё есть.
+  _finishLighting() {
+    this.rig = new LightRig(this.scene, this.world.castle, this.visibility);
+    markShadows(this.scene);
+    this.scene.traverse((o) => { if (o.isPoints && o.material.isPointsMaterial) clampPoints(o.material, 3); });
+    this.rig.bakeStainedGlass(this.engine.renderer, this.materials);
+    for (const e of [this.cat, this.mice]) {
+      const root = e && (e.group || e.root);
+      if (root && root.isObject3D) this.rig.addDynamic(root);
+    }
+    if (this.world.castle.annex) this.world.castle.annex.onMoved = () => this.rig.requestBake();
   }
 
   _buildEntities() {
@@ -288,6 +311,8 @@ export class Game {
       kitchen.setBowlCheese(!!(d.flags.cheesePlaced && !d.flags.catFed));
     }
     if (d.flags.fountainStarted && garden && garden.startFountain) garden.startFountain();
+    if (this.quest) this.quest.applyState();
+    if (this.rig) this.rig.requestBake();
   }
 
   _onStateEvent(type, payload = {}) {
@@ -320,6 +345,7 @@ export class Game {
     if (!this.hud || !this.state) return;
     const derived = this.state.getDerived();
     derived.elapsed = this.elapsed;
+    derived.objective = this.quest ? this.quest.objective() : null;
     this.hud.setProgress(derived);
     this.refreshPrompt();
   }
@@ -375,6 +401,7 @@ export class Game {
       this.hud.setSound(!!this.settings.sound);
     }
     if ('music' in patch) this.audio.setMusicEnabled(!!this.settings.music);
+    if ('shadows' in patch) this.hud.toast('Тени изменятся после перезапуска страницы.', { icon: '◈', duration: 3200 });
     if ('quality' in patch) this.engine.setQuality(this.settings.quality, { silent: false });
     if ('screenShake' in patch || 'grain' in patch) this._applyMotionPrefs();
     if ('sensitivity' in patch) this.player.setSensitivity(this.settings.sensitivity);
@@ -418,11 +445,12 @@ export class Game {
   _onGhostEvent(type, payload = {}) {
     if (type === 'ghost-spawn') {
       if (this.mode === 'play' || this.mode === 'cinematic') {
-        this.state.seeGhost(payload.id);
-        if (this.mode === 'play') this.director.postpone(10);
+        // Житель попадает в журнал при встрече, а не когда появился в чужой комнате.
+        if (!payload.resident) this.state.seeGhost(payload.id);
+        if (this.mode === 'play' && !payload.resident) this.director.postpone(10);
       }
     } else if (type === 'ghost-gone') {
-      if (this.mode === 'play') this._sound('ghostVanish', { gain: 0.24 });
+      if (this.mode === 'play' && !payload.resident) this._sound('ghostVanish', { gain: 0.24 });
     }
   }
 
@@ -460,7 +488,7 @@ export class Game {
   _onFootstep(res) {
     const room = this.currentRoom;
     let surface = 'stone';
-    if (room === 'library' || room === 'dining') surface = 'wood';
+    if (room === 'library' || room === 'dining' || room === 'observatory') surface = 'wood';
     else if (room === 'hall' && Math.abs(this.player.z) < 1.12 && this.player.x > -9.8 && this.player.x < 9.4) surface = 'carpet';
     else if (room === 'kitchen' && this.player.x < 4.2) surface = 'wood';
     const name = surface === 'carpet' ? 'stepCarpet' : surface === 'wood' ? 'stepWood' : 'stepStone';
@@ -471,6 +499,7 @@ export class Game {
   }
 
   _onEnterRoom(room) {
+    if (this.quest) this.quest.refresh();
     const first = !this.state.data.visited[room];
     this.currentRoom = room;
     this.state.data.room = room;
@@ -635,6 +664,7 @@ export class Game {
       if (this.mode === 'ending') return;
       world.update(dt, this.time, pp);
       this._updateGhosts(dt, pp);
+      if (this.quest) this.quest.update(dt, this.time);
       this.hud.setGhostWash(this.ghostStrength);
       if (this.audio) this.audio.update(dt, this.time, { ghost: this.ghostStrength, moving: false, running: false });
       return;
@@ -653,6 +683,7 @@ export class Game {
     world.update(dt, this.time, pp);
     this._updateGhosts(dt, pp);
     this._updateCatMice(dt, pp);
+    if (this.quest) this.quest.update(dt, this.time);
 
     // Комната и первое посещение.
     const room = player.currentRoom();
@@ -670,6 +701,7 @@ export class Game {
     this.hud.setPrompt(prompt);
 
     this.director.update(dt);
+    if (this.audio && this.audio.setListener) this.audio.setListener(player.x, player.eye, player.z, player.yaw);
     this.hud.setClock(this.elapsed);
     this.hud.setGhostWash(this.ghostStrength);
     if (this.audio) this.audio.update(dt, this.time, { ghost: this.ghostStrength, moving: false, running: player.sprinting });
@@ -682,108 +714,16 @@ export class Game {
       // Бюджет видимости: рендерим реквизит только реально возможных комнат.
       this.visibility.update(cam, this.mode === 'title' ? 'hall' : this.currentRoom, { title: this.mode === 'title' });
     }
+    if (this.rig) {
+      const dt = Math.min(0.05, Math.max(0, this.time - (this._rigTime || 0)));
+      this._rigTime = this.time;
+      this.rig.update(dt, this.time, this.mode === 'title' ? 'hall' : this.currentRoom);
+    }
     this.engine.ghost = (this.mode === 'title') ? 0 : this.ghostStrength;
     this.engine.flash = (this.mode === 'title') ? 0 : this.flash;
     this.engine.render(this.scene, cam, this.time);
   }
-
-  // Ручное продвижение симуляции для QA (без rAF и без реальных задержек).
-  advance(seconds = 0.1, opts = {}) {
-    const fps = Math.max(10, Math.min(120, opts.fps || 30));
-    let left = Math.max(0, Math.min(60, Number(seconds) || 0));
-    const step = 1 / fps;
-    while (left > 1e-6) {
-      const dt = Math.min(step, left);
-      if (this.mode === 'play' || this.mode === 'cinematic') this._simulate(dt);
-      else if (this.mode === 'title') this._updateTitle(dt);
-      else if (this.mode === 'ending') { /* ждём действий игрока */ }
-      left -= dt;
-    }
-    if (opts.render !== false) this._renderFrame();
-    return this.mode;
-  }
-
-  setManual(on) {
-    this.manual = !!on;
-    if (on) {
-      this.input.setEnabled(this.mode === 'play');
-      clearTimeout(this._lockHintTimer);
-    } else {
-      this.input.setEnabled(this.mode === 'play');
-      this._lastTs = performance.now();
-      this._frameAccum = 0;
-      if (this.mode === 'play') this.input.requestPointerLock();
-    }
-  }
-
-  // Целевая точка для QA/отладки: перевести игрока и навести взгляд.
-  teleport(x, z, yaw = 0, pitch = 0) {
-    this.player.teleport(x, z, yaw, pitch);
-    const room = this.player.currentRoom();
-    if (room !== this.currentRoom) {
-      this._onEnterRoom(room);
-    } else {
-      this.currentRoom = room;
-    }
-    this._refreshHud();
-  }
-
-  lookAt(x, y, z) {
-    const p = this.player;
-    const dx = x - p.x, dy = y - p.eye, dz = z - p.z;
-    p.yaw = Math.atan2(-dx, -dz);
-    p.pitch = clamp(Math.atan2(dy, Math.hypot(dx, dz)), -1.18, 1.18);
-    p._applyCamera(0, 0, 0);
-  }
-
-  info() {
-    if (!this.engine) return { ready: this._ready, mode: this.mode, error: this._error };
-    const base = this.engine.getInfo();
-    const data = this.state ? this.state.data : null;
-    return {
-      ready: this._ready, mode: this.mode, manual: this.manual,
-      elapsed: Math.round(this.elapsed * 10) / 10, currentRoom: this.currentRoom,
-      target: this.currentTarget ? this.currentTarget.id : null,
-      ghostStrength: Math.round(this.ghostStrength * 100) / 100,
-      audio: this.audio && this.audio.info ? this.audio.info : null,
-      world: this.world ? this.world.stats : null,
-      heroes: this.heroPlacement ? this.heroPlacement.placed.map((p) => p.key) : [],
-      heroInfo: this.heroInfo || [],
-      heroErrors: this.heroErrors || [],
-      roomsVisible: this.visibility ? this.visibility.info().visible : [],
-      entities: {
-        ghosts: this.ghosts ? this.ghosts.getActiveIds() : [],
-        cat: this.cat && this.cat.getPosition ? this._vecInfo(this.cat.getPosition(this._catPos)) : null,
-        miceOut: this.mice && this.mice.getMice ? this.mice.getMice().filter((m) => m.state !== 'hidden').length : 0,
-      },
-      content: data ? {
-        candles: this.state.candlesLit, ghosts: this.state.ghostsCount, notes: this.state.notesCount,
-        visited: Object.values(data.visited).filter(Boolean).length, quietHour: !!data.quietHour,
-        hasCheese: !!data.hasCheese, catFed: !!data.flags.catFed, catPets: data.counters.catPets,
-      } : null,
-      perf: base,
-      gl: this.engine.glInfo,
-    };
-  }
-
-  _vecInfo(v) { return v ? { x: Math.round(v.x * 100) / 100, z: Math.round(v.z * 100) / 100 } : null; }
-
-  dispose() {
-    cancelAnimationFrame(this._raf);
-    clearTimeout(this._lockHintTimer);
-    if (this.input) this.input.detach();
-    if (this.ghosts) this.ghosts.dispose();
-    if (this.heroPlacement) disposeHeroModels(this.heroPlacement.group);
-    if (this.cat && this.cat.dispose) this.cat.dispose();
-    if (this.mice && this.mice.dispose) this.mice.dispose();
-    if (this.audio) this.audio.dispose();
-    if (this.engine) this.engine.dispose();
-    if (this._onResize) window.removeEventListener('resize', this._onResize);
-    if (this._onVisibility) document.removeEventListener('visibilitychange', this._onVisibility);
-    if (this._onPageHide) window.removeEventListener('pagehide', this._onPageHide);
-    if (this._onMotionPreference && this._media) this._media.removeEventListener('change', this._onMotionPreference);
-  }
 }
 
 // Сценарные методы (титул, пауза, журнал, записки, финал) — в session.js.
-Object.assign(Game.prototype, sessionMethods);
+Object.assign(Game.prototype, sessionMethods, debugMethods);

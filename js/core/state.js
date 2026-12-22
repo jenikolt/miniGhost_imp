@@ -4,6 +4,7 @@ import {
   CANDLE_ROOMS, GHOSTS, GHOST_ORDER, GAME, NOTE_ORDER, NOTES, SAVE_VERSION,
   SETTINGS_DEFAULTS, QUALITY, ROOM_ORDER, ROOMS,
 } from './config.js';
+import { ITEM_ORDER, QUESTS, QUEST_ORDER } from './story.js';
 
 const FLAG_NAMES = [
   'chestOpen', 'tomeRead', 'globeSpun', 'ladderNudged', 'musicBoxPlayed', 'portraitSeen',
@@ -50,6 +51,9 @@ export function defaultState() {
     flags: defaultFlags(),
     counters: defaultCounters(),
     stats: { endings: 0, steps: 0, distance: 0 },
+    // Сюжет v2: вещи (held/given), буквы имени, двери и финал.
+    items: {}, letters: [], asked: {}, uses: {},
+    cellarOpen: false, towerOpen: false, sixth: false, dawn: false,
   };
 }
 
@@ -93,6 +97,13 @@ export function hydrateState(raw) {
     base.stats.steps = Math.max(0, Math.floor(Number(raw.stats.steps) || 0));
     base.stats.distance = Math.max(0, Number(raw.stats.distance) || 0);
   }
+  for (const id of ITEM_ORDER) {
+    const v = raw.items && raw.items[id];
+    if (v === 'held' || v === 'given') base.items[id] = v;
+  }
+  if (Array.isArray(raw.letters)) base.letters = QUEST_ORDER.filter((id) => raw.letters.includes(id));
+  for (const id of Object.keys(QUESTS)) if (raw.asked && raw.asked[id]) base.asked[id] = true;
+  for (const key of ['cellarOpen', 'towerOpen', 'sixth', 'dawn']) base[key] = !!raw[key];
   return base;
 }
 
@@ -343,6 +354,15 @@ export class GameState {
     return first;
   }
 
+  finishDawn() {
+    this.data.quietHour = true;
+    this.data.endingSeen = true;
+    this.data.dawn = true;
+    this.data.stats.endings += 1;
+    this.save(true);
+    this.emit('ending', { dawn: true });
+  }
+
   // Сводка для финального экрана.
   summary() {
     const d = this.data;
@@ -355,6 +375,8 @@ export class GameState {
       catFed: d.counters.catFed,
       interactions: d.counters.interactions,
       endings: d.stats.endings,
+      letters: d.letters.length,
+      dawn: d.dawn,
     };
   }
 }
@@ -382,6 +404,7 @@ export function loadSettings() {
   out.sensitivity = Math.min(2.5, Math.max(0.35, Number(raw.sensitivity) || 1));
   out.grain = raw.grain !== false;
   out.screenShake = raw.screenShake !== false;
+  out.shadows = raw.shadows !== false;
   return out;
 }
 

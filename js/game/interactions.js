@@ -3,6 +3,7 @@
 // призрачные триггеры, сыр для Уголька и Полночный колокол. Вся логика — здесь,
 // визуальные ручки предметов вызывает world.api, звук — CastleAudio, тексты — HUD.
 import { CANDLE_ROOMS, CANDLES, GHOSTS, NOTES, ROOMS } from '../core/config.js';
+import { NOTE_HOTSPOTS } from '../core/story.js';
 
 // ---- Призрачные маршруты ----------------------------------------------------
 // Точки [x,z] лежат на свободных от мебели проходах. Призраки парят, поэтому
@@ -149,7 +150,8 @@ export class Interactions {
     const d = this.data;
     return hotspots.filter((h) => {
       if (h.id === 'kitchen-cheese' && (d.hasCheese || d.flags.cheeseTaken)) return false;
-      if (h.id === 'hall-bell' && d.quietHour) return false;
+      if (h.id === 'hall-bell' && d.quietHour) return !!(this.game.quest && this.game.quest.canDawn);
+      if (h.available && !h.available(d)) return false;
       return true;
     });
   }
@@ -187,7 +189,8 @@ export class Interactions {
     }
     const pair = SIMPLE_PROMPTS[id];
     if (pair) return { verb: pair[0], text: pair[1] };
-    return null;
+    const h = target.hotspot;
+    return h && h.verb ? { verb: h.verb, text: h.label || '' } : null;
   }
 
   // Главная точка входа: Game вызывает её по E / клику по подсказке.
@@ -199,7 +202,7 @@ export class Interactions {
       this.game.refreshPrompt();
       return true;
     }
-    const handler = this.handlers[target.id];
+    const handler = this.handlers[target.id] || (target.hotspot ? (t) => this.generic(t.hotspot) : null);
     if (!handler) return false;
     if (target.type === 'hotspot') {
       // Повторная проверка доступности: сыр мог быть взят в этом же кадре.
@@ -211,8 +214,33 @@ export class Interactions {
     return true;
   }
 
+  // Обобщённый предмет (контракт v2): действие, звук и строка по кругу.
+  generic(h) {
+    const uses = this.data.uses, count = uses[h.id] || 0;
+    uses[h.id] = count + 1;
+    const g = this.game;
+    const ctx = {
+      game: g, state: this.state, hud: this.hud, count,
+      sound: (name, opts) => this._sound(name, opts), spawnGhost: (id, opts) => this._spawn(id, opts), readNote: (id) => g.readNote(id),
+    };
+    let line = null;
+    if (h.id === 'observatory-candle') line = g.quest.lightSixth();
+    else if (h.onUse) line = h.onUse(ctx);
+    if (h.sound) this._sound(h.sound, { pos: h.point, ...(h.soundOpts || {}) });
+    const note = NOTE_HOTSPOTS[h.id];
+    if (note) {
+      if (this.state.collectNote(note)) this._sound('notePickup', { gain: 0.65 });
+      g.readNote(note);
+      return;
+    }
+    if (typeof line !== 'string') line = h.lines && h.lines.length ? h.lines[count % h.lines.length] : null;
+    if (line) this.hud.toast(line, { icon: h.icon || '✦', tone: h.tone || 'info', duration: 3000 + line.length * 22 });
+  }
+
   // ---- Призраки ---------------------------------------------------------------
   _spawn(kind, opts = {}) {
+    // Хранитель уже живёт здесь: он радуется, а не появляется вторым экземпляром.
+    if (this.game.quest && this.game.quest.isResident(kind)) { this.ghosts.setEmotion(kind, 'joy'); return true; }
     if (!this.ghosts || this.data.quietHour) return false;
     const ghosts = this.ghosts;
     if (ghosts.count >= 2) return false;
@@ -263,6 +291,15 @@ export class Interactions {
   // ---- Главная галерея --------------------------------------------------------
   hallBell() {
     const d = this.data;
+    if (this.game.quest && this.game.quest.canDawn) {
+      const api = this.world.api && this.world.api.hall;
+      if (api && api.ringBell) api.ringBell(true);
+      this._sound('bell', { strong: true });
+      this._sound('dawn');
+      if (this.player) this.player.addShake(0.5, 1.0);
+      this.game.startEndingSequence({ dawn: true });
+      return;
+    }
     if (d.quietHour) return;
     const hall = this.world.api && this.world.api.hall;
     if (!this.state.allCandlesLit) {
@@ -325,6 +362,7 @@ export class Interactions {
   hallFireplace() {
     const hall = this.world.api && this.world.api.hall;
     if (hall && hall.stokeFire) hall.stokeFire();
+    if (this.game.rig) this.game.rig.pulseFire(1);
     this._sound('fireStoke');
     this.state.setFlag('fireStoked', true);
     const idx = (this.data.counters.interactions || 0) % FLAVOR.fireplace.length;
@@ -455,6 +493,7 @@ export class Interactions {
   chapelWindow() {
     const chapel = this.world.api && this.world.api.chapel;
     if (chapel && chapel.pulseWindow) chapel.pulseWindow();
+    if (this.game.rig) this.game.rig.window = 2.4;
     this._sound('chime', { gain: 0.7 });
     const first = this.state.collectNote('n_hymn');
     this.state.setFlag('windowSeen', true);

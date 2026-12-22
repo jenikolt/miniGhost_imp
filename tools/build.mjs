@@ -19,7 +19,6 @@ const kb = (n) => (n / 1024).toFixed(1) + ' КБ';
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 const t0 = Date.now();
 const MODEL_RE = /<script id="mg-model-data" type="application\/json">[\s\S]*?<\/script>/;
-const MODEL_KEYS = ['armor', 'gargoyle', 'bust', 'owl', 'raven'];
 
 await mkdir(path.join(ROOT, 'dist'), { recursive: true });
 console.log('miniGhost · сборка');
@@ -48,6 +47,14 @@ if (result.errors && result.errors.length) {
   process.exit(1);
 }
 const bundle = await read('dist/miniGhost.bundle.js');
+
+// ---- 1б. Звуковые сэмплы: классический скрипт window.__MG_AUDIO__ -----------------
+let audio = { js: 'window.__MG_AUDIO__={};', keys: [], rawBytes: 0 };
+if (existsSync(path.join(ROOT, 'tools', 'audio', 'pack.mjs'))) {
+  const { buildAudioPayload } = await import('./audio/pack.mjs');
+  audio = await buildAudioPayload(ROOT);
+}
+await writeFile(path.join(ROOT, 'dist', 'miniGhost.audio.js'), audio.js, 'utf8');
 
 // ---- 2. Blender-модели → gzip-base64 data-блок ---------------------------------
 async function buildModelPayload() {
@@ -93,14 +100,14 @@ for (const name of await readdir(fontDir)) {
 if (/url\(["']?\.\.\/assets\/fonts\//.test(fontCss)) {
   throw new Error('Не все шрифты встроены в standalone: осталась относительная ссылка.');
 }
-const styleCss = await read('css/style.css');
+const styleCss = await read('css/style.css') + '\n' + await read('css/story.css');
 let allCss = '/* ===== fonts.css (шрифты встроены как data URI) ===== */\n' + fontCss + '\n/* ===== style.css ===== */\n' + styleCss + '\n';
 allCss = allCss.replace(/<\/style/gi, '<\\/style');
 
 // ---- 4. standalone: убираем внешние ссылки, встраиваем CSS и JS -----------------
-const linkRe = /^[ \t]*<link rel="stylesheet" href="\.\/css\/(?:fonts|style)\.css">\r?\n?/gm;
+const linkRe = /^[ \t]*<link rel="stylesheet" href="\.\/css\/(?:fonts|style|story)\.css">\r?\n?/gm;
 const linkMatches = index.match(linkRe) || [];
-if (linkMatches.length !== 2) throw new Error('В index.html ожидались два <link rel="stylesheet"> (fonts.css, style.css), найдено: ' + linkMatches.length);
+if (linkMatches.length !== 3) throw new Error('В index.html ожидались три <link rel="stylesheet"> (fonts, style, story), найдено: ' + linkMatches.length);
 index = index.replace(linkRe, '');
 const inlineCss = '  <!-- Автономная сборка: fonts.css + style.css, шрифты встроены как data URI. -->\n  <style>\n' + allCss + '  </style>\n';
 index = index.replace('</head>', () => inlineCss + '</head>');
@@ -108,6 +115,10 @@ index = index.replace('</head>', () => inlineCss + '</head>');
 const scriptRe = /^[ \t]*<script src="\.\/dist\/miniGhost\.bundle\.js" defer><\/script>\r?\n?/m;
 if (!scriptRe.test(index)) throw new Error('В index.html не найден <script src="./dist/miniGhost.bundle.js" defer></script>.');
 index = index.replace(scriptRe, () => '<script>\n' + bundle.replace(/<\/script/gi, '<\\/script') + '\n</script>\n');
+
+const audioRe = /^[ \t]*<script src="\.\/dist\/miniGhost\.audio\.js" defer><\/script>\r?\n?/m;
+if (!audioRe.test(index)) throw new Error('В index.html не найден скрипт dist/miniGhost.audio.js.');
+index = index.replace(audioRe, () => '<script>' + audio.js.replace(/<\/script/gi, '<\\/script') + '</script>\n');
 
 const leftovers = index.match(/(?:src|href)="\.\/(?:css|js|dist|assets)\/[^"]*"/g);
 if (leftovers) throw new Error('В standalone остались локальные ссылки: ' + leftovers.join(', '));
@@ -126,9 +137,9 @@ const info = {
   standalone: { path: 'miniGhost-standalone.html', bytes: standaloneBuf.length, sha256: sha(standaloneBuf) },
   cssBytes: Buffer.byteLength(allCss, 'utf8'),
   embeddedFonts,
+  audio: { keys: audio.keys.length, rawBytes: audio.rawBytes },
   models: {
     keys: Object.keys(models.payload),
-    expected: MODEL_KEYS,
     rawBytes: models.rawTotal,
     base64Bytes: models.gzTotal,
     embeddedIn: 'index.html + miniGhost-standalone.html (script#mg-model-data, gzip+base64)',

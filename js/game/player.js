@@ -55,10 +55,19 @@ export class Player {
     camera.updateProjectionMatrix();
 
     // Тёплый фонарь смотрителя. Единственный динамический источник света, привязанный к игроку.
-    this.lantern = new THREE.PointLight(new THREE.Color(PLAYER.lanternColor), this.lanternBase, PLAYER.lanternDistance, 1.7);
-    this.lantern.position.set(0.16, -0.18, -0.12);
-    this.lantern.castShadow = false;
-    camera.add(this.lantern);
+    // SpotLight с картой теней: предметы отбрасывают длинные движущиеся тени.
+    this.lantern = new THREE.SpotLight(new THREE.Color(PLAYER.lanternColor), this.lanternBase, 11, 1.02, 0.85, 1.55);
+    this.lantern.position.set(0.34, -0.3, 0.05);
+    this.lantern.target.position.set(0.05, -0.35, -4);
+    this.lantern.castShadow = true;
+    this.lantern.shadow.mapSize.set(1024, 1024);
+    this.lantern.shadow.camera.near = 0.16;
+    this.lantern.shadow.bias = -0.0025; this.lantern.shadow.normalBias = 0.02; this.lantern.shadow.radius = 1.8;
+    camera.add(this.lantern, this.lantern.target);
+    // Слабый свет вокруг самого смотрителя, чтобы пол под ногами не проваливался в черноту.
+    this.lanternFill = new THREE.PointLight(new THREE.Color(PLAYER.lanternColor), 1.6, 4.5, 1.8);
+    this.lanternFill.position.set(0.1, -0.35, 0.1);
+    camera.add(this.lanternFill);
 
     this._applyCamera(0, 0, 0);
   }
@@ -82,7 +91,7 @@ export class Player {
   setSensitivity(v) { this.sensitivity = clamp(Number(v) || 1, 0.35, 2.5); }
   setShakeEnabled(on) { this.shakeEnabled = !!on; }
   setBobEnabled(on) { this.bobEnabled = !!on; }
-  setLantern(on) { this.lanternOn = !!on; this.lantern.visible = this.lanternOn; }
+  setLantern(on) { this.lanternOn = !!on; if (!on) { this.lantern.intensity = 0; this.lanternFill.intensity = 0; } }
   toggleLantern() { this.setLantern(!this.lanternOn); return this.lanternOn; }
 
   addShake(amount = 0.5, duration = 0.45) {
@@ -151,8 +160,8 @@ export class Player {
       }
     }
     // Аварийный предел, чтобы игрок не улетел за пределы замка.
-    nx = clamp(nx, -12.2, 21.3);
-    nz = clamp(nz, -15.3, 13.9);
+    nx = clamp(nx, -11.6, 20.4);
+    nz = clamp(nz, -14.4, 13.0);
     const movedX = nx - this.x, movedZ = nz - this.z;
     this.x = nx; this.z = nz;
     const moved = Math.hypot(movedX, movedZ);
@@ -199,7 +208,7 @@ export class Player {
     const flicker = 0.93 + 0.05 * Math.sin(this.time * 7.3) + 0.025 * Math.sin(this.time * 17.1);
     const ghostFlicker = 1 - this.lanternPulse * (0.35 + 0.25 * Math.sin(this.time * 23.0) * Math.sin(this.time * 3.1));
     this.lantern.intensity = this.lanternBase * (this.lanternOn ? flicker * clamp(ghostFlicker, 0.25, 1) : 0);
-    this.lantern.visible = this.lanternOn;
+    this.lanternFill.intensity = this.lantern.intensity * 0.13;
 
     this._applyCamera(sx, sy, sr);
     return { stepped, stepIndex, speed: this.speed, sprinting: this.sprinting, moving: this.moving, moved };

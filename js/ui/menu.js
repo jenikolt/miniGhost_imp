@@ -108,6 +108,7 @@ export class MenuUI {
       if (t.id === 'set-sound') this._emit({ sound: t.checked });
       else if (t.id === 'set-music') this._emit({ music: t.checked });
       else if (t.id === 'set-quality') this._emit({ quality: t.value });
+      else if (t.id === 'set-shadows') this._emit({ shadows: t.checked });
       else if (t.id === 'set-grain') this._emit({ grain: t.checked });
       else if (t.id === 'set-shake') this._emit({ screenShake: t.checked });
     });
@@ -138,7 +139,7 @@ export class MenuUI {
       '<option value="' + key + '"' + (key === q ? ' selected' : '') + '>' + esc(QUALITY[key].label) + ' — ' + esc(QUALITY[key].note) + '</option>'
     )).join('');
     const lit = derived.candlesLit ?? 0;
-    const status = '<b>' + esc(ROOMS[data.room]?.name || 'Галерея') + '</b> · свечей ' + lit + '/5 · призраков ' + (derived.ghostsCount ?? 0) + '/8 · в замке ' + formatElapsed(data.elapsed || 0);
+    const status = '<b>' + esc(ROOMS[data.room]?.name || 'Галерея') + '</b> · свечей ' + lit + '/5 · призраков ' + (derived.ghostsCount ?? 0) + '/10 · в замке ' + formatElapsed(data.elapsed || 0);
     this.inner.innerHTML = ''
       + '<div class="menu-head"><span class="menu-kicker">Дозор на паузе</span><h2 id="menuTitle">Тишина на минуту</h2>'
       + '<p class="menu-lead">Замок подождёт. Здесь можно поправить настройки, заглянуть в журнал или начать дозор заново.</p></div>'
@@ -150,6 +151,7 @@ export class MenuUI {
       + toggleHtml('set-sound', 'Звук', 'эмбиент и эффекты', s.sound !== false)
       + toggleHtml('set-music', 'Музыка', 'пэды и далёкий вальс', s.music !== false)
       + toggleHtml('set-grain', 'Зерно плёнки', 'лёгкий шум поверх картинки', s.grain !== false)
+      + toggleHtml('set-shadows', 'Живые тени', 'от огня, луны и фонаря', s.shadows !== false)
       + toggleHtml('set-shake', 'Тряска камеры', 'колокол, призраки, погоня', s.screenShake !== false)
       + '  </div></div>'
       + '  <div class="menu-block"><h3 class="menu-block-title">Коротко об управлении</h3><div class="help-grid">'
