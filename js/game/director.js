@@ -11,6 +11,7 @@ const ROUTES = [
   { room: 'dining', ghost: 'wanderer', weight: 1.2, duration: 12, path: [[-10.4, 5.65], [-10.0, 7.0], [-10.1, 8.6], [-9.85, 10.0]] },
   { room: 'kitchen', ghost: 'wanderer', weight: 2.0, duration: 12, path: [[7.2, 4.0], [8.0, 5.2], [8.65, 6.5], [8.55, 7.8]] },
   { room: 'chapel', ghost: 'organist', weight: 1.8, duration: 13, path: [[7.05, -5.1], [6.9, -6.4], [6.8, -7.6], [6.8, -8.8]] },
+  { room: 'cellar', ghost: 'wanderer', weight: 0.9, duration: 11, path: [[0.0, 5.0], [0.1, 6.6], [0.0, 8.4], [0.1, 10.0]] },
   { room: 'orangery', ghost: 'child', weight: 1.8, duration: 13, loop: true, path: [[14.0, 2.82], [14.65, 2.02], [15.25, 1.5], [15.8, 2.02], [15.1, 2.42], [14.48, 2.82], [14.0, 2.82]] },
   { room: 'orangery', ghost: 'wanderer', weight: 1.2, duration: 12, path: [[18.85, 2.7], [18.1, 2.2], [17.4, 2.5], [17.1, 3.15]] },
 ];

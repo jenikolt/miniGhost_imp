@@ -49,6 +49,9 @@ export class PixelEngine {
       preserveDrawingBuffer: false,
     });
     this.renderer = renderer;
+    // Проверка журнала каждой программы заставляет драйвер собирать шейдеры строго по одной.
+    // Сломанный шейдер всё равно виден в консоли как ошибка WebGL — её ловит QA.
+    renderer.debug.checkShaderErrors = !!window.__MINIGHOST_SHADER_LOG__;
     renderer.setPixelRatio(1);
     renderer.setClearColor(0x060a0d, 1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;

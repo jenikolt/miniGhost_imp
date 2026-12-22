@@ -142,6 +142,7 @@ export class Game {
     this.hud.setLoadingProgress(68, 'Будим призраков, кота и мышей…');
     this._buildEntities();
     this._finishLighting();
+    this.ghosts.prewarm();
     await tick(1);
 
     this.hud.setLoadingProgress(82, 'Настраиваем звук и журнал…');
@@ -154,7 +155,8 @@ export class Game {
     this._refreshHud();
     await tick(1);
 
-    this.hud.setLoadingProgress(94, 'Тушим свет и зажигаем свечи…');
+    this.hud.setLoadingProgress(88, 'Тушим свет и зажигаем свечи…');
+    await this._compileShaders();
     this.mode = 'title';
     this.hud.showTitle({
       hasSave: this.state.hasSave && hasProgress(this.state.data),
@@ -199,6 +201,15 @@ export class Game {
   }
 
   // Тени, витраж и запекание статичных карт. Вызывается, когда в сцене уже всё есть.
+  // Шейдеры собираются параллельно и заранее, под тот же буфер, в который рисует движок.
+  async _compileShaders() {
+    const r = this.engine.renderer;
+    r.setRenderTarget(this.engine.post.sceneRT);
+    const job = r.compileAsync(this.scene, this.camera);
+    r.setRenderTarget(null);
+    await Promise.race([job, new Promise((done) => setTimeout(done, 15000))]);
+  }
+
   _finishLighting() {
     this.rig = new LightRig(this.scene, this.world.castle, this.visibility);
     markShadows(this.scene);

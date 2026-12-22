@@ -1,6 +1,6 @@
 {
   "name": "minighost",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "miniGhost — Тихий дозор: пиксельный инди-хоррор от первого лица в старом замке. Three.js, без сервера и без сети.",
   "type": "module",
   "private": true,
