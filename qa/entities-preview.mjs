@@ -15,9 +15,9 @@ const QA_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(QA_DIR, '..');
 const STARTED = new Date().toISOString();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const ENTITY_FILES = ['ghosts.js', 'cat.js', 'cat-model.js', 'cat-nav.js', 'mice.js'];
+const ENTITY_FILES = ['ghosts.js', 'ghost-kit.js', 'ghost-material.js', 'ghost-anim.js', 'ghost-models-a.js', 'ghost-models-b.js', 'cat.js', 'cat-model.js', 'cat-nav.js', 'mice.js'];
 const SHOTS = [
-  { mode: 'lineup', file: 'entities-ghosts-lineup.png', title: '8 призраков' },
+  { mode: 'lineup', file: 'entities-ghosts-lineup.png', title: '10 призраков' },
   { mode: 'ghostsCloseup', file: 'entities-ghosts-closeup.png', title: 'призраки крупным планом' },
   { mode: 'cat', file: 'entities-cat.png', title: 'Уголёк мурчит (поглаживание)' },
   { mode: 'catEat', file: 'entities-cat-eat.png', title: 'Уголёк ест сыр у миски' },
@@ -25,7 +25,7 @@ const SHOTS = [
   { mode: 'hunt', file: 'entities-hunt.png', title: 'Уголёк в прыжке на мышь' },
 ];
 const VISUAL_CHECKS = {
-  lineup: (s) => s.activeGhosts && s.activeGhosts.length === 8,
+  lineup: (s) => s.activeGhosts && s.activeGhosts.length === 10,
   ghostsCloseup: (s) => s.activeGhosts && s.activeGhosts.length === 4,
   cat: (s) => !!(s.cat && s.cat.state === 'pet' && s.stage && s.stage.cat && s.stage.cat.pet && s.stage.cat.pet.ok === true),
   catEat: (s) => !!(s.cat && s.cat.state === 'eat' && s.stage && s.stage.eat && s.stage.eat.state === 'eat'),
@@ -102,7 +102,7 @@ for (const f of ENTITY_FILES) {
     while ((m = re.exec(code)) !== null) scanHits.push({ file: f, kind, match: m[0] });
   }
 }
-staticCk('lines: ghosts.js 600–800', lineCounts['ghosts.js'] >= 600 && lineCounts['ghosts.js'] <= 800, lineCounts['ghosts.js']);
+for (const f of ENTITY_FILES.filter((n) => n.startsWith('ghost'))) staticCk('lines: ' + f + ' ≤ 800', lineCounts[f] <= 800, lineCounts[f]);
 staticCk('lines: mice.js 600–800', lineCounts['mice.js'] >= 600 && lineCounts['mice.js'] <= 800, lineCounts['mice.js']);
 staticCk('lines: cat.js 600–800', lineCounts['cat.js'] >= 600 && lineCounts['cat.js'] <= 800, lineCounts['cat.js']);
 staticCk('lines: cat-model.js ≤ 800', lineCounts['cat-model.js'] <= 800, lineCounts['cat-model.js']);

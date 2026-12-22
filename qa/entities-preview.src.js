@@ -328,9 +328,9 @@ function stageLineup() {
   setCamera(0, 1.5, 6.9, 0, 1.08, 0, 40);
   const spots = [];
   for (let i = 0; i < GHOST_ORDER.length; i++) {
-    const t = i - 3.5;
-    const x = t * 1.0;
-    const z = 0.28 - Math.abs(t) * 0.16;
+    const t = i - (GHOST_ORDER.length - 1) / 2;
+    const x = t * 0.74;
+    const z = i % 2 ? -0.75 : 0.1;
     spots.push([x, z]);
     ghosts.spawn(GHOST_ORDER[i], { x, z, duration: 60, facePlayer: true });
   }
@@ -339,7 +339,7 @@ function stageLineup() {
     const cfg = GHOSTS[GHOST_ORDER[i]];
     addLabel(cfg.name, [spots[i][0], 0.012, spots[i][1] + 0.3], 'ghost-tag' + (i === GHOST_ORDER.length - 1 ? ' alt' : ''), null, cfg.role);
   }
-  setCaption('Призраки · восемь хранителей', 'Гости замка Чёрного Вереска', 'процедурные низкополигональные модели · у каждого свой силуэт, акцент, ореол и пластика');
+  setCaption('Призраки · десять хранителей', 'Гости замка Чёрного Вереска', 'ткань со складками, френелевая кромка, подол тает в тумане · у каждого своя пластика и реквизит');
   modeName = 'lineup';
   render();
 }
@@ -349,14 +349,14 @@ function stageGhostsCloseup() {
   ghosts = new GhostManager(scene, { onEvent: logEvent });
   player.x = 0.9; player.z = 5.8;
   setCamera(0.9, 1.34, 5.8, 0.05, 1.08, 0, 38);
-  const cast = [['wanderer', -2.3, -0.32], ['scribe', -0.78, 0.22], ['lady', 0.75, 0.22], ['dancer', 2.32, -0.32]];
+  const cast = [['keykeeper', -2.3, -0.32], ['scribe', -0.78, 0.22], ['lady', 0.75, 0.22], ['stargazer', 2.32, -0.32]];
   for (let i = 0; i < cast.length; i++) ghosts.spawn(cast[i][0], { x: cast[i][1], z: cast[i][2], duration: 60, facePlayer: true });
   stepFor(1.4);
   for (let i = 0; i < cast.length; i++) {
     const cfg = GHOSTS[cast[i][0]];
     addLabel(cfg.name, [cast[i][1], 0.012, cast[i][2] + 0.3], 'ghost-tag', null, cfg.role);
   }
-  setCaption('Призраки · крупный план', 'Странник, Переписчик, Хозяйка и Танцующая тень', 'посох и фонарь · раскрытая книга и перо · веер и бокал · пачка и ленты');
+  setCaption('Призраки · крупный план', 'Ключник, Переписчик, Хозяйка и Звездочёт', 'связка ключей и фонарь · книга, перо и страницы · веер и жемчуг · армиллярная сфера и борода-созвездие');
   modeName = 'ghostsCloseup';
   render();
 }
@@ -538,13 +538,13 @@ function runChecks() {
   ck('ghosts: unknown id → false', gm.spawn('definitely-not-a-ghost') === false);
   ck('ghosts: initial count=0 / has=false / ids=[]', gm.count === 0 && gm.has('wanderer') === false && gm.getActiveIds().length === 0);
   let allSpawned = true;
-  for (let i = 0; i < GHOST_ORDER.length; i++) { if (!gm.spawn(GHOST_ORDER[i], { x: (i - 3.5) * 0.5, z: 0, duration: 3 })) allSpawned = false; }
-  ck('ghosts: spawn all 8 → true', allSpawned);
-  ck('ghosts: count=8 / has all / getActiveIds', gm.count === 8 && GHOST_ORDER.every(function (id) { return gm.has(id); }) && gm.getActiveIds().length === 8);
-  ck('ghosts: ghost-spawn events = 8 with {id}', cntG('ghost-spawn') === 8 && evG.every(function (e) { return e[0] !== 'ghost-spawn' || (e[1] && typeof e[1] === 'string'); }), cntG('ghost-spawn'));
+  for (let i = 0; i < GHOST_ORDER.length; i++) { if (!gm.spawn(GHOST_ORDER[i], { x: (i - 4.5) * 0.5, z: 0, duration: 3 })) allSpawned = false; }
+  ck('ghosts: spawn all 10 → true', allSpawned);
+  ck('ghosts: count=10 / has all / getActiveIds', gm.count === 10 && GHOST_ORDER.length === 10 && GHOST_ORDER.every(function (id) { return gm.has(id); }) && gm.getActiveIds().length === 10);
+  ck('ghosts: ghost-spawn events = 10 with {id}', cntG('ghost-spawn') === 10 && evG.every(function (e) { return e[0] !== 'ghost-spawn' || (e[1] && typeof e[1] === 'string'); }), cntG('ghost-spawn'));
   ck('ghosts: no lights in groups', countLights(sG) === 0, countLights(sG));
   const rA = gm.update(1 / 60, 1 / 60, { x: 0, z: 2.2 }, cam);
-  ck('ghosts: update → {strength, ids}', !!rA && typeof rA.strength === 'number' && Array.isArray(rA.ids) && rA.ids.length === 8);
+  ck('ghosts: update → {strength, ids}', !!rA && typeof rA.strength === 'number' && Array.isArray(rA.ids) && rA.ids.length === 10);
   ck('ghosts: strength in 0..1', rA.strength >= 0 && rA.strength <= 1, num(rA.strength));
   let rB = rA;
   for (let i = 0; i < 60; i++) rB = gm.update(1 / 60, (i + 2) / 60, { x: 0, z: 2.2 }, cam);
@@ -552,7 +552,7 @@ function runChecks() {
   ck('ghosts: strength rises after fade-in (>0.5)', rB.strength > 0.5, num(rB.strength));
   for (let i = 0; i < 150; i++) gm.update(1 / 60, 2 + i / 60, { x: 0, z: 2.2 }, cam);
   ck('ghosts: duration → all gone at 3 s', gm.count === 0, gm.count);
-  ck('ghosts: ghost-gone exactly once per ghost', cntG('ghost-gone') === 8 && GHOST_ORDER.every(function (id) { return cntG('ghost-gone', id) === 1; }), cntG('ghost-gone'));
+  ck('ghosts: ghost-gone exactly once per ghost', cntG('ghost-gone') === 10 && GHOST_ORDER.every(function (id) { return cntG('ghost-gone', id) === 1; }), cntG('ghost-gone'));
   ck('ghosts: update ids array is live (empty after clear)', rA.ids.length === 0 && rA.strength === 0, 'ids=' + rA.ids.length);
   // Пересоздание активного призрака: старый получает ровно один ghost-gone.
   gm.spawn('wanderer', { x: 0, z: 0, duration: 2 });
@@ -622,6 +622,44 @@ function runChecks() {
     gm.update(1 / 60, 200 + k / 60, { x: 0, z: 1 }, cam); gm.clear();
   }
   ck('ghosts: 25 spawn/clear cycles leak-free', sG.children.length === 0 && cntG('ghost-spawn') - spBase === 50 && cntG('ghost-gone') - gnBase === 50, 'children=' + sG.children.length);
+  // ---- v2: жители, эмоции, рассвет, точка головы, плавное удаление ----
+  const step = function (sec, p) { const n = Math.round(sec * 60); let r = null; for (let i = 0; i < n; i++) { tR += 1 / 60; r = gm.update(1 / 60, tR, p, cam); } return r; };
+  let tR = 300; const farP = { x: 0, z: 5 };
+  ck('v2: spawn resident → true, count 0, has, residentIds', gm.spawn('keykeeper', { x: 0, z: 0, yaw: 0.5, resident: true }) && gm.count === 0 && gm.has('keykeeper') && gm.residentIds.join() === 'keykeeper' && gm.getActiveIds().length === 0);
+  const resG = gm._ghosts[0];
+  ck('v2: spawn over resident → false, untouched', gm.spawn('keykeeper', { x: 3, z: 3 }) === false && gm.spawn('keykeeper', { x: 3, z: 3, resident: true }) === false && gm._ghosts[0] === resG && resG.x === 0);
+  let rR = step(40, farP);
+  ck('v2: resident outlives default duration, keeps home yaw', gm.has('keykeeper') && Math.abs(resG.yaw - 0.5) < 0.02, 'yaw=' + num(resG.yaw));
+  ck('v2: resident strength ≤ 0.12, ids empty', rR.strength > 0 && rR.strength <= 0.12 && rR.ids.length === 0, num(rR.strength));
+  rR = step(3, { x: 1.5, z: 0.2 });
+  ck('v2: resident turns to player < 3 m, strength ≤ 0.12', Math.abs(resG.yaw - Math.atan2(1.5, 0.2)) < 0.1 && rR.strength <= 0.12, 'yaw=' + num(resG.yaw) + ' s=' + num(rR.strength));
+  step(4, farP);
+  ck('v2: resident returns to home yaw', Math.abs(resG.yaw - 0.5) < 0.05, num(resG.yaw));
+  const hp = new THREE.Vector3(); let headsOk = true, headTxt = '';
+  for (let i = 0; i < GHOST_ORDER.length; i++) {
+    const id = GHOST_ORDER[i]; if (id !== 'keykeeper') gm.spawn(id, { x: 2, z: 1, duration: 5 });
+    const okH = gm.headPosition(id, hp); const lo = id === 'child' ? 0.6 : 1.2, hi = id === 'child' ? 1.15 : 2.0; const gx = id === 'keykeeper' ? 0 : 2, gz = id === 'keykeeper' ? 0 : 1;
+    if (!okH || hp.y < lo || hp.y > hi || Math.hypot(hp.x - gx, hp.z - gz) > 0.45) headsOk = false; headTxt += id + ':' + hp.y.toFixed(2) + ' ';
+    if (id !== 'keykeeper') gm.remove(id);
+  }
+  ck('v2: headPosition right after spawn, all 10', headsOk, headTxt);
+  ck('v2: headPosition / setEmotion / setTint / remove for absent id → false', gm.headPosition('lady', hp) === false && gm.setEmotion('lady', 'joy') === false && gm.setTint('lady', 1) === false && gm.remove('lady') === false);
+  ck('v2: setEmotion validates', gm.setEmotion('keykeeper', 'rage') === false && ['talk', 'joy', 'sad', 'idle'].every(function (e) { const k = gm.setEmotion('keykeeper', e); step(1, farP); return k; }));
+  let finite = true;
+  for (let i = 0; i < GHOST_ORDER.length; i++) { const id = GHOST_ORDER[i]; if (!gm.has(id)) gm.spawn(id, { x: i * 0.2, z: 0, duration: 60, tint: 0.4 }); for (const e of ['talk', 'joy', 'sad']) { gm.setEmotion(id, e); step(0.4, farP); } const g = gm._byId.get(id); for (const v of g.u.uBones.value) if (!Number.isFinite(v)) finite = false; }
+  ck('v2: bone matrices finite in every emotion', finite);
+  gm.clear();
+  ck('v2: clear() keeps residents', gm.count === 0 && gm.has('keykeeper') && gm._ghosts.length === 1);
+  gm.spawn('wanderer', { x: 1, z: 0, duration: 60 }); gm.setTint('wanderer', 1); step(4, farP); const wu = gm._byId.get('wanderer').u;
+  ck('v2: wanderer tint 1 → face revealed, lantern lit', wu.uReveal.value > 0.98 && wu.uLamp.value > 0.7 && wu.uTint.value > 0.98, num(wu.uReveal.value) + '/' + num(wu.uLamp.value));
+  const goneW = cntG('ghost-gone', 'wanderer'); gm.remove('wanderer', { fade: true }); step(0.4, farP); const midFade = gm.has('wanderer') && gm._byId.get('wanderer').fade < 0.9; step(1.2, farP);
+  ck('v2: remove(fade) dissolves gradually, gone once', midFade && !gm.has('wanderer') && cntG('ghost-gone', 'wanderer') === goneW + 1);
+  gm.remove('keykeeper', { fade: true }); step(0.3, farP); const again = gm.spawn('keykeeper', { x: 0, z: 0, resident: true });
+  ck('v2: a fading resident can be respawned', again && gm.residentIds.length === 1 && gm._ghosts.length === 1); step(2, farP);
+  let budget = '', budgetOk = true; for (let i = 0; i < GHOST_ORDER.length; i++) { const p = gm._puppet(GHOST_ORDER[i]); const tri = (p.geo.index.count + p.fxGeo.index.count) / 3; budget += GHOST_ORDER[i] + ':' + tri + ' '; if (tri > 9000 || p.group.children.length > 20) budgetOk = false; }
+  ck('v2: budget ≤ 9000 triangles, 3 draw calls per ghost', budgetOk, budget);
+  gm.clear({ residents: true });
+  ck('v2: clear({residents:true}) removes everyone', gm._ghosts.length === 0 && gm.residentIds.length === 0 && sG.children.length === 0);
   gm.dispose();
   ck('ghosts: dispose empties scene & idempotent; spawn after dispose false', sG.children.length === 0 && gm.count === 0 && (gm.dispose(), gm.spawn('wanderer') === false));
 
