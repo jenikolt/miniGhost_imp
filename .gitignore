@@ -1,5 +1,12 @@
-﻿node_modules/
-*.log
-.DS_Store
-assets/models/*.blend1
+node_modules/
 __pycache__/
+*.blend1
+qa/.chrome-*/
+qa/explore/
+qa/partial/
+qa/stubs/
+qa/central-tmp/
+qa/.audio-deps/
+qa/tmp/
+qa/_*
+*.tmp
