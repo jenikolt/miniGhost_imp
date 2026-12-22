@@ -1,0 +1,77 @@
+/* miniGhost: сенсорное управление, безопасные зоны iPhone и низкие экраны в альбомной ориентации */
+:root { --sat: env(safe-area-inset-top, 0px); --sar: env(safe-area-inset-right, 0px); --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px); }
+.touch-ui, .touch-only { display: none; }
+body.is-touch { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body.is-touch .touch-only { display: inline; }
+body.is-touch .mouse-only, body.is-touch kbd, body.is-touch .hud-foot, body.is-touch .hud-badge, body.is-touch .journal-foot > span:first-child { display: none; }
+
+body.is-touch .touch-ui { display: block; }
+.touch-stick, .touch-rest { position: absolute; width: 104px; height: 104px; margin: -52px 0 0 -52px; border: 1px solid rgba(233, 227, 212, 0.34); border-radius: 50%; background: rgba(7, 13, 16, 0.26); pointer-events: none; }
+.touch-stick i, .touch-rest i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(233, 227, 212, 0.42); }
+.touch-stick.is-run { border-color: var(--amber); }
+.touch-stick.is-run i { background: rgba(255, 196, 119, 0.75); }
+.touch-rest { left: calc(88px + var(--sal)); bottom: calc(28px + var(--sab)); margin-bottom: 0; opacity: 0.5; }
+.touch-stick:not([hidden]) + .touch-rest { display: none; }
+.touch-btn { position: absolute; display: grid; place-items: center; padding: 0; border: 1px solid rgba(233, 227, 212, 0.34); border-radius: 50%; background: rgba(7, 13, 16, 0.6); color: #d9d5c7; pointer-events: auto; touch-action: none; }
+.touch-btn svg { width: 48%; height: 48%; }
+.touch-btn:active { background: rgba(60, 46, 28, 0.85); }
+.touch-act { right: calc(26px + var(--sar)); bottom: calc(34px + var(--sab)); width: 76px; height: 76px; }
+.touch-lamp { right: calc(116px + var(--sar)); bottom: calc(24px + var(--sab)); width: 52px; height: 52px; }
+.hud:has(#prompt:not([hidden]), #dialogue:not([hidden])) .touch-act { border-color: var(--amber); color: #1a130b; background: rgba(255, 196, 119, 0.92); }
+
+/* HUD под пальцы */
+body.is-touch .hud-top { padding: calc(10px + var(--sat)) calc(14px + var(--sar)) 0 calc(14px + var(--sal)); }
+body.is-touch .hud-btn { width: 44px; height: 44px; padding: 0; justify-content: center; }
+body.is-touch .hud-btn-label { display: none; }
+body.is-touch .hud-btn .ico { width: 21px; height: 21px; }
+body.is-touch .hud-objective { left: calc(14px + var(--sal)); }
+body.is-touch .hud-overline, body.is-touch .prompt-verb, body.is-touch .panel-kicker { font-size: 10px; }
+body.is-touch .prompt { min-height: 48px; padding-left: 14px; }
+body.is-touch .cat-widget { display: none; }
+body.is-touch .story-strip { left: auto; right: calc(14px + var(--sar)); bottom: auto; top: calc(72px + var(--sat)); align-items: flex-end; }
+body.is-touch .keepsake { width: 30px; height: 30px; padding: 4px; }
+body.is-touch .icon-close { min-width: 44px; min-height: 44px; }
+body.is-touch .btn { min-height: 44px; }
+body.is-touch .modal { padding: calc(10px + var(--sat)) calc(12px + var(--sar)) calc(10px + var(--sab)) calc(12px + var(--sal)); }
+body.is-touch .modal > article, body.is-touch .lock-card { max-height: 100%; }
+body.is-touch .lock-card { overflow: auto; }
+body.is-touch .title-content { padding-top: calc(20px + var(--sat)); padding-bottom: calc(24px + var(--sab)); padding-left: calc(24px + var(--sal)); padding-right: calc(20px + var(--sar)); }
+body.is-touch :is(.title-screen, .reading-sheet, .menu-sheet, .journal-content, .ending-screen, .lock-card) { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+
+@media (orientation: portrait) {
+  body.is-touch .hud-objective { top: calc(134px + var(--sat)); }
+  body.is-touch .story-strip { top: calc(250px + var(--sat)); }
+  body.is-touch .toasts { top: calc(126px + var(--sat)); }
+  body.is-touch .prompt { bottom: calc(150px + var(--sab)); }
+  body.is-touch .dialogue { bottom: calc(150px + var(--sab)); }
+}
+/* Телефон в альбомной ориентации */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.is-touch .hud-top { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  body.is-touch .hud-progress { grid-column: auto; grid-row: auto; justify-self: center; min-width: 190px; padding: 5px 12px 6px; }
+  body.is-touch .hud-brand > .ghost-mark, body.is-touch .hud-wordmark, body.is-touch .hud-brand-rule { display: none; }
+  body.is-touch .hud-loc { display: flex; }
+  body.is-touch .hud-objective { top: calc(62px + var(--sat)); width: 220px; padding: 8px 12px; }
+  body.is-touch .hud-objective h2 { margin: 5px 0 0; font-size: 15px; }
+  body.is-touch .hud-objective :is(p, .objective-rule, .objective-foot) { display: none; }
+  body.is-touch .prompt { bottom: calc(18px + var(--sab)); max-width: calc(100vw - 410px - var(--sal) - var(--sar)); }
+  body.is-touch .prompt-target { font-size: 14px; white-space: normal; }
+  body.is-touch .prompt-arrow { display: none; }
+  body.is-touch .dialogue { bottom: calc(12px + var(--sab)); width: min(560px, calc(100vw - 400px)); padding: 12px 16px; }
+  body.is-touch .dialogue p { font-size: 15px; line-height: 1.4; padding-right: 0; padding-bottom: 14px; }
+  body.is-touch .dialogue-more { bottom: 9px; }
+  body.is-touch .toasts { top: calc(70px + var(--sat)); width: min(400px, 46vw); }
+  body.is-touch .toast { font-size: 12px; padding: 6px 11px; }
+  body.is-touch .chapter-card { top: calc(66px + var(--sat)); min-width: 0; width: max-content; max-width: 46vw; padding: 7px 14px; }
+  body.is-touch .chapter-card h2 { font-size: 20px; }
+  body.is-touch .chapter-num { font-size: 28px; }
+  body.is-touch .chapter-sub { display: none; }
+  body.is-touch .hud:has(#chapterCard:not([hidden])) .toasts { top: calc(150px + var(--sat)); }
+  body.is-touch .journal-sheet { height: 100%; }
+  body.is-touch .journal-foot { padding-top: 5px; padding-bottom: 5px; }
+  body.is-touch .lock-card { padding: 14px 20px; }
+  body.is-touch .lock-card h2 { margin: 4px 0 8px; font-size: 20px; }
+  body.is-touch .lock-letter { height: 48px; font-size: 26px; }
+  body.is-touch .lock-hint { margin: 8px auto; min-height: 0; font-size: 14px; }
+  body.is-touch .title-desc { display: none; }
+}
