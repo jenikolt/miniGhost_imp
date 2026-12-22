@@ -21,7 +21,7 @@
   --green: #9fd09c;
   --line: rgba(204, 222, 214, 0.13);
   --line-strong: rgba(204, 222, 214, 0.28);
-  --serif: 'Veres Serif', Georgia, 'Times New Roman', serif;
+  --serif: 'Veres Serif', 'PT Serif', 'Times New Roman', serif;
   --mono: 'Dozor Mono', 'Courier New', monospace;
   --hud-pad: clamp(16px, 2.3vw, 36px);
   --ease: cubic-bezier(0.22, 0.8, 0.25, 1);
@@ -616,7 +616,7 @@ body[data-mode="play"] .fx-corners { opacity: 0.55; }
   .title-moon { right: 6vw; top: 6vh; }
   .title-features { gap: 13px 18px; }
   .feature-text span { max-width: 150px; }
-  .title-logo-wrap .logo-float { right: -36px; top: -26px; }
+  .title-logo-wrap .logo-float { right: -66px; top: -26px; }
   .settings-grid, .help-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
