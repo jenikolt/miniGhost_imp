@@ -1,35 +1,56 @@
 {
-  "builtAt": "2026-12-22T13:43:11.180Z",
-  "buildMs": 214,
+  "builtAt": "2026-12-22T15:17:49.174Z",
+  "buildMs": 360,
   "bundle": {
     "path": "dist/miniGhost.bundle.js",
-    "bytes": 1215728,
-    "sha256": "617ffea89490c58074c4d45eefd4d39a07907886b03574f7784fde6564a42407"
+    "bytes": 1571357,
+    "sha256": "a5688816f169663addb1b1b75b39b9fc4bf04b60195d7cc0d6462276b2a782ba"
   },
   "standalone": {
     "path": "miniGhost-standalone.html",
-    "bytes": 2728434,
-    "sha256": "70f4d34f594c5e73affdd27d2218c2191ee0e1e5ed37e4daf441e07574df5510"
+    "bytes": 13694230,
+    "sha256": "402863e6e8544566c65e76b1fc9bfb9448858164b79b642e4a9c5044a6f20dcc"
   },
-  "cssBytes": 1343114,
+  "cssBytes": 1347465,
   "embeddedFonts": 12,
+  "audio": {
+    "keys": 154,
+    "rawBytes": 7308836
+  },
   "models": {
     "keys": [
       "armor",
+      "bat",
       "bust",
+      "butter_churn",
+      "censer",
+      "chess_table",
+      "cuckoo_clock",
+      "dollhouse",
+      "flytrap",
+      "garden_gnome",
       "gargoyle",
+      "gramophone",
+      "harp",
+      "item_horse",
+      "item_quill",
+      "item_ring",
+      "item_salt",
+      "item_score",
+      "item_seed",
       "owl",
-      "raven"
+      "pot_rack",
+      "raven",
+      "samovar",
+      "scales",
+      "skull_candle",
+      "spinning_wheel",
+      "stag_head",
+      "trophy_shield",
+      "weeping_angel"
     ],
-    "expected": [
-      "armor",
-      "gargoyle",
-      "bust",
-      "owl",
-      "raven"
-    ],
-    "rawBytes": 546080,
-    "base64Bytes": 150516,
+    "rawBytes": 4290424,
+    "base64Bytes": 1006692,
     "embeddedIn": "index.html + miniGhost-standalone.html (script#mg-model-data, gzip+base64)"
   }
 }
