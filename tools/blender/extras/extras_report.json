@@ -1,0 +1,812 @@
+{
+ "bat": {
+  "triangles": 1064,
+  "materials": 7,
+  "nodes": [
+   "body",
+   "wing_l",
+   "wing_r"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "wing_l": [
+    -0.03,
+    -0.115,
+    0
+   ],
+   "wing_r": [
+    0.03,
+    -0.115,
+    0
+   ]
+  },
+  "min": [
+   -0.33,
+   -0.297,
+   -0.034
+  ],
+  "max": [
+   0.33,
+   0.009,
+   0.046
+  ],
+  "bytes": 92260
+ },
+ "butter_churn": {
+  "triangles": 1418,
+  "materials": 6,
+  "nodes": [
+   "body",
+   "plunger"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "plunger": [
+    0,
+    0.7,
+    0
+   ]
+  },
+  "min": [
+   -0.198,
+   0.0,
+   -0.198
+  ],
+  "max": [
+   0.24,
+   1.137,
+   0.228
+  ],
+  "bytes": 117256
+ },
+ "censer": {
+  "triangles": 2266,
+  "materials": 7,
+  "nodes": [
+   "body",
+   "bowl"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "bowl": [
+    0.225,
+    1.47,
+    0
+   ]
+  },
+  "min": [
+   -0.183,
+   0.0,
+   -0.183
+  ],
+  "max": [
+   0.321,
+   1.675,
+   0.183
+  ],
+  "bytes": 183320
+ },
+ "chess_table": {
+  "triangles": 3464,
+  "materials": 10,
+  "nodes": [
+   "body",
+   "white_knight",
+   "white_queen",
+   "black_knight",
+   "black_bishop"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "white_knight": [
+    -0.087,
+    0.77,
+    -0.087
+   ],
+   "white_queen": [
+    -0.203,
+    0.77,
+    -0.029
+   ],
+   "black_knight": [
+    0.087,
+    0.77,
+    0.087
+   ],
+   "black_bishop": [
+    0.203,
+    0.77,
+    0.087
+   ]
+  },
+  "min": [
+   -0.33,
+   0.0,
+   -0.33
+  ],
+  "max": [
+   0.33,
+   0.886,
+   0.33
+  ],
+  "bytes": 280884
+ },
+ "cuckoo_clock": {
+  "triangles": 2548,
+  "materials": 16,
+  "nodes": [
+   "body",
+   "bird",
+   "door_l",
+   "door_r",
+   "pendulum"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "bird": [
+    0,
+    0.095,
+    0.06
+   ],
+   "door_l": [
+    -0.046,
+    0.095,
+    0.136
+   ],
+   "door_r": [
+    0.046,
+    0.095,
+    0.136
+   ],
+   "pendulum": [
+    0,
+    -0.17,
+    0.045
+   ]
+  },
+  "min": [
+   -0.242,
+   -0.71,
+   -0.02
+  ],
+  "max": [
+   0.242,
+   0.379,
+   0.222
+  ],
+  "bytes": 213360
+ },
+ "dollhouse": {
+  "triangles": 2982,
+  "materials": 27,
+  "nodes": [
+   "body",
+   "doll"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "doll": [
+    0,
+    0,
+    0
+   ]
+  },
+  "min": [
+   -0.479,
+   0.0,
+   -0.23
+  ],
+  "max": [
+   0.479,
+   1.385,
+   0.23
+  ],
+  "bytes": 250844
+ },
+ "flytrap": {
+  "triangles": 2276,
+  "materials": 12,
+  "nodes": [
+   "body",
+   "jaw_up",
+   "jaw_down"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "jaw_up": [
+    0,
+    0.93,
+    -0.01
+   ],
+   "jaw_down": [
+    0,
+    0.93,
+    -0.01
+   ]
+  },
+  "min": [
+   -0.395,
+   0.0,
+   -0.429
+  ],
+  "max": [
+   0.498,
+   1.056,
+   0.388
+  ],
+  "bytes": 188200
+ },
+ "garden_gnome": {
+  "triangles": 1722,
+  "materials": 16,
+  "nodes": [
+   "body",
+   "hat"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "hat": [
+    0,
+    0.445,
+    -0.02
+   ]
+  },
+  "min": [
+   -0.231,
+   0.0,
+   -0.162
+  ],
+  "max": [
+   0.232,
+   0.775,
+   0.171
+  ],
+  "bytes": 147336
+ },
+ "gramophone": {
+  "triangles": 2024,
+  "materials": 13,
+  "nodes": [
+   "body",
+   "disc",
+   "arm",
+   "crank"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "disc": [
+    0.03,
+    0.858,
+    0.03
+   ],
+   "arm": [
+    -0.13,
+    0.93,
+    -0.13
+   ],
+   "crank": [
+    0.21,
+    0.765,
+    0
+   ]
+  },
+  "min": [
+   -0.28,
+   0.0,
+   -0.25
+  ],
+  "max": [
+   0.317,
+   1.496,
+   0.333
+  ],
+  "bytes": 167764
+ },
+ "harp": {
+  "triangles": 1856,
+  "materials": 9,
+  "nodes": [
+   "body"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ]
+  },
+  "min": [
+   -0.25,
+   0.0,
+   -0.17
+  ],
+  "max": [
+   0.502,
+   1.489,
+   0.231
+  ],
+  "bytes": 151340
+ },
+ "item_horse": {
+  "triangles": 1156,
+  "materials": 9,
+  "nodes": [
+   "body"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ]
+  },
+  "min": [
+   -0.152,
+   0.001,
+   -0.05
+  ],
+  "max": [
+   0.171,
+   0.272,
+   0.05
+  ],
+  "bytes": 96740
+ },
+ "item_quill": {
+  "triangles": 528,
+  "materials": 5,
+  "nodes": [
+   "body"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ]
+  },
+  "min": [
+   -0.055,
+   0.0,
+   -0.055
+  ],
+  "max": [
+   0.113,
+   0.297,
+   0.055
+  ],
+  "bytes": 45448
+ },
+ "item_ring": {
+  "triangles": 1238,
+  "materials": 8,
+  "nodes": [
+   "body"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ]
+  },
+  "min": [
+   -0.1,
+   0.0,
+   -0.078
+  ],
+  "max": [
+   0.1,
+   0.266,
+   0.078
+  ],
+  "bytes": 102296
+ },
+ "item_salt": {
+  "triangles": 1234,
+  "materials": 12,
+  "nodes": [
+   "body"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ]
+  },
+  "min": [
+   -0.085,
+   0.0,
+   -0.07
+  ],
+  "max": [
+   0.085,
+   0.216,
+   0.073
+  ],
+  "bytes": 104780
+ },
+ "item_score": {
+  "triangles": 972,
+  "materials": 6,
+  "nodes": [
+   "body"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ]
+  },
+  "min": [
+   -0.124,
+   0.0,
+   -0.049
+  ],
+  "max": [
+   0.124,
+   0.072,
+   0.095
+  ],
+  "bytes": 79556
+ },
+ "item_seed": {
+  "triangles": 1138,
+  "materials": 8,
+  "nodes": [
+   "body",
+   "seed"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "seed": [
+    0,
+    0.088,
+    0
+   ]
+  },
+  "min": [
+   -0.075,
+   0.0,
+   -0.074
+  ],
+  "max": [
+   0.075,
+   0.248,
+   0.075
+  ],
+  "bytes": 93800
+ },
+ "pot_rack": {
+  "triangles": 2790,
+  "materials": 15,
+  "nodes": [
+   "body",
+   "pan1",
+   "pan2",
+   "pan3",
+   "pan4",
+   "pan5"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "pan1": [
+    -0.42,
+    0.068,
+    0.085
+   ],
+   "pan2": [
+    -0.19,
+    0.068,
+    0.085
+   ],
+   "pan3": [
+    0.01,
+    0.068,
+    0.085
+   ],
+   "pan4": [
+    0.2,
+    0.068,
+    0.085
+   ],
+   "pan5": [
+    0.41,
+    0.068,
+    0.085
+   ]
+  },
+  "min": [
+   -0.58,
+   -0.35,
+   -0.012
+  ],
+  "max": [
+   0.58,
+   0.355,
+   0.182
+  ],
+  "bytes": 233112
+ },
+ "samovar": {
+  "triangles": 2244,
+  "materials": 10,
+  "nodes": [
+   "body",
+   "teapot"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "teapot": [
+    0,
+    0.43,
+    0
+   ]
+  },
+  "min": [
+   -0.241,
+   0.0,
+   -0.21
+  ],
+  "max": [
+   0.241,
+   0.56,
+   0.21
+  ],
+  "bytes": 184484
+ },
+ "scales": {
+  "triangles": 1292,
+  "materials": 9,
+  "nodes": [
+   "body",
+   "beam",
+   "pan_l",
+   "pan_r"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "beam": [
+    0,
+    0.44,
+    0
+   ],
+   "pan_l": [
+    -0.2,
+    0.425,
+    0
+   ],
+   "pan_r": [
+    0.2,
+    0.425,
+    0
+   ]
+  },
+  "min": [
+   -0.274,
+   0.0,
+   -0.095
+  ],
+  "max": [
+   0.274,
+   0.52,
+   0.095
+  ],
+  "bytes": 109640
+ },
+ "skull_candle": {
+  "triangles": 2030,
+  "materials": 11,
+  "nodes": [
+   "body",
+   "skull"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "skull": [
+    0,
+    0.158,
+    -0.03
+   ]
+  },
+  "min": [
+   -0.145,
+   0.0,
+   -0.113
+  ],
+  "max": [
+   0.145,
+   0.343,
+   0.113
+  ],
+  "bytes": 162968
+ },
+ "spinning_wheel": {
+  "triangles": 2678,
+  "materials": 9,
+  "nodes": [
+   "body",
+   "wheel"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "wheel": [
+    -0.22,
+    0.8,
+    0
+   ]
+  },
+  "min": [
+   -0.581,
+   -0.004,
+   -0.208
+  ],
+  "max": [
+   0.437,
+   1.161,
+   0.274
+  ],
+  "bytes": 217968
+ },
+ "stag_head": {
+  "triangles": 1806,
+  "materials": 13,
+  "nodes": [
+   "body",
+   "head"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "head": [
+    0,
+    -0.02,
+    0.05
+   ]
+  },
+  "min": [
+   -0.287,
+   -0.27,
+   -0.023
+  ],
+  "max": [
+   0.287,
+   0.666,
+   0.422
+  ],
+  "bytes": 150320
+ },
+ "trophy_shield": {
+  "triangles": 1662,
+  "materials": 11,
+  "nodes": [
+   "shield",
+   "sword_l",
+   "sword_r"
+  ],
+  "pivots": {
+   "shield": [
+    0,
+    0.3,
+    0.06
+   ],
+   "sword_l": [
+    0,
+    0.3,
+    0.02
+   ],
+   "sword_r": [
+    0,
+    0.3,
+    0.02
+   ]
+  },
+  "min": [
+   -0.41,
+   -0.37,
+   -0.005
+  ],
+  "max": [
+   0.41,
+   0.382,
+   0.146
+  ],
+  "bytes": 139892
+ },
+ "weeping_angel": {
+  "triangles": 2862,
+  "materials": 8,
+  "nodes": [
+   "body",
+   "angel"
+  ],
+  "pivots": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "angel": [
+    0,
+    0.33,
+    0
+   ]
+  },
+  "min": [
+   -0.439,
+   0.0,
+   -0.29
+  ],
+  "max": [
+   0.441,
+   1.574,
+   0.28
+  ],
+  "bytes": 230776
+ }
+}
