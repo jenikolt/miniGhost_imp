@@ -123,12 +123,12 @@ try {
     if (t.w !== e.w || t.h !== e.h) sizeBad.push(name + ' ' + t.w + '×' + t.h + ' (ждали ' + e.w + '×' + e.h + ')');
     const wantS = e.wrap === 'repeat' ? 1000 : 1001, wantT = e.wrap === 'repeat' ? 1000 : 1001;
     if (t.wrapS !== wantS || t.wrapT !== wantT) wrapBad.push(name + ' (' + t.wrapS + '/' + t.wrapT + ', ждали ' + e.wrap + ')');
-    if (t.mag !== 1003 || t.min !== 1003 || t.mipmaps !== false || t.anisotropy !== 1) filterBad.push(name + ' (mag=' + t.mag + ', min=' + t.min + ', mipmaps=' + t.mipmaps + ', aniso=' + t.anisotropy + ')');
+    if (t.mag !== 1003 || t.min !== 1008 || t.mipmaps !== true || t.anisotropy !== 8) filterBad.push(name + ' (mag=' + t.mag + ', min=' + t.min + ', mipmaps=' + t.mipmaps + ', aniso=' + t.anisotropy + ')');
     if (t.colorSpace !== 'srgb') colorBad.push(name + ' (' + t.colorSpace + ')');
   }
   check('Размеры текстур совпадают с контрактом', sizeBad.length === 0, sizeBad.join('; ') || Object.keys(EXPECT).length + ' шт.');
   check('Режим повтора: тайлы RepeatWrapping, уникальные ClampToEdgeWrapping', wrapBad.length === 0, wrapBad.join('; ') || 'ok');
-  check('Фильтрация: NearestFilter, без мипмапов, anisotropy=1', filterBad.length === 0, filterBad.join('; ') || 'ok');
+  check('Фильтрация: Nearest вблизи, мипмапы вдали, anisotropy=8', filterBad.length === 0, filterBad.join('; ') || 'ok');
   check('Цветовое пространство текстур: SRGBColorSpace', colorBad.length === 0, colorBad.join('; ') || 'ok');
 
   // --- материалы ---

@@ -53,7 +53,7 @@ kbd {
 /* ============================== СЦЕНА И ПЛЁНКА ============================== */
 .stage {
   position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-  image-rendering: pixelated; image-rendering: crisp-edges; background: #060a0d;
+  image-rendering: auto; background: #060a0d;
   outline: none; touch-action: none;
 }
 .fx-wash, .fx-scan, .fx-vignette, .fx-corners { position: absolute; inset: 0; pointer-events: none; }
@@ -63,13 +63,13 @@ kbd {
   transition: opacity 0.3s linear;
 }
 .fx-scan {
-  z-index: 3; opacity: 0.16;
+  z-index: 3; opacity: 0.05;
   background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.44) 0, rgba(0, 0, 0, 0.44) 1px, transparent 1px, transparent 3px);
   mix-blend-mode: multiply;
 }
 .fx-vignette {
   z-index: 4;
-  background: radial-gradient(ellipse at 50% 46%, transparent 48%, rgba(2, 5, 7, 0.34) 86%, rgba(2, 5, 7, 0.68) 100%);
+  background: radial-gradient(ellipse at 50% 46%, transparent 56%, rgba(2, 5, 7, 0.24) 88%, rgba(2, 5, 7, 0.5) 100%);
 }
 .fx-corners { z-index: 5; opacity: 0; transition: opacity 0.6s ease; }
 body[data-mode="play"] .fx-corners { opacity: 0.55; }

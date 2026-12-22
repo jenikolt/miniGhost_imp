@@ -776,14 +776,15 @@ const DEFS = {
   portraitLady: [texPortraitLady, 0], portraitLord: [texPortraitLord, 0], portraitFounder: [texPortraitFounder, 0], tapestryA: [texTapestryA, 0], tapestryB: [texTapestryB, 0], mirror: [texMirror, 0], clockFace: [texClockFace, 0],
   glow: [genGlow, 0], roseWindow: [texRoseWindow, 0], moonSky: [genMoonSky, 1], ivyTile: [genIvyTile, 1], ivy: [genIvy, 1],
 };
-// Собрать все текстуры разом: { имя: THREE.CanvasTexture }. CanvasTexture, NearestFilter,
-// generateMipmaps=false, colorSpace=SRGBColorSpace, anisotropy=1; тайлы — RepeatWrapping.
+// Собрать все текстуры разом: { имя: THREE.CanvasTexture }. CanvasTexture, mag Nearest + мип-уровни,
+// colorSpace=SRGBColorSpace, anisotropy=8; тайлы — RepeatWrapping.
 export function buildTextures() {
   const out = {};
   for (const [name, [draw, repeat]] of Object.entries(DEFS)) {
     const g = draw(), tex = new THREE.CanvasTexture(toCanvas(g));
     tex.name = 'miniGhost:' + name;
-    tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.anisotropy = 1;
+    // Вблизи — честные пиксели, вдали — мип-уровни: без муара и «кипения» на полу и книгах.
+    tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.anisotropy = 8;
     tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; tex.needsUpdate = true;
     out[name] = tex;
   }

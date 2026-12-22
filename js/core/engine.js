@@ -1,92 +1,15 @@
 // miniGhost · js/core/engine.js
-// Низкополигональный рендер + низкое внутреннее разрешение + пиксельный пост-шейдер.
-// Один рендер сцены в маленький RenderTarget, затем полноэкранный проход:
-// цветокоррекция, холодный «призрачный» сдвиг, дизеринг, постеризация, зерно и виньетка.
+// Рендер сцены в маленький HDR-буфер (MSAA внутри «крупного» пикселя, карты теней),
+// затем проходы из post.js: SSAO, свечение, цветокоррекция с дизерингом и ровный вывод.
 import * as THREE from 'three';
 import { QUALITY } from './config.js';
-
-const POST_VERT = [
-  'varying vec2 vUv;',
-  'void main() {',
-  '  vUv = uv;',
-  '  gl_Position = vec4(position.xy, 0.0, 1.0);',
-  '}',
-].join('\n');
-
-const POST_FRAG = [
-  'uniform sampler2D tDiffuse;',
-  'uniform vec2 uResolution;',
-  'uniform float uTime;',
-  'uniform float uGhost;',
-  'uniform float uFlash;',
-  'uniform float uFade;',
-  'uniform float uGrain;',
-  'uniform float uVignette;',
-  'varying vec2 vUv;',
-  '',
-  '// Быстрый 4x4 Bayer без таблиц и динамических индексов.',
-  'float bayer2(vec2 a) { a = floor(a); return fract(a.x * 0.5 + a.y * a.y * 0.75); }',
-  'float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }',
-  '',
-  'vec3 lin2srgb(vec3 c) {',
-  '  vec3 lo = c * 12.92;',
-  '  vec3 hi = 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055;',
-  '  return mix(lo, hi, step(vec3(0.0031308), c));',
-  '}',
-  '',
-  'float hash12(vec2 p) {',
-  '  vec3 p3 = fract(vec3(p.xyx) * 0.1031);',
-  '  p3 += dot(p3, p3.yzx + 33.33);',
-  '  return fract((p3.x + p3.y) * p3.z);',
-  '}',
-  '',
-  'void main() {',
-  '  vec2 uv = vUv;',
-  '  vec2 c = uv - 0.5;',
-  '  float aspect = uResolution.x / uResolution.y;',
-  '  vec2 ca = vec2(c.x * aspect, c.y);',
-  '  float edge = smoothstep(0.18, 0.64, length(ca));',
-  '  vec3 col;',
-  '  if (uGhost > 0.002) {',
-  '    float sh = uGhost * (0.0015 + edge * 0.0090);',
-  '    col.r = texture2D(tDiffuse, uv + c * sh).r;',
-  '    col.g = texture2D(tDiffuse, uv).g;',
-  '    col.b = texture2D(tDiffuse, uv - c * sh).b;',
-  '  } else {',
-  '    col = texture2D(tDiffuse, uv).rgb;',
-  '  }',
-  '  // Холодное присутствие рядом с призраком: меньше цвета, сильнее края.',
-  '  float lum = dot(col, vec3(0.299, 0.587, 0.114));',
-  '  col = mix(col, vec3(lum), clamp(0.045 + 0.30 * uGhost, 0.0, 0.55));',
-  '  col += vec3(-0.008, 0.018, 0.032) * uGhost;',
-  '  col *= 1.0 - edge * 0.16 * uGhost;',
-  '  // Тёплый сдвиг: янтарь в светах, синева в тенях.',
-  '  col *= vec3(1.035, 1.0, 0.945);',
-  '  col += vec3(0.002, 0.005, 0.011);',
-  '  // Тёплая вспышка колокола / свечи.',
-  '  col += vec3(1.0, 0.80, 0.52) * uFlash;',
-  '  // Виньетка.',
-  '  float vig = smoothstep(1.22, 0.36, length(ca) * 1.16);',
-  '  col *= mix(1.0 - 0.42 * uVignette, 1.0, vig);',
-  '  vec3 srgb = lin2srgb(clamp(col, 0.0, 1.0));',
-  '  // Постеризация с упорядоченным дизерингом: 27 ступеней на канал.',
-  '  const float LEVELS = 27.0;',
-  '  float d = bayer4(gl_FragCoord.xy);',
-  '  srgb = floor(srgb * LEVELS + d) / LEVELS;',
-  '  // Плёночное зерно, обновляется 12 раз в секунду.',
-  '  float n = hash12(gl_FragCoord.xy + floor(uTime * 12.0) * vec2(13.0, 29.0));',
-  '  srgb += (n - 0.5) * 0.032 * uGrain;',
-  '  // Затемнение при переходах.',
-  '  srgb *= (1.0 - clamp(uFade, 0.0, 1.0));',
-  '  gl_FragColor = vec4(clamp(srgb, 0.0, 1.0), 1.0);',
-  '}',
-].join('\n');
+import { PostChain } from './post.js';
 
 export class PixelEngine {
   constructor(canvas, opts = {}) {
     this.canvas = canvas;
     this.mode = opts.quality || 'auto';
-    this.autoSteps = [QUALITY.auto.max || 270, 216, QUALITY.auto.min || 180];
+    this.autoSteps = [QUALITY.auto.max, 300, QUALITY.auto.min];
     this.autoIndex = 0;
     this.width = 0;
     this.height = 0;
@@ -103,6 +26,8 @@ export class PixelEngine {
     this.fade = 0;
     this.grain = 1.0;
     this.vignette = 1.0;
+    this.dawn = 0;
+    this.shadows = opts.shadows !== false;
 
     // Статистика.
     this.emaMs = 16.7;
@@ -128,7 +53,8 @@ export class PixelEngine {
     renderer.setClearColor(0x060a0d, 1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
-    renderer.shadowMap.enabled = false;
+    renderer.shadowMap.enabled = this.shadows;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.info.autoReset = false;
 
     const gl = renderer.getContext();
@@ -160,43 +86,9 @@ export class PixelEngine {
   }
 
   _setupPost() {
-    this.rt = new THREE.WebGLRenderTarget(480, 270, {
-      minFilter: THREE.NearestFilter,
-      magFilter: THREE.NearestFilter,
-      format: THREE.RGBAFormat,
-      type: THREE.UnsignedByteType,
-      depthBuffer: true,
-      stencilBuffer: false,
-      generateMipmaps: false,
-    });
-    this.rt.texture.colorSpace = THREE.NoColorSpace;
-    this.rt.texture.generateMipmaps = false;
-    this.rt.texture.minFilter = THREE.NearestFilter;
-    this.rt.texture.magFilter = THREE.NearestFilter;
-
-    this.uniforms = {
-      tDiffuse: { value: this.rt.texture },
-      uResolution: { value: new THREE.Vector2(480, 270) },
-      uTime: { value: 0 },
-      uGhost: { value: 0 },
-      uFlash: { value: 0 },
-      uFade: { value: 0 },
-      uGrain: { value: 1 },
-      uVignette: { value: 1 },
-    };
-    this.postMaterial = new THREE.ShaderMaterial({
-      uniforms: this.uniforms,
-      vertexShader: POST_VERT,
-      fragmentShader: POST_FRAG,
-      depthTest: false,
-      depthWrite: false,
-      toneMapped: false,
-    });
-    this.postScene = new THREE.Scene();
-    this.postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.postMaterial);
-    quad.frustumCulled = false;
-    this.postScene.add(quad);
+    this.post = new PostChain({ samples: 4 });
+    this.rt = this.post.sceneRT;
+    this.uniforms = this.post.uniforms;
   }
 
   // Высота внутреннего буфера для текущего режима качества.
@@ -225,12 +117,17 @@ export class PixelEngine {
     this.aspect = cssW / cssH;
     const h = this._targetHeight();
     const w = Math.max(160, Math.round((h * this.aspect) / 2) * 2);
+    // Канвас — в физических пикселях экрана (не больше 2560 по ширине): крупные пиксели рисует blit.
+    const k = Math.min(window.devicePixelRatio || 1, 2560 / cssW, 2);
+    const outW = Math.max(w, Math.round(cssW * k)), outH = Math.max(h, Math.round(cssH * k));
+    if (outW !== this.outW || outH !== this.outH) {
+      this.outW = outW; this.outH = outH;
+      this.renderer.setSize(outW, outH, false);
+    }
     if (w === this.width && h === this.height) return false;
     this.width = w;
     this.height = h;
-    this.renderer.setSize(w, h, false);
-    this.rt.setSize(w, h);
-    this.uniforms.uResolution.value.set(w, h);
+    this.post.setSize(w, h);
     this.stats.width = w;
     this.stats.height = h;
     return true;
@@ -270,6 +167,7 @@ export class PixelEngine {
     this.uniforms.uFade.value = THREE.MathUtils.clamp(this.fade, 0, 1);
     this.uniforms.uGrain.value = this.grain;
     this.uniforms.uVignette.value = this.vignette;
+    this.uniforms.uDawn.value = this.dawn;
 
     r.info.reset();
     r.setRenderTarget(this.rt);
@@ -277,8 +175,7 @@ export class PixelEngine {
     r.render(scene, camera);
     const sceneCalls = r.info.render.calls;
     const sceneTris = r.info.render.triangles;
-    r.setRenderTarget(null);
-    r.render(this.postScene, this.postCamera);
+    this.post.run(r, camera);
     this.stats.calls = sceneCalls;
     this.stats.triangles = sceneTris;
   }
@@ -303,8 +200,7 @@ export class PixelEngine {
       if (this._onLost) this.canvas.removeEventListener('webglcontextlost', this._onLost);
       if (this._onRestored) this.canvas.removeEventListener('webglcontextrestored', this._onRestored);
     }
-    if (this.rt) this.rt.dispose();
-    if (this.postMaterial) this.postMaterial.dispose();
+    if (this.post) this.post.dispose();
     if (this.renderer) this.renderer.dispose();
     this.ready = false;
   }
