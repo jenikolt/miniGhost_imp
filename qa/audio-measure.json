@@ -1,0 +1,867 @@
+{
+ "bytes": 7308836,
+ "keys": 154,
+ "checks": [
+  {
+   "n": "unlock() быстрый",
+   "ok": true,
+   "d": "99 мс"
+  },
+  {
+   "n": "все сэмплы декодированы",
+   "ok": true,
+   "d": "151/150 за 2.7 с"
+  },
+  {
+   "n": "после unlock() декодирование и реверберация не блокируют кадр дольше 60 мс",
+   "ok": true,
+   "d": "худшая пауза 29 мс; сам unlock 169 мс"
+  },
+  {
+   "n": "петля cat_purr_loop: стык без щелчка",
+   "ok": true,
+   "d": "{\"seam\":0.01325,\"p90\":0.0235,\"max\":0.21037,\"before\":-22.4,\"after\":-23.4,\"rms\":-20.2,\"peak\":0.64,\"len\":7.3}"
+  },
+  {
+   "n": "петля fire_loop: стык без щелчка",
+   "ok": true,
+   "d": "{\"seam\":0.30712,\"p90\":0.45307,\"max\":1.92346,\"before\":-22.3,\"after\":-22,\"rms\":-20.4,\"peak\":0.98,\"len\":16.8}"
+  },
+  {
+   "n": "петля mus_cellar: стык без щелчка",
+   "ok": true,
+   "d": "{\"seam\":0.0001,\"p90\":0.00015,\"max\":0.07199,\"before\":-35.8,\"after\":-16.6,\"rms\":-22.1,\"peak\":0.47,\"len\":69.23}"
+  },
+  {
+   "n": "петля mus_chapel: стык без щелчка",
+   "ok": true,
+   "d": "{\"seam\":0.00033,\"p90\":0.00076,\"max\":0.01056,\"before\":-23.2,\"after\":-24.4,\"rms\":-22.7,\"peak\":0.37,\"len\":80.64}"
+  },
+  {
+   "n": "петля mus_dawn: стык без щелчка",
+   "ok": true,
+   "d": "{\"seam\":0.00256,\"p90\":0.00263,\"max\":0.02849,\"before\":-28.1,\"after\":-22.8,\"rms\":-20.3,\"peak\":0.48,\"len\":73.47}"
+  },
+  {
+   "n": "петля mus_gallery: стык без щелчка",
+   "ok": true,
+   "d": "{\"seam\":0.00221,\"p90\":0.00086,\"max\":0.12862,\"before\":-18.4,\"after\":-18.1,\"rms\":-20.9,\"peak\":0.44,\"len\":81.82}"
+  },
+  {
+   "n": "петля water_loop: стык без щелчка",
+   "ok": true,
+   "d": "{\"seam\":0.16336,\"p90\":0.23886,\"max\":1.0281,\"before\":-21.8,\"after\":-18.2,\"rms\":-20,\"peak\":0.72,\"len\":14.5}"
+  },
+  {
+   "n": "петля wind_loop: стык без щелчка",
+   "ok": true,
+   "d": "{\"seam\":0.00504,\"p90\":0.00552,\"max\":0.05968,\"before\":-23.9,\"after\":-23.3,\"rms\":-20.1,\"peak\":0.51,\"len\":25}"
+  },
+  {
+   "n": "все имена звучат (> −50 дБ)",
+   "ok": true,
+   "d": "69 имён"
+  },
+  {
+   "n": "нет клиппинга у одиночных эффектов",
+   "ok": true,
+   "d": "макс. пик 0.611"
+  },
+  {
+   "n": "каждая комната дышит: эмбиент −62…−28 дБ",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "музыка есть во всех комнатах и не громче −26 дБ",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "музыка тише эффектов (медиана) хотя бы на 6 дБ",
+   "ok": true,
+   "d": "медиана SFX -18.9"
+  },
+  {
+   "n": "панорама: справа/слева",
+   "ok": true,
+   "d": "16.9 / -16.6 дБ"
+  },
+  {
+   "n": "расстояние и стены: ближе громче, через стену глухо",
+   "ok": true,
+   "d": "{\"right\":{\"g\":0.514,\"pan\":0.82,\"lp\":12917},\"left\":{\"g\":0.514,\"pan\":-0.82,\"lp\":12917},\"near\":{\"g\":0.858,\"pan\":0.08,\"lp\":9579},\"far\":{\"g\":0.184,\"pan\":-0.78,\"lp\":6444},\"wall\":{\"g\":0,\"pan\":0,\"lp\":338},\"door\":{\"g\":0.195,\"pan\":0,\"lp\":2987}}"
+  },
+  {
+   "n": "плотная сцена без клиппинга",
+   "ok": true,
+   "d": "{\"peak\":0.635,\"loud\":-11.8,\"avg\":-13.4,\"bal\":0.1,\"mv\":15}"
+  },
+  {
+   "n": "нет ошибок страницы",
+   "ok": true,
+   "d": ""
+  }
+ ],
+ "sfx": {
+  "uiClick": {
+   "ok": true,
+   "peak": 0.544,
+   "loud": -24.1,
+   "avg": -35.5,
+   "bal": 0
+  },
+  "uiOpen": {
+   "ok": true,
+   "peak": 0.573,
+   "loud": -22.8,
+   "avg": -29.1,
+   "bal": 0.1
+  },
+  "uiClose": {
+   "ok": true,
+   "peak": 0.405,
+   "loud": -22,
+   "avg": -27.3,
+   "bal": 0.1
+  },
+  "stepStone": {
+   "ok": true,
+   "peak": 0.569,
+   "loud": -19.1,
+   "avg": -29.9,
+   "bal": -0.1
+  },
+  "stepWood": {
+   "ok": true,
+   "peak": 0.345,
+   "loud": -19.1,
+   "avg": -29.3,
+   "bal": -0.1
+  },
+  "stepCarpet": {
+   "ok": true,
+   "peak": 0.321,
+   "loud": -22.7,
+   "avg": -34.2,
+   "bal": 0
+  },
+  "candleLight": {
+   "ok": true,
+   "peak": 0.442,
+   "loud": -18.7,
+   "avg": -26.6,
+   "bal": -0.1
+  },
+  "candleFlare": {
+   "ok": true,
+   "peak": 0.46,
+   "loud": -17.2,
+   "avg": -19.9,
+   "bal": -0.3
+  },
+  "bookOpen": {
+   "ok": true,
+   "peak": 0.512,
+   "loud": -18.3,
+   "avg": -26.1,
+   "bal": 0.2
+  },
+  "pageTurn": {
+   "ok": true,
+   "peak": 0.436,
+   "loud": -21.1,
+   "avg": -27.5,
+   "bal": 0
+  },
+  "globeSpin": {
+   "ok": true,
+   "peak": 0.421,
+   "loud": -18.9,
+   "avg": -23.1,
+   "bal": 0
+  },
+  "ladderCreak": {
+   "ok": true,
+   "peak": 0.541,
+   "loud": -18.6,
+   "avg": -26.1,
+   "bal": 0.1
+  },
+  "musicBox": {
+   "ok": true,
+   "peak": 0.314,
+   "loud": -16.9,
+   "avg": -21.2,
+   "bal": -0.1
+  },
+  "organ": {
+   "ok": true,
+   "peak": 0.502,
+   "loud": -15.6,
+   "avg": -17.1,
+   "bal": -0.4
+  },
+  "bellSmall": {
+   "ok": true,
+   "peak": 0.338,
+   "loud": -17.8,
+   "avg": -22.3,
+   "bal": 0.5
+  },
+  "bell": {
+   "ok": true,
+   "peak": 0.511,
+   "loud": -14.8,
+   "avg": -17.7,
+   "bal": 0.1
+  },
+  "chestOpen": {
+   "ok": true,
+   "peak": 0.429,
+   "loud": -16.5,
+   "avg": -25.6,
+   "bal": -0.1
+  },
+  "clockTick": {
+   "ok": true,
+   "peak": 0.347,
+   "loud": -22.1,
+   "avg": -32.9,
+   "bal": -0.2
+  },
+  "fireStoke": {
+   "ok": true,
+   "peak": 0.508,
+   "loud": -16.5,
+   "avg": -22.1,
+   "bal": 0
+  },
+  "fireCrackle": {
+   "ok": true,
+   "peak": 0.46,
+   "loud": -25.6,
+   "avg": -35.7,
+   "bal": 0
+  },
+  "catMeow": {
+   "ok": true,
+   "peak": 0.4,
+   "loud": -18.2,
+   "avg": -23.9,
+   "bal": 0
+  },
+  "catPurr": {
+   "ok": true,
+   "peak": 0.405,
+   "loud": -22.3,
+   "avg": -25.4,
+   "bal": 0
+  },
+  "catPounce": {
+   "ok": true,
+   "peak": 0.31,
+   "loud": -19.7,
+   "avg": -30.6,
+   "bal": 0
+  },
+  "mouseSqueak": {
+   "ok": true,
+   "peak": 0.291,
+   "loud": -19.5,
+   "avg": -28.8,
+   "bal": 0
+  },
+  "cheeseTake": {
+   "ok": true,
+   "peak": 0.471,
+   "loud": -19.2,
+   "avg": -27.2,
+   "bal": 0.1
+  },
+  "mouseTrap": {
+   "ok": true,
+   "peak": 0.592,
+   "loud": -20.1,
+   "avg": -30.6,
+   "bal": 0
+  },
+  "bowlPlace": {
+   "ok": true,
+   "peak": 0.458,
+   "loud": -18.3,
+   "avg": -27.6,
+   "bal": 0.7
+  },
+  "cauldronStir": {
+   "ok": true,
+   "peak": 0.442,
+   "loud": -17,
+   "avg": -21.2,
+   "bal": 0
+  },
+  "bubbles": {
+   "ok": true,
+   "peak": 0.165,
+   "loud": -25.4,
+   "avg": -31.5,
+   "bal": 0.1
+  },
+  "fountainStart": {
+   "ok": true,
+   "peak": 0.444,
+   "loud": -16.6,
+   "avg": -21.4,
+   "bal": -0.1
+  },
+  "swingCreak": {
+   "ok": true,
+   "peak": 0.366,
+   "loud": -18.2,
+   "avg": -24.4,
+   "bal": 0
+  },
+  "creak": {
+   "ok": true,
+   "peak": 0.252,
+   "loud": -21,
+   "avg": -28.2,
+   "bal": 0.1
+  },
+  "ghostWhisper": {
+   "ok": true,
+   "peak": 0.44,
+   "loud": -18.3,
+   "avg": -21.2,
+   "bal": 0.2
+  },
+  "ghostAppear": {
+   "ok": true,
+   "peak": 0.327,
+   "loud": -16.5,
+   "avg": -20.6,
+   "bal": 0.7
+  },
+  "ghostVanish": {
+   "ok": true,
+   "peak": 0.398,
+   "loud": -17.5,
+   "avg": -20.2,
+   "bal": 0.2
+  },
+  "notePickup": {
+   "ok": true,
+   "peak": 0.563,
+   "loud": -18,
+   "avg": -22.9,
+   "bal": -0.3
+  },
+  "chime": {
+   "ok": true,
+   "peak": 0.295,
+   "loud": -18.7,
+   "avg": -24.3,
+   "bal": -0.6
+  },
+  "deny": {
+   "ok": true,
+   "peak": 0.268,
+   "loud": -19.4,
+   "avg": -25.9,
+   "bal": -0.1
+  },
+  "ending": {
+   "ok": true,
+   "peak": 0.569,
+   "loud": -13.5,
+   "avg": -18.9,
+   "bal": 0
+  },
+  "unlock": {
+   "ok": true,
+   "peak": 0.578,
+   "loud": -17.4,
+   "avg": -22.1,
+   "bal": 0.2
+  },
+  "doorOpen": {
+   "ok": true,
+   "peak": 0.384,
+   "loud": -16.2,
+   "avg": -22.1,
+   "bal": 0.1
+  },
+  "doorLocked": {
+   "ok": true,
+   "peak": 0.359,
+   "loud": -17.5,
+   "avg": -23.9,
+   "bal": -0.1
+  },
+  "leverPull": {
+   "ok": true,
+   "peak": 0.463,
+   "loud": -16.7,
+   "avg": -22.8,
+   "bal": 0.1
+  },
+  "lockClick": {
+   "ok": true,
+   "peak": 0.611,
+   "loud": -21.6,
+   "avg": -32.7,
+   "bal": 0
+  },
+  "lockOpen": {
+   "ok": true,
+   "peak": 0.586,
+   "loud": -18.3,
+   "avg": -24.5,
+   "bal": 0.1
+  },
+  "itemPickup": {
+   "ok": true,
+   "peak": 0.372,
+   "loud": -17.4,
+   "avg": -21.9,
+   "bal": 0.5
+  },
+  "itemGive": {
+   "ok": true,
+   "peak": 0.383,
+   "loud": -16.2,
+   "avg": -19.2,
+   "bal": -0.4
+  },
+  "thunder": {
+   "ok": true,
+   "peak": 0.538,
+   "loud": -13.8,
+   "avg": -22,
+   "bal": -0.1
+  },
+  "owlHoot": {
+   "ok": true,
+   "peak": 0.159,
+   "loud": -21.8,
+   "avg": -27.4,
+   "bal": -1
+  },
+  "ravenCaw": {
+   "ok": true,
+   "peak": 0.313,
+   "loud": -22,
+   "avg": -29.8,
+   "bal": -0.2
+  },
+  "armorClank": {
+   "ok": true,
+   "peak": 0.571,
+   "loud": -19.4,
+   "avg": -24.5,
+   "bal": 0
+  },
+  "chessMove": {
+   "ok": true,
+   "peak": 0.587,
+   "loud": -22.2,
+   "avg": -33.6,
+   "bal": 0
+  },
+  "potClang": {
+   "ok": true,
+   "peak": 0.516,
+   "loud": -20.5,
+   "avg": -30.8,
+   "bal": 0
+  },
+  "barrelKnock": {
+   "ok": true,
+   "peak": 0.376,
+   "loud": -17.5,
+   "avg": -24.4,
+   "bal": 0.5
+  },
+  "wineTap": {
+   "ok": true,
+   "peak": 0.578,
+   "loud": -21.1,
+   "avg": -26,
+   "bal": 0
+  },
+  "bottleClink": {
+   "ok": true,
+   "peak": 0.477,
+   "loud": -21.7,
+   "avg": -31,
+   "bal": 0
+  },
+  "glassTing": {
+   "ok": true,
+   "peak": 0.513,
+   "loud": -22.6,
+   "avg": -33.7,
+   "bal": -0.1
+  },
+  "telescopeTurn": {
+   "ok": true,
+   "peak": 0.398,
+   "loud": -18.6,
+   "avg": -26,
+   "bal": 0
+  },
+  "starChime": {
+   "ok": true,
+   "peak": 0.326,
+   "loud": -19.6,
+   "avg": -24.2,
+   "bal": 0.4
+  },
+  "orreryTurn": {
+   "ok": true,
+   "peak": 0.51,
+   "loud": -16.5,
+   "avg": -20.2,
+   "bal": 0.2
+  },
+  "wingsFlap": {
+   "ok": true,
+   "peak": 0.473,
+   "loud": -19.5,
+   "avg": -23.3,
+   "bal": 0
+  },
+  "batFlutter": {
+   "ok": true,
+   "peak": 0.439,
+   "loud": -21.5,
+   "avg": -26.6,
+   "bal": 0
+  },
+  "dawn": {
+   "ok": true,
+   "peak": 0.501,
+   "loud": -13.4,
+   "avg": -18.9,
+   "bal": -0.4
+  },
+  "chainRattle": {
+   "ok": true,
+   "peak": 0.563,
+   "loud": -20.5,
+   "avg": -25,
+   "bal": 0
+  },
+  "harpString": {
+   "ok": true,
+   "peak": 0.243,
+   "loud": -20.1,
+   "avg": -25.4,
+   "bal": 0.2
+  },
+  "bookFall": {
+   "ok": true,
+   "peak": 0.432,
+   "loud": -18.1,
+   "avg": -28.2,
+   "bal": 0.1
+  },
+  "waterDrip": {
+   "ok": true,
+   "peak": 0.181,
+   "loud": -24.3,
+   "avg": -33.3,
+   "bal": -0.1
+  },
+  "stoneGrind": {
+   "ok": true,
+   "peak": 0.3,
+   "loud": -19,
+   "avg": -21.5,
+   "bal": 0.2
+  },
+  "ghostTalk": {
+   "ok": true,
+   "peak": 0.134,
+   "loud": -28.3,
+   "avg": -31.8,
+   "bal": 0.7
+  }
+ },
+ "zones": {
+  "hall": {
+   "amb": -28.9,
+   "ambPeak": 0.269,
+   "music": -30.3,
+   "musicPeak": 0.173,
+   "theme": "gallery",
+   "emitters": [
+    "hallFire",
+    "diningFire",
+    "kitchenFire",
+    "fountain"
+   ]
+  },
+  "library": {
+   "amb": -38.4,
+   "ambPeak": 0.045,
+   "music": -29.3,
+   "musicPeak": 0.125,
+   "theme": "gallery",
+   "emitters": [
+    "hallFire",
+    "diningFire"
+   ]
+  },
+  "dining": {
+   "amb": -32.7,
+   "ambPeak": 0.261,
+   "music": -31.8,
+   "musicPeak": 0.096,
+   "theme": "gallery",
+   "emitters": [
+    "hallFire",
+    "diningFire"
+   ]
+  },
+  "kitchen": {
+   "amb": -32.9,
+   "ambPeak": 0.256,
+   "music": -30.8,
+   "musicPeak": 0.143,
+   "theme": "cellar",
+   "emitters": [
+    "hallFire",
+    "kitchenFire",
+    "fountain"
+   ]
+  },
+  "chapel": {
+   "amb": -35.3,
+   "ambPeak": 0.071,
+   "music": -31,
+   "musicPeak": 0.119,
+   "theme": "chapel",
+   "emitters": [
+    "hallFire",
+    "fountain"
+   ]
+  },
+  "orangery": {
+   "amb": -29,
+   "ambPeak": 0.242,
+   "music": -29.6,
+   "musicPeak": 0.143,
+   "theme": "gallery",
+   "emitters": [
+    "hallFire",
+    "kitchenFire",
+    "fountain"
+   ]
+  },
+  "cellar": {
+   "amb": -36.6,
+   "ambPeak": 0.038,
+   "music": -31.2,
+   "musicPeak": 0.173,
+   "theme": "cellar",
+   "emitters": [
+    "hallFire",
+    "diningFire",
+    "kitchenFire"
+   ]
+  },
+  "observatory": {
+   "amb": -29.7,
+   "ambPeak": 0.148,
+   "music": -31.4,
+   "musicPeak": 0.109,
+   "theme": "chapel",
+   "emitters": [
+    "hallFire"
+   ]
+  }
+ },
+ "loops": {
+  "cat_purr_loop": {
+   "seam": 0.01325,
+   "p90": 0.0235,
+   "max": 0.21037,
+   "before": -22.4,
+   "after": -23.4,
+   "rms": -20.2,
+   "peak": 0.64,
+   "len": 7.3
+  },
+  "fire_loop": {
+   "seam": 0.30712,
+   "p90": 0.45307,
+   "max": 1.92346,
+   "before": -22.3,
+   "after": -22,
+   "rms": -20.4,
+   "peak": 0.98,
+   "len": 16.8
+  },
+  "mus_cellar": {
+   "seam": 0.0001,
+   "p90": 0.00015,
+   "max": 0.07199,
+   "before": -35.8,
+   "after": -16.6,
+   "rms": -22.1,
+   "peak": 0.47,
+   "len": 69.23
+  },
+  "mus_chapel": {
+   "seam": 0.00033,
+   "p90": 0.00076,
+   "max": 0.01056,
+   "before": -23.2,
+   "after": -24.4,
+   "rms": -22.7,
+   "peak": 0.37,
+   "len": 80.64
+  },
+  "mus_dawn": {
+   "seam": 0.00256,
+   "p90": 0.00263,
+   "max": 0.02849,
+   "before": -28.1,
+   "after": -22.8,
+   "rms": -20.3,
+   "peak": 0.48,
+   "len": 73.47
+  },
+  "mus_gallery": {
+   "seam": 0.00221,
+   "p90": 0.00086,
+   "max": 0.12862,
+   "before": -18.4,
+   "after": -18.1,
+   "rms": -20.9,
+   "peak": 0.44,
+   "len": 81.82
+  },
+  "water_loop": {
+   "seam": 0.16336,
+   "p90": 0.23886,
+   "max": 1.0281,
+   "before": -21.8,
+   "after": -18.2,
+   "rms": -20,
+   "peak": 0.72,
+   "len": 14.5
+  },
+  "wind_loop": {
+   "seam": 0.00504,
+   "p90": 0.00552,
+   "max": 0.05968,
+   "before": -23.9,
+   "after": -23.3,
+   "rms": -20.1,
+   "peak": 0.51,
+   "len": 25
+  }
+ },
+ "decode": {
+  "unlock": 98.70000000298023,
+  "all": 2662.800000000745,
+  "start": 168.80000000074506,
+  "worst": 28.5,
+  "failed": [],
+  "info": {
+   "context": "running",
+   "ready": true,
+   "enabled": true,
+   "music": true,
+   "zone": "hall",
+   "master": 0.8,
+   "voices": 0,
+   "musicVoices": 0,
+   "disposed": false,
+   "samples": 151,
+   "samplesTotal": 150,
+   "samplesFailed": 0,
+   "theme": "gallery",
+   "emitters": []
+  },
+  "sr": 48000,
+  "offs": [
+   [
+    "mus_gallery",
+    250
+   ],
+   [
+    "bubbles_1",
+    88
+   ],
+   [
+    "bubbles_3",
+    99
+   ],
+   [
+    "cauldron_stir",
+    70
+   ],
+   [
+    "chain_rattle_2",
+    67
+   ]
+  ]
+ },
+ "space": {
+  "calc": {
+   "right": {
+    "g": 0.514,
+    "pan": 0.82,
+    "lp": 12917
+   },
+   "left": {
+    "g": 0.514,
+    "pan": -0.82,
+    "lp": 12917
+   },
+   "near": {
+    "g": 0.858,
+    "pan": 0.08,
+    "lp": 9579
+   },
+   "far": {
+    "g": 0.184,
+    "pan": -0.78,
+    "lp": 6444
+   },
+   "wall": {
+    "g": 0,
+    "pan": 0,
+    "lp": 338
+   },
+   "door": {
+    "g": 0.195,
+    "pan": 0,
+    "lp": 2987
+   }
+  },
+  "r": {
+   "peak": 0.199,
+   "loud": -28.9,
+   "avg": -37.4,
+   "bal": 16.9
+  },
+  "l": {
+   "peak": 0.288,
+   "loud": -28.2,
+   "avg": -37.8,
+   "bal": -16.6
+  }
+ },
+ "busy": {
+  "peak": 0.635,
+  "loud": -11.8,
+  "avg": -13.4,
+  "bal": 0.1,
+  "mv": 15
+ },
+ "ok": true
+}

@@ -1,7 +1,8 @@
 // miniGhost · qa/audio-node-test.mjs
 // Реальный прогон CastleAudio в Node через node-web-audio-api (Rust-реализация Web Audio API).
+// Сэмплы здесь намеренно не подключены: проверяется запасной процедурный слой.
 // Это НЕ Chrome: Chrome-QA — qa/audio-test.mjs (запуск в обычном окружении / danger-full-access).
-// Здесь проверяются: API, все 36 имён, лимиты голосов, update/ghost, 6 комнат (реальный RMS),
+// Здесь проверяются: API, все имена, лимиты голосов, update/ghost, 8 комнат (реальный RMS),
 // пауза/возобновление, dispose, отсутствие AudioContext, утечки таймеров/узлов.
 // Подготовка (один раз): npm install --prefix qa/.audio-deps node-web-audio-api@2.3.0 --cache qa/.npm-cache --ignore-scripts
 // Запуск: node qa/audio-node-test.mjs
@@ -12,8 +13,10 @@ import { CastleAudio } from '../js/core/audio.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QA = path.join(ROOT, 'qa');
-const NAMES = ['uiClick', 'uiOpen', 'uiClose', 'stepStone', 'stepWood', 'stepCarpet', 'candleLight', 'candleFlare', 'bookOpen', 'pageTurn', 'globeSpin', 'ladderCreak', 'musicBox', 'organ', 'bellSmall', 'bell', 'chestOpen', 'clockTick', 'fireStoke', 'catMeow', 'catPurr', 'catPounce', 'mouseSqueak', 'cheeseTake', 'bowlPlace', 'cauldronStir', 'fountainStart', 'swingCreak', 'ghostWhisper', 'ghostAppear', 'ghostVanish', 'notePickup', 'chime', 'deny', 'ending', 'unlock'];
-const ROOMS = ['hall', 'library', 'dining', 'kitchen', 'chapel', 'orangery'];
+const NAMES = ['uiClick', 'uiOpen', 'uiClose', 'stepStone', 'stepWood', 'stepCarpet', 'candleLight', 'candleFlare', 'bookOpen', 'pageTurn', 'globeSpin', 'ladderCreak', 'musicBox', 'organ', 'bellSmall', 'bell', 'chestOpen', 'clockTick', 'fireStoke', 'catMeow', 'catPurr', 'catPounce', 'mouseSqueak', 'cheeseTake', 'bowlPlace', 'cauldronStir', 'fountainStart', 'swingCreak', 'ghostWhisper', 'ghostAppear', 'ghostVanish', 'notePickup', 'chime', 'deny', 'ending', 'unlock',
+  'doorOpen', 'doorLocked', 'leverPull', 'lockClick', 'lockOpen', 'itemPickup', 'itemGive', 'ghostTalk', 'thunder', 'owlHoot', 'ravenCaw', 'armorClank', 'chessMove', 'potClang', 'barrelKnock', 'wineTap', 'bottleClink', 'telescopeTurn', 'starChime', 'orreryTurn', 'wingsFlap', 'dawn', 'chainRattle', 'batFlutter', 'glassTing', 'harpString', 'bookFall', 'mouseTrap', 'waterDrip', 'stoneGrind'];
+const N = NAMES.length;
+const ROOMS = ['hall', 'library', 'dining', 'kitchen', 'chapel', 'orangery', 'cellar', 'observatory'];
 const report = { startedAt: new Date().toISOString(), checks: [], failures: [], engine: null, metrics: {}, levels: {} };
 let failures = 0;
 function check(name, ok, detail) {
@@ -39,13 +42,13 @@ async function main() {
   report.engine = { name: pkg.name, version: pkg.version, node: process.version, note: 'Node Web Audio (не Chrome); Chrome-QA — qa/audio-test.mjs' };
   console.log('Web Audio: ' + pkg.name + ' ' + pkg.version + ' / Node ' + process.version);
 
-  // --- Статическая сверка превью: все 36 имён есть в qa/audio-preview.html --------------
+  // --- Статическая сверка превью: все имена есть в qa/audio-preview.html --------------
   const html = readFileSync(path.join(QA, 'audio-preview.html'), 'utf8');
   const gs = html.indexOf('const GROUPS = ['), ge = html.indexOf('const NAMES', gs);
   const region = gs >= 0 && ge > gs ? html.slice(gs, ge) : '';
   const found = Array.from(region.matchAll(/\[\s*'([A-Za-z]+)'\s*,\s*'[^']*'\s*\]/g)).map((m) => m[1]);
-  check('preview.html: все 36 имён в GROUPS и без лишних', found.length === 36 && JSON.stringify(found.slice().sort()) === JSON.stringify(NAMES.slice().sort()), 'найдено ' + found.length);
-  check('preview.html: кнопки звуков генерируются из GROUPS (b.dataset.sound)', (html.match(/b\.dataset\.sound = it\[0\]/g) || []).length === 1, '36 кнопок проверит Chrome-QA');
+  check('preview.html: все имена в GROUPS и без лишних', found.length === N && JSON.stringify(found.slice().sort()) === JSON.stringify(NAMES.slice().sort()), 'найдено ' + found.length);
+  check('preview.html: кнопки звуков генерируются из GROUPS (b.dataset.sound)', (html.match(/b\.dataset\.sound = it\[0\]/g) || []).length === 1, 'кнопки проверит Chrome-QA');
   check('preview.html: зоны hall..orangery присутствуют', ROOMS.every((r) => html.indexOf("'" + r + "', '") >= 0), '');
 
   // --- Подменяем AudioContext на счётчик конструкторов ----------------------------
@@ -100,21 +103,24 @@ async function main() {
     lv.rmsSum += rms; lv.rmsN += 1; if (rms > lv.maxRms) lv.maxRms = rms; if (pk > lv.peak) lv.peak = pk;
   }, 50);
 
-  // --- Все 36 имён -----------------------------------------------------------------
+  // --- Все имена -----------------------------------------------------------------
   await sleep(250);
-  const early = ['bell', 'bellSmall'], late = ['musicBox', 'organ', 'ending'];
+  const early = ['bell', 'bellSmall'], late = ['musicBox', 'organ', 'ending', 'dawn'];
   const order = early.concat(NAMES.filter((n) => early.indexOf(n) < 0 && late.indexOf(n) < 0), late);
   const results = [];
   for (const name of order) {
+    // Музыкальные события делят бюджет 48 голосов: следующее ждёт, пока прежнее отзвучит.
+    if (late.includes(name)) await waitFor(() => audio.info.musicVoices < 6, 20000);
+    else await waitFor(() => audio.info.voices < 12, 8000);
     const ok = audio.play(name);
     results.push({ name, ok });
     await sleep(62);
   }
   const bad = results.filter((r) => !r.ok).map((r) => r.name);
-  check('play(): все 36 имён контракта вернули true', bad.length === 0, bad.length ? 'false: ' + bad.join(', ') : '36/36');
+  check('play(): все имена контракта вернули true', bad.length === 0, bad.length ? 'false: ' + bad.join(', ') : N + '/' + N);
   await sleep(300);
   const afterAll = audio.info;
-  check('все 36 имён реально запущены (счётчик play)', NAMES.every((n) => plays[n] >= 1), 'запущено ' + Object.keys(plays).length + ' имён');
+  check('все имена реально запущены (счётчик play)', NAMES.every((n) => plays[n] >= 1), 'запущено ' + Object.keys(plays).length + ' имён');
   check('после пачки звуков: context running, голоса в лимитах', afterAll.context === 'running' && afterAll.voices <= 24 && afterAll.musicVoices <= 48 && afterAll.disposed === false, JSON.stringify({ voices: afterAll.voices, musicVoices: afterAll.musicVoices }));
   check('насос update без исключений', peak.pumpErr == null, peak.pumpErr || '');
 
@@ -126,7 +132,7 @@ async function main() {
   check('после затухания: sfx-голоса не накапливаются (≤ 8)', mid.voices <= 8, 'voices=' + mid.voices + ', music=' + mid.musicVoices);
   report.metrics.musicDrainMs = drainMs;
 
-  // --- 6 комнат: реальный RMS эмбиента (музыка вкл.) -------------------------------
+  // --- 8 комнат: реальный RMS эмбиента (музыка вкл.) -------------------------------
   const zoneLevels = {};
   const zonesSeen = [];
   for (const room of ROOMS) {
@@ -137,8 +143,8 @@ async function main() {
     const snap = lvSnap(); zoneLevels[room] = snap; zonesSeen.push(audio.info.zone);
     console.log('    эмбиент ' + room.padEnd(9) + ' RMS ' + snap.meanRms + ' · пик ' + snap.peak);
   }
-  check('setZone(): все 6 комнат переключаются', zonesSeen.every((z, i) => z === ROOMS[i]), zonesSeen.join(', '));
-  check('эмбиент всех 6 комнат звучит (RMS 0.004–0.08, пик < 0.5)', ROOMS.every((r) => zoneLevels[r].meanRms > 0.004 && zoneLevels[r].meanRms < 0.08 && zoneLevels[r].peak < 0.5), ROOMS.map((r) => r + ':' + zoneLevels[r].meanRms).join(' '));
+  check('setZone(): все 8 комнат переключаются', zonesSeen.every((z, i) => z === ROOMS[i]), zonesSeen.join(', '));
+  check('эмбиент всех 8 комнат звучит (RMS 0.004–0.08, пик < 0.5)', ROOMS.every((r) => zoneLevels[r].meanRms > 0.004 && zoneLevels[r].meanRms < 0.08 && zoneLevels[r].peak < 0.5), ROOMS.map((r) => r + ':' + zoneLevels[r].meanRms).join(' '));
   report.levels.ambient = zoneLevels;
 
   // --- update с призраком 0.8 ------------------------------------------------------

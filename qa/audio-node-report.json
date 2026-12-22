@@ -1,15 +1,15 @@
 {
-  "startedAt": "2026-12-22T12:48:57.802Z",
+  "startedAt": "2026-12-22T15:18:35.653Z",
   "checks": [
     {
-      "name": "preview.html: все 36 имён в GROUPS и без лишних",
+      "name": "preview.html: все имена в GROUPS и без лишних",
       "ok": true,
-      "detail": "найдено 36"
+      "detail": "найдено 66"
     },
     {
       "name": "preview.html: кнопки звуков генерируются из GROUPS (b.dataset.sound)",
       "ok": true,
-      "detail": "36 кнопок проверит Chrome-QA"
+      "detail": "кнопки проверит Chrome-QA"
     },
     {
       "name": "preview.html: зоны hall..orangery присутствуют",
@@ -39,12 +39,12 @@
     {
       "name": "unlock() → true, context running, ровно один AudioContext",
       "ok": true,
-      "detail": "created=1, 90 мс"
+      "detail": "created=1, 176 мс"
     },
     {
       "name": "unlock() быстрый (< 1500 мс)",
       "ok": true,
-      "detail": "90 мс"
+      "detail": "176 мс"
     },
     {
       "name": "повторный unlock() → true, без второго контекста",
@@ -52,19 +52,19 @@
       "detail": "created=1"
     },
     {
-      "name": "play(): все 36 имён контракта вернули true",
+      "name": "play(): все имена контракта вернули true",
       "ok": true,
-      "detail": "36/36"
+      "detail": "66/66"
     },
     {
-      "name": "все 36 имён реально запущены (счётчик play)",
+      "name": "все имена реально запущены (счётчик play)",
       "ok": true,
-      "detail": "запущено 36 имён"
+      "detail": "запущено 67 имён"
     },
     {
       "name": "после пачки звуков: context running, голоса в лимитах",
       "ok": true,
-      "detail": "{\"voices\":8,\"musicVoices\":48}"
+      "detail": "{\"voices\":3,\"musicVoices\":20}"
     },
     {
       "name": "насос update без исключений",
@@ -74,22 +74,22 @@
     {
       "name": "длинная музыка (musicBox+organ+ending) сама освобождает голоса",
       "ok": true,
-      "detail": "очистка за 12.5 с"
+      "detail": "очистка за 9.9 с"
     },
     {
       "name": "после затухания: sfx-голоса не накапливаются (≤ 8)",
       "ok": true,
-      "detail": "voices=8, music=0"
+      "detail": "voices=0, music=0"
     },
     {
-      "name": "setZone(): все 6 комнат переключаются",
+      "name": "setZone(): все 8 комнат переключаются",
       "ok": true,
-      "detail": "hall, library, dining, kitchen, chapel, orangery"
+      "detail": "hall, library, dining, kitchen, chapel, orangery, cellar, observatory"
     },
     {
-      "name": "эмбиент всех 6 комнат звучит (RMS 0.004–0.08, пик < 0.5)",
+      "name": "эмбиент всех 8 комнат звучит (RMS 0.004–0.08, пик < 0.5)",
       "ok": true,
-      "detail": "hall:0.02533 library:0.0195 dining:0.01515 kitchen:0.01558 chapel:0.02058 orangery:0.03853"
+      "detail": "hall:0.02491 library:0.01616 dining:0.01846 kitchen:0.02123 chapel:0.02527 orangery:0.03284 cellar:0.01435 observatory:0.02321"
     },
     {
       "name": "update(..., { ghost: 0.8 }): ghost-режим применён",
@@ -104,12 +104,12 @@
     {
       "name": "сильный колокол: пик 0.05–0.9 (без клиппинга)",
       "ok": true,
-      "detail": "{\"meanRms\":0.12699,\"maxRms\":0.18501,\"peak\":0.5206,\"samples\":16}"
+      "detail": "{\"meanRms\":0.16757,\"maxRms\":0.26106,\"peak\":0.5655,\"samples\":13}"
     },
     {
       "name": "setMusicEnabled(false/true) отражается в info.music и шине",
       "ok": true,
-      "detail": "gain 0.043 → 0.957"
+      "detail": "gain 0.042 → 0.959"
     },
     {
       "name": "setMaster(0.5), setMaster(80), setMaster(0.8) → 0.5, 0.8, 0.8",
@@ -119,7 +119,7 @@
     {
       "name": "setEnabled(false): плавное затухание → context suspended",
       "ok": true,
-      "detail": "через 410 мс"
+      "detail": "через 419 мс"
     },
     {
       "name": "после setEnabled(false): play() → false",
@@ -129,7 +129,7 @@
     {
       "name": "setEnabled(true): resume → running, play() работает",
       "ok": true,
-      "detail": "через 40 мс"
+      "detail": "через 47 мс"
     },
     {
       "name": "suspend() → suspended; resume() → running",
@@ -149,12 +149,12 @@
     {
       "name": "лимиты голосов за весь прогон: sfx ≤ 24, music ≤ 48",
       "ok": true,
-      "detail": "peak sfx=24, music=48, samples=830"
+      "detail": "peak sfx=24, music=36, samples=1424"
     },
     {
       "name": "длинная музыка достигала 30+ голосов, но не превысила 48",
       "ok": true,
-      "detail": "peak music=48"
+      "detail": "peak music=36"
     },
     {
       "name": "dispose(): context closed, info.disposed, context none",
@@ -195,13 +195,13 @@
     "note": "Node Web Audio (не Chrome); Chrome-QA — qa/audio-test.mjs"
   },
   "metrics": {
-    "musicDrainMs": 12505,
+    "musicDrainMs": 9916,
     "ghostWhisperTriggers": 2,
     "floodAccepted": 60,
     "peak": {
       "sfx": 24,
-      "music": 48,
-      "samples": 830,
+      "music": 36,
+      "samples": 1424,
       "pumpErr": null
     },
     "plays": {
@@ -218,6 +218,7 @@
       "bookOpen": 1,
       "pageTurn": 1,
       "globeSpin": 1,
+      "creak": 2,
       "ladderCreak": 1,
       "chestOpen": 1,
       "clockTick": 1,
@@ -238,58 +239,100 @@
       "chime": 1,
       "deny": 1,
       "unlock": 1,
+      "doorOpen": 1,
+      "doorLocked": 1,
+      "leverPull": 1,
+      "lockClick": 1,
+      "lockOpen": 1,
+      "itemPickup": 1,
+      "itemGive": 1,
+      "ghostTalk": 1,
+      "thunder": 1,
+      "owlHoot": 4,
+      "armorClank": 2,
+      "ravenCaw": 1,
+      "chessMove": 1,
+      "potClang": 1,
+      "barrelKnock": 1,
+      "wineTap": 1,
+      "bottleClink": 1,
+      "telescopeTurn": 1,
+      "starChime": 1,
+      "orreryTurn": 1,
+      "wingsFlap": 1,
+      "chainRattle": 1,
+      "batFlutter": 1,
+      "glassTing": 1,
+      "harpString": 1,
+      "bookFall": 1,
+      "mouseTrap": 1,
+      "waterDrip": 1,
+      "stoneGrind": 1,
       "musicBox": 1,
       "organ": 1,
-      "ending": 1
+      "ending": 1,
+      "dawn": 1
     },
-    "previewPlayCounts": 36
+    "previewPlayCounts": 67
   },
   "levels": {
     "ambient": {
       "hall": {
-        "meanRms": 0.02533,
-        "maxRms": 0.02819,
-        "peak": 0.0829,
-        "samples": 28
+        "meanRms": 0.02491,
+        "maxRms": 0.03098,
+        "peak": 0.0927,
+        "samples": 22
       },
       "library": {
-        "meanRms": 0.0195,
-        "maxRms": 0.02195,
-        "peak": 0.0556,
+        "meanRms": 0.01616,
+        "maxRms": 0.01849,
+        "peak": 0.0578,
         "samples": 23
       },
       "dining": {
-        "meanRms": 0.01515,
-        "maxRms": 0.01715,
-        "peak": 0.0482,
-        "samples": 25
+        "meanRms": 0.01846,
+        "maxRms": 0.02143,
+        "peak": 0.0683,
+        "samples": 23
       },
       "kitchen": {
-        "meanRms": 0.01558,
-        "maxRms": 0.01875,
-        "peak": 0.0541,
-        "samples": 28
+        "meanRms": 0.02123,
+        "maxRms": 0.0252,
+        "peak": 0.076,
+        "samples": 23
       },
       "chapel": {
-        "meanRms": 0.02058,
-        "maxRms": 0.02377,
-        "peak": 0.079,
-        "samples": 27
+        "meanRms": 0.02527,
+        "maxRms": 0.02784,
+        "peak": 0.075,
+        "samples": 22
       },
       "orangery": {
-        "meanRms": 0.03853,
-        "maxRms": 0.04552,
-        "peak": 0.1695,
-        "samples": 28
+        "meanRms": 0.03284,
+        "maxRms": 0.03553,
+        "peak": 0.1173,
+        "samples": 23
+      },
+      "cellar": {
+        "meanRms": 0.01435,
+        "maxRms": 0.01572,
+        "peak": 0.0457,
+        "samples": 23
+      },
+      "observatory": {
+        "meanRms": 0.02321,
+        "maxRms": 0.02548,
+        "peak": 0.0912,
+        "samples": 23
       }
     },
     "bellStrong": {
-      "meanRms": 0.12699,
-      "maxRms": 0.18501,
-      "peak": 0.5206,
-      "samples": 16
+      "meanRms": 0.16757,
+      "maxRms": 0.26106,
+      "peak": 0.5655,
+      "samples": 13
     }
   },
-  "finishedAt": "2026-12-22T12:49:41.672Z",
+  "finishedAt": "2026-12-22T15:20:05.324Z",
   "ok": true
 }

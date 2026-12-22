@@ -43,6 +43,7 @@ class GameSession {
     this.engine.ghost = 0;
     this.engine.flash = 0;
     this.audio.setZone('hall');
+    this.audio.setMusicTheme(this.state.data.dawn ? 'dawn' : null);
     if (this.settings.sound) this.audio.setEnabled(true);
     this.director.start(resuming ? 22 : 27);
     this.hud.setRoom('hall', { chapter: true });

@@ -10,3 +10,4 @@ qa/.audio-deps/
 qa/tmp/
 qa/_*
 *.tmp
+__pycache__/

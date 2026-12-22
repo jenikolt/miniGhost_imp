@@ -1,21 +1,21 @@
 {
-  "startedAt": "2026-12-22T12:51:40.041Z",
+  "startedAt": "2026-12-22T15:18:35.869Z",
   "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "checks": [
     {
       "name": "esbuild: сборка js/core/audio.js",
       "ok": true,
-      "detail": "53966 Б, 39 мс"
+      "detail": "124540 Б, 35 мс"
     },
     {
-      "name": "preview: 36 кнопок звуков и 6 комнат",
+      "name": "preview: кнопки всех звуков и 8 комнат",
       "ok": true,
-      "detail": "кнопок 36, комнат 6"
+      "detail": "кнопок 66, комнат 8"
     },
     {
-      "name": "список имён на странице = контракт (36)",
+      "name": "список имён на странице = контракт (66)",
       "ok": true,
-      "detail": "имён 36"
+      "detail": "имён 66"
     },
     {
       "name": "до unlock(): AudioContext не создан",
@@ -35,12 +35,22 @@
     {
       "name": "unlock() быстрый (< 1500 мс вместе с кликом)",
       "ok": true,
-      "detail": "386 мс"
+      "detail": "250 мс"
     },
     {
       "name": "повторный unlock() безопасен → true",
       "ok": true,
       "detail": "true"
+    },
+    {
+      "name": "сэмплы: все декодированы, без ошибок",
+      "ok": true,
+      "detail": "150/150"
+    },
+    {
+      "name": "v2: setListener, pos, ghostTalk(voice, length), setMusicTheme",
+      "ok": true,
+      "detail": "{\"lis\":true,\"bad\":false,\"pos\":true,\"talk\":[true,true,true],\"theme\":true,\"back\":true}"
     },
     {
       "name": "UI: клик по «Библиотека» → setZone(library)",
@@ -53,29 +63,29 @@
       "detail": "{\"n\":1,\"lines\":4}"
     },
     {
-      "name": "порядок теста содержит все 36 имён без повторов",
+      "name": "порядок теста содержит все имена без повторов",
       "ok": true,
-      "detail": "36"
+      "detail": "66"
     },
     {
-      "name": "play(): все 36 имён контракта вернули true",
+      "name": "play(): все имена контракта вернули true",
       "ok": true,
-      "detail": "36/36"
+      "detail": "66/66"
     },
     {
-      "name": "все 36 имён реально запущены (счётчик play)",
+      "name": "все имена реально запущены (счётчик play)",
       "ok": true,
-      "detail": "36/36"
+      "detail": "66/66"
     },
     {
       "name": "лимиты голосов соблюдены: sfx ≤ 24, music ≤ 48",
       "ok": true,
-      "detail": "peak sfx=24, music=48, samples=87"
+      "detail": "peak sfx=16, music=4, samples=331"
     },
     {
       "name": "audio.info после пачки звуков: running, голоса в лимитах",
       "ok": true,
-      "detail": "{\"voices\":13,\"musicVoices\":48}"
+      "detail": "{\"voices\":9,\"musicVoices\":4}"
     },
     {
       "name": "насос update без исключений",
@@ -83,9 +93,9 @@
       "detail": ""
     },
     {
-      "name": "setZone(): все 6 комнат переключаются",
+      "name": "setZone(): все 8 комнат переключаются",
       "ok": true,
-      "detail": "hall, library, dining, kitchen, chapel, orangery"
+      "detail": "hall, library, dining, kitchen, chapel, orangery, cellar, observatory"
     },
     {
       "name": "update(..., { ghost: 0.8 }): ghost-режим применён",
@@ -190,17 +200,28 @@
   "requestFailures": [],
   "externalRequests": [],
   "requests": [
-    "http://127.0.0.1:58523/qa/audio-preview.html",
-    "http://127.0.0.1:58523/js/core/audio.js"
+    "http://127.0.0.1:55447/qa/audio-preview.html",
+    "http://127.0.0.1:55447/qa-audio-payload.js",
+    "http://127.0.0.1:55447/js/core/audio.js",
+    "http://127.0.0.1:55447/js/core/audio-synth.js",
+    "http://127.0.0.1:55447/js/core/audio-bank.js",
+    "http://127.0.0.1:55447/js/core/audio-space.js",
+    "http://127.0.0.1:55447/js/core/audio-music.js",
+    "http://127.0.0.1:55447/js/core/config.js",
+    "http://127.0.0.1:55447/js/core/audio-loops.js",
+    "http://127.0.0.1:55447/js/core/story.js"
   ],
   "metrics": {
-    "unlockMs": 386,
-    "peakSfxVoices": 24,
-    "peakMusicVoices": 48,
-    "pumpSamples": 183,
+    "unlockMs": 250,
+    "peakSfxVoices": 16,
+    "peakMusicVoices": 4,
+    "pumpSamples": 444,
     "plays": {
+      "creak": 1,
+      "potClang": 2,
+      "ghostTalk": 4,
       "chime": 2,
-      "bell": 1,
+      "bell": 2,
       "bellSmall": 1,
       "uiClick": 1,
       "uiOpen": 1,
@@ -232,9 +253,37 @@
       "notePickup": 1,
       "deny": 1,
       "unlock": 1,
+      "doorOpen": 1,
+      "doorLocked": 1,
+      "leverPull": 1,
+      "lockClick": 1,
+      "lockOpen": 1,
+      "itemPickup": 1,
+      "itemGive": 1,
+      "thunder": 1,
+      "owlHoot": 1,
+      "ravenCaw": 1,
+      "armorClank": 1,
+      "chessMove": 1,
+      "barrelKnock": 1,
+      "wineTap": 1,
+      "bottleClink": 1,
+      "telescopeTurn": 1,
+      "starChime": 1,
+      "orreryTurn": 1,
+      "wingsFlap": 1,
+      "chainRattle": 1,
+      "batFlutter": 1,
+      "glassTing": 1,
+      "harpString": 1,
+      "bookFall": 1,
+      "mouseTrap": 1,
+      "waterDrip": 1,
+      "stoneGrind": 1,
       "musicBox": 1,
       "organ": 1,
-      "ending": 1
+      "ending": 1,
+      "dawn": 1
     },
     "infoAfterSounds": {
       "context": "running",
@@ -243,9 +292,19 @@
       "music": true,
       "zone": "hall",
       "master": 0.8,
-      "voices": 13,
-      "musicVoices": 48,
-      "disposed": false
+      "voices": 9,
+      "musicVoices": 4,
+      "disposed": false,
+      "samples": 152,
+      "samplesTotal": 150,
+      "samplesFailed": 0,
+      "theme": "gallery",
+      "emitters": [
+        "hallFire",
+        "diningFire",
+        "kitchenFire",
+        "fountain"
+      ]
     },
     "zonesSeen": [
       "hall",
@@ -253,7 +312,9 @@
       "dining",
       "kitchen",
       "chapel",
-      "orangery"
+      "orangery",
+      "cellar",
+      "observatory"
     ],
     "ghostWhispers": 2,
     "browserVersion": "159.0.8154.112"
@@ -262,10 +323,10 @@
   "esbuild": {
     "ok": true,
     "via": "esbuild JS API",
-    "bytes": 53966,
-    "ms": 39
+    "bytes": 124540,
+    "ms": 35
   },
   "browserVersion": "159.0.8154.112",
-  "finishedAt": "2026-12-22T12:51:51.018Z",
+  "finishedAt": "2026-12-22T15:19:00.054Z",
   "ok": true
 }

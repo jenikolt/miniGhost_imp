@@ -1,5 +1,5 @@
 // miniGhost · qa/audio-test.mjs
-// Headless Chrome QA для js/core/audio.js: unlock после клика, все 36 имён, комнаты,
+// Headless Chrome QA для js/core/audio.js: unlock после клика, все имена контракта v1+v2, комнаты,
 // update с призраком, громкость/пауза/dispose, отсутствие console/page errors.
 // Запуск: node qa/audio-test.mjs   (нужен Chrome; при строгой песочнице DSH может
 // понадобиться разовый запуск с danger-full-access — тогда Chrome стартует.)
@@ -10,11 +10,13 @@ import { existsSync, readFileSync, writeFileSync, statSync, unlinkSync } from 'n
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildAudioPayload } from '../tools/audio/pack.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QA = path.join(ROOT, 'qa');
-const NAMES = ['uiClick', 'uiOpen', 'uiClose', 'stepStone', 'stepWood', 'stepCarpet', 'candleLight', 'candleFlare', 'bookOpen', 'pageTurn', 'globeSpin', 'ladderCreak', 'musicBox', 'organ', 'bellSmall', 'bell', 'chestOpen', 'clockTick', 'fireStoke', 'catMeow', 'catPurr', 'catPounce', 'mouseSqueak', 'cheeseTake', 'bowlPlace', 'cauldronStir', 'fountainStart', 'swingCreak', 'ghostWhisper', 'ghostAppear', 'ghostVanish', 'notePickup', 'chime', 'deny', 'ending', 'unlock'];
-const ROOMS = ['hall', 'library', 'dining', 'kitchen', 'chapel', 'orangery'];
+const NAMES = ['uiClick', 'uiOpen', 'uiClose', 'stepStone', 'stepWood', 'stepCarpet', 'candleLight', 'candleFlare', 'bookOpen', 'pageTurn', 'globeSpin', 'ladderCreak', 'musicBox', 'organ', 'bellSmall', 'bell', 'chestOpen', 'clockTick', 'fireStoke', 'catMeow', 'catPurr', 'catPounce', 'mouseSqueak', 'cheeseTake', 'bowlPlace', 'cauldronStir', 'fountainStart', 'swingCreak', 'ghostWhisper', 'ghostAppear', 'ghostVanish', 'notePickup', 'chime', 'deny', 'ending', 'unlock',
+  'doorOpen', 'doorLocked', 'leverPull', 'lockClick', 'lockOpen', 'itemPickup', 'itemGive', 'ghostTalk', 'thunder', 'owlHoot', 'ravenCaw', 'armorClank', 'chessMove', 'potClang', 'barrelKnock', 'wineTap', 'bottleClink', 'telescopeTurn', 'starChime', 'orreryTurn', 'wingsFlap', 'dawn', 'chainRattle', 'batFlutter', 'glassTing', 'harpString', 'bookFall', 'mouseTrap', 'waterDrip', 'stoneGrind'];
+const ROOMS = ['hall', 'library', 'dining', 'kitchen', 'chapel', 'orangery', 'cellar', 'observatory'];
 const CANDIDATES = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean);
 const CHROME = CANDIDATES.find((p) => existsSync(p));
 if (!CHROME) { console.error('Chrome не найден. Задайте CHROME_PATH.'); process.exit(2); }
@@ -27,6 +29,8 @@ function check(name, ok, detail) {
   if (!ok) { failures += 1; report.failures.push(name + (detail ? ' — ' + detail : '')); }
   console.log((ok ? '  ok   ' : '  FAIL ') + name + (detail != null && detail !== '' ? '  [' + detail + ']' : ''));
 }
+const N = NAMES.length;
+const payload = await buildAudioPayload(ROOT);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function esbuildCheck() {
@@ -62,6 +66,7 @@ function startServer() {
         const u = new URL(req.url, 'http://127.0.0.1');
         let pn = decodeURIComponent(u.pathname);
         if (pn === '/favicon.ico') { res.writeHead(204); res.end(); return; }
+        if (pn === '/qa-audio-payload.js') { res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' }); res.end(payload.js); return; }
         if (pn === '/') pn = '/qa/audio-preview.html';
         const file = path.resolve(ROOT, '.' + pn);
         if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403); res.end('forbidden'); return; }
@@ -113,8 +118,8 @@ async function main() {
 
     // --- 1. Страница и состояние до unlock -------------------------------------------
     const init = await page.evaluate(() => ({ info: window.audio.info, buttons: document.querySelectorAll('[data-sound]').length, zones: document.querySelectorAll('.zone').length, names: window.__audioPreview.names.slice() }));
-    check('preview: 36 кнопок звуков и 6 комнат', init.buttons === 36 && init.zones === 6, 'кнопок ' + init.buttons + ', комнат ' + init.zones);
-    check('список имён на странице = контракт (36)', JSON.stringify(init.names.slice().sort()) === JSON.stringify(NAMES.slice().sort()), 'имён ' + init.names.length);
+    check('preview: кнопки всех звуков и 8 комнат', init.buttons === N && init.zones === 8, 'кнопок ' + init.buttons + ', комнат ' + init.zones);
+    check('список имён на странице = контракт (' + N + ')', JSON.stringify(init.names.slice().sort()) === JSON.stringify(NAMES.slice().sort()), 'имён ' + init.names.length);
     check('до unlock(): AudioContext не создан', init.info.context === 'none' && init.info.ready === false, JSON.stringify({ context: init.info.context, ready: init.info.ready }));
     const pre = await page.evaluate(() => ({ chime: window.audio.play('chime'), nope: window.audio.play('nope'), proto: window.audio.play('toString'), nil: window.audio.play() }));
     check('до unlock(): play() тихо возвращает false', !pre.chime && !pre.nope && !pre.proto && !pre.nil, JSON.stringify(pre));
@@ -149,6 +154,12 @@ async function main() {
     const again = await page.evaluate(() => window.audio.unlock());
     check('повторный unlock() безопасен → true', again === true, String(again));
 
+    await page.waitForFunction(() => window.audio.info.samples + window.audio.info.samplesFailed >= window.audio.info.samplesTotal, null, { timeout: 60000 });
+    const bank = await page.evaluate(() => window.audio.info);
+    check('сэмплы: все декодированы, без ошибок', bank.samplesTotal > 100 && bank.samplesFailed === 0, bank.samples + '/' + bank.samplesTotal);
+    const v2 = await page.evaluate(() => ({ lis: window.audio.setListener(0, 1.62, 0, 0), bad: window.audio.setListener(NaN, 0, 0, 0), pos: window.audio.play('potClang', { pos: [2, 1, 1], gain: 0.4 }), talk: ['scribe', 'child', 'unknown'].map((voice) => window.audio.play('ghostTalk', { voice, length: 30, gain: 0.5, pos: [1, 1, 1] })), theme: window.audio.setMusicTheme('dawn'), back: window.audio.setMusicTheme(null) }));
+    check('v2: setListener, pos, ghostTalk(voice, length), setMusicTheme', v2.lis === true && v2.bad === false && v2.pos && v2.talk.every(Boolean) && v2.theme && v2.back, JSON.stringify(v2));
+
     // --- 4. UI: комната и кнопка звука -----------------------------------------------
     await page.click('[data-zone="library"]');
     await sleep(150);
@@ -160,29 +171,30 @@ async function main() {
     check('UI: клик по «Отклик-колокольчик» → play(chime) и запись в журнале', uiPlay.n >= 1 && uiPlay.lines > 0, JSON.stringify(uiPlay));
     await page.evaluate(() => window.audio.setZone('hall'));
 
-    // --- 5. Все 36 имён: длинные колокола первыми, музыкальные — в конце ------------
+    // --- 5. Все имена: длинные колокола первыми, музыкальные — в конце ------------
     const early = ['bell', 'bellSmall'];
-    const late = ['musicBox', 'organ', 'ending'];
+    const late = ['musicBox', 'organ', 'ending', 'dawn'];
     const order = early.concat(NAMES.filter((n) => early.indexOf(n) < 0 && late.indexOf(n) < 0), late);
-    check('порядок теста содержит все 36 имён без повторов', order.length === NAMES.length && new Set(order).size === NAMES.length, String(order.length));
+    check('порядок теста содержит все имена без повторов', order.length === NAMES.length && new Set(order).size === NAMES.length, String(order.length));
     const played = [];
     for (const name of order) {
       const ok = await page.evaluate((n) => window.audio.play(n), name);
       played.push({ name, ok });
-      if (name === 'musicBox') await sleep(70);
+      // Сэмплы длиннее синтеза: ждём, пока освободится место в бюджете из 24 голосов.
+      await page.waitForFunction(() => window.audio.info.voices < 14, null, { timeout: 15000 });
       await sleep(62);
     }
     const bad = played.filter((p) => !p.ok).map((p) => p.name);
-    check('play(): все 36 имён контракта вернули true', bad.length === 0, bad.length ? 'false: ' + bad.join(', ') : '36/36');
+    check('play(): все имена контракта вернули true', bad.length === 0, bad.length ? 'false: ' + bad.join(', ') : N + '/' + N);
     await sleep(300);
     const plays = await page.evaluate(() => ({ counts: window.__plays, info: window.audio.info, peak: window.__peak, ghost: window.audio._ghost, pumpErr: window.__pumpErr || null }));
     const missing = NAMES.filter((n) => !(plays.counts[n] >= 1));
-    check('все 36 имён реально запущены (счётчик play)', missing.length === 0, missing.length ? 'нет: ' + missing.join(', ') : '36/36');
+    check('все имена реально запущены (счётчик play)', missing.length === 0, missing.length ? 'нет: ' + missing.join(', ') : N + '/' + N);
     check('лимиты голосов соблюдены: sfx ≤ 24, music ≤ 48', plays.peak.sfx <= 24 && plays.peak.music <= 48, 'peak sfx=' + plays.peak.sfx + ', music=' + plays.peak.music + ', samples=' + plays.peak.samples);
     check('audio.info после пачки звуков: running, голоса в лимитах', plays.info.context === 'running' && plays.info.voices <= 24 && plays.info.musicVoices <= 48 && plays.info.disposed === false, JSON.stringify({ voices: plays.info.voices, musicVoices: plays.info.musicVoices }));
     check('насос update без исключений', plays.pumpErr == null, plays.pumpErr || '');
 
-    // --- 6. Все 6 комнат -------------------------------------------------------------
+    // --- 6. Все 8 комнат -------------------------------------------------------------
     const zoneSeen = [];
     for (const room of ROOMS) {
       await page.evaluate((r) => window.audio.setZone(r), room);
@@ -190,11 +202,11 @@ async function main() {
       const z = await page.evaluate(() => window.audio.info.zone);
       zoneSeen.push(z === room ? room : room + '→' + z);
     }
-    check('setZone(): все 6 комнат переключаются', zoneSeen.every((z, i) => z === ROOMS[i]), zoneSeen.join(', '));
+    check('setZone(): все 8 комнат переключаются', zoneSeen.every((z, i) => z === ROOMS[i]), zoneSeen.join(', '));
 
     // --- 7. update с призраком 0.8 ---------------------------------------------------
     await page.evaluate(() => { window.__ghost.value = 0.8; });
-    await sleep(1900);
+    await sleep(2400);
     const ghostState = await page.evaluate(() => ({ info: window.audio.info, whispers: window.__plays.ghostWhisper || 0, ghost: window.audio._ghost, pumpErr: window.__pumpErr || null }));
     check('update(..., { ghost: 0.8 }): ghost-режим применён', Math.abs(ghostState.ghost - 0.8) < 0.001, 'ghost=' + ghostState.ghost);
     check('update(..., { ghost: 0.8 }): прозвучал шёпот призрака', ghostState.whispers >= 1, 'ghostWhisper × ' + ghostState.whispers);
