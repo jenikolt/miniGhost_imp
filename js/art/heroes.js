@@ -14,7 +14,7 @@ import * as THREE from 'three';
 export const HERO_PLACEMENTS = {
   armor: { x: 9.66, y: 0, z: 2.14, ry: -1.78, scale: 1.0, collider: [9.28, 10.08, 1.72, 2.56] },
   gargoyle: { x: -2.15, y: 0, z: 2.62, ry: 2.45, scale: 1.0, collider: [-2.48, -1.82, 2.3, 2.98] },
-  bust: { x: -0.25, y: 0, z: -2.78, ry: 0.08, scale: 1.0, collider: [-0.68, 0.18, -3.02, -2.52] },
+  bust: { x: 1.47, y: 0, z: -2.78, ry: -0.12, scale: 1.0, collider: [1.1, 1.84, -3.02, -2.52] },
   owl: { x: -8.42, y: 3.28, z: -13.3, ry: 0.2, scale: 1.0, collider: null },
   raven: { x: 0.68, y: 1.78, z: 2.66, ry: 2.94, scale: 1.0, collider: null },
 };

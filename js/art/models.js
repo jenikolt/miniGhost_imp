@@ -41,8 +41,8 @@ async function gunzip(bytes) {
 // Возвращает { models: { armor: THREE.Group, ... }, errors: string[], available: string[] }.
 // Ошибка одной модели не ломает игру: просто не будет соответствующего декора.
 export async function loadBlenderModels(options = {}) {
-  const keys = Array.isArray(options.keys) && options.keys.length ? options.keys : MODEL_KEYS;
   const payload = readPayload();
+  const keys = Array.isArray(options.keys) && options.keys.length ? options.keys : Object.keys(payload);
   const loader = new GLTFLoader();
   const models = {};
   const errors = [];

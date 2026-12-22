@@ -6,17 +6,18 @@
 import * as THREE from 'three';
 import { ROOMS } from '../core/config.js';
 
-const ROOM_IDS = ['hall', 'library', 'dining', 'kitchen', 'chapel', 'orangery'];
+const ROOM_IDS = ['hall', 'library', 'dining', 'kitchen', 'chapel', 'orangery', 'cellar', 'observatory'];
 const DOOR_CENTER = {
   library: { x: -7.2, z: -3.3 },
   dining: { x: -7.2, z: 3.3 },
   chapel: { x: 7.2, z: -3.3 },
   kitchen: { x: 7.2, z: 3.3 },
   orangery: { x: 11.0, z: 0.0 },
+  observatory: { x: 0.0, z: -3.3 },
 };
 // Комнаты, чьи двери стоят на одной оси в галерее и видны насквозь через её проём.
 const OPPOSITE = { library: 'dining', dining: 'library', chapel: 'kitchen', kitchen: 'chapel' };
-const SIDE_ROOMS = ['library', 'dining', 'chapel', 'kitchen'];
+const SIDE_ROOMS = ['library', 'dining', 'chapel', 'kitchen', 'observatory'];
 
 export class RoomVisibility {
   constructor(world, opts = {}) {
@@ -55,6 +56,7 @@ export class RoomVisibility {
       // На титульном экране боковые комнаты не нужны: там статичный обзор галереи.
       for (let i = 0; !opts.title && i < SIDE_ROOMS.length; i++) {
         const id = SIDE_ROOMS[i];
+        if (id === 'observatory' && !this._open('tower')) continue;
         const d = DOOR_CENTER[id];
         const dx = d.x - px, dz = d.z - pz;
         const dist = Math.hypot(dx, dz) || 1;
@@ -63,8 +65,10 @@ export class RoomVisibility {
       }
     } else {
       // Из комнаты видны она сама, галерея (через свой проём) и комната напротив.
-      vis.add('hall');
+      if (cur !== 'cellar' && (cur !== 'observatory' || this._open('tower'))) vis.add('hall');
       if (OPPOSITE[cur]) vis.add(OPPOSITE[cur]);
+      if (cur === 'kitchen' || (cur === 'dining' && this._open('cellar'))) vis.add('cellar');
+      if (cur === 'cellar') { vis.add('kitchen'); if (this._open('cellar')) vis.add('dining'); }
     }
     this._apply(vis);
     this.frames += 1;
@@ -80,9 +84,17 @@ export class RoomVisibility {
       const g = this.props[id] && this.props[id].group;
       const show = vis.has(id);
       if (g) g.visible = show;
+      const ex = this.world.extraGroups && this.world.extraGroups[id];
+      if (ex) for (let j = 0; j < ex.length; j++) ex[j].visible = show;
       key += show ? '1' : '0';
     }
+    if (this.world.atmosphere) this.world.atmosphere.setVisible(vis);
     this.lastKey = key;
+  }
+
+  _open(id) {
+    const a = this.world && this.world.castle && this.world.castle.annex;
+    return !!a && a.doors[id] && a.doors[id].k > 0;
   }
 
   // Диагностика и принудительный показ всех комнат (QA/отладка).

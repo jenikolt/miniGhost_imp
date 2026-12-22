@@ -4,9 +4,10 @@
 // Декор (порталы, врата, панели, окна, светильники) — в castle-decor.js.
 import * as THREE from 'three';
 import { BuildKit, addCollider, clamp, damp, lerp, flickerFlame } from './kit.js';
+import { buildAnnex } from './castle-v2.js';
 import { buildDecor, archOutline, addArchBand, addKeystone, boxUV } from './castle-decor.js';
 
-const ROOM_IDS = ['hall', 'library', 'dining', 'kitchen', 'chapel', 'orangery'];
+const ROOM_IDS = ['hall', 'library', 'dining', 'kitchen', 'chapel', 'orangery', 'cellar', 'observatory'];
 const T = 0.3;             // толщина каменных стен
 const EAVE = 4.42;         // верх стен зимнего сада и плоскость стеклянной кровли
 
@@ -31,7 +32,7 @@ const moonHole = (cx, halfW, sill, spring, rise) => ({ kind: 'window', win: 'moo
 // tag попадает в коллизии; проёмы с pass:true разрывают AABB стены (в проёме коллизий нет).
 const WALLS = [
   // --- Перегородки галереи (z=±3.3, толщина 0.3). Верх 5.2 — под потолок часовни. ---
-  { tag: 'wall:partition-north', axis: 'x', along: [-11.8, 12.1], at: [-3.45, -3.15], top: 5.2, mat: 'wallStone', holes: [doorHole(PORTALS[0]), doorHole(PORTALS[1])] },
+  { tag: 'wall:partition-north', axis: 'x', along: [-11.8, 12.1], at: [-3.45, -3.15], top: 5.2, mat: 'wallStone', holes: [doorHole(PORTALS[0]), { kind: 'door', pass: true, cx: 0, halfW: 0.8, sill: 0, spring: 1.75, rise: 1.0, style: 'gothic' }, doorHole(PORTALS[1])] },
   { tag: 'wall:partition-south', axis: 'x', along: [-11.8, 12.1], at: [3.15, 3.45], top: 5.2, mat: 'wallStone', holes: [doorHole(PORTALS[2]), doorHole(PORTALS[3])] },
   // --- Галерея: запад (тёмный камень под вратами) и восток (арка в сад). ---
   // Торцы западной стены убраны внутрь перегородок (z=±3.3), чтобы не было совпадающих граней.
@@ -43,15 +44,17 @@ const WALLS = [
   { tag: 'wall:library-north', axis: 'x', along: [-12.1, -2.3], at: [-14.1, -13.8], top: 4.1, mat: 'wallPlasterGreen',
     holes: [moonHole(-9.6, 0.55, 2.05, 2.9, 0.8), moonHole(-7.2, 0.55, 2.05, 2.9, 0.8), moonHole(-4.8, 0.55, 2.05, 2.9, 0.8)],
     face: -13.8, dir: 1, room: 'library' },
-  { tag: 'wall:library-east', axis: 'z', along: [-14.1, -3.45], at: [-2.6, -2.3], top: 4.1, mat: 'wallPlasterGreen' },
+  { tag: 'wall:library-east', axis: 'z', along: [-14.9, -3.45], at: [-2.6, -2.3], top: 5.2, mat: 'wallPlasterGreen' },
   // --- Трапезная: тёплая штукатурка; три ланцета на южной стене. ---
   { tag: 'wall:dining-west', axis: 'z', along: [3.15, 13.5], at: [-12.1, -11.8], top: 4.2, mat: 'wallPlaster' },
   { tag: 'wall:dining-south', axis: 'x', along: [-12.1, -2.3], at: [13.2, 13.5], top: 4.2, mat: 'wallPlaster',
     holes: [moonHole(-9.6, 0.55, 1.95, 2.85, 0.8), moonHole(-7.2, 0.55, 1.95, 2.85, 0.8), moonHole(-4.8, 0.55, 1.95, 2.85, 0.8)],
     face: 13.2, dir: -1, room: 'dining' },
-  { tag: 'wall:dining-east', axis: 'z', along: [3.15, 13.5], at: [-2.6, -2.3], top: 4.2, mat: 'wallPlaster' },
+  { tag: 'wall:dining-east', axis: 'z', along: [3.15, 13.5], at: [-2.6, -2.3], top: 4.2, mat: 'wallPlaster',
+    holes: [{ kind: 'door', pass: true, cx: 11.2, halfW: 0.6, sill: 0, spring: 1.6, rise: 0.6, style: 'round' }] },
   // --- Кухня: тёплый кирпич; два окна на юге и одно на востоке, севернее очага. ---
-  { tag: 'wall:kitchen-west', axis: 'z', along: [3.45, 13.5], at: [2.3, 2.6], top: 3.8, mat: 'brick' },
+  { tag: 'wall:kitchen-west', axis: 'z', along: [3.45, 13.5], at: [2.3, 2.6], top: 3.8, mat: 'brick',
+    holes: [{ kind: 'door', pass: true, cx: 4.62, halfW: 0.6, sill: 0, spring: 1.6, rise: 0.6, style: 'round' }] },
   { tag: 'wall:kitchen-south', axis: 'x', along: [2.3, 12.1], at: [13.2, 13.5], top: 3.8, mat: 'brick',
     holes: [moonHole(5.4, 0.5, 1.85, 2.65, 0.68), moonHole(9.3, 0.5, 1.85, 2.65, 0.68)],
     face: 13.2, dir: -1, room: 'kitchen' },
@@ -95,11 +98,13 @@ const CHAPEL_RESPONDS = { west: [-5.5, -10.7, -13.05], east: [-5.5, -10.7] };
 
 // Шесть комнатных источников. lit/unlit — цвет и интенсивность; hall всегда тёплый.
 const LIGHTS = {
-  hall: { pos: [-1.1, 3.0, 0.0], lit: [0xffc57c, 40], unlit: [0xffc57c, 40], distance: 12.0, decay: 1.68 },
+  hall: { pos: [-1.1, 3.0, 0.0], lit: [0xffc57c, 52], unlit: [0xffc57c, 52], distance: 15.0, decay: 1.6 },
   library: { pos: [-7.2, 2.45, -8.0], lit: [0xffd28a, 27], unlit: [0x9db7d6, 14.5], distance: 10.5, decay: 1.72 },
   dining: { pos: [-7.0, 2.6, 8.0], lit: [0xffbf76, 28], unlit: [0xa8b5cf, 15], distance: 10.8, decay: 1.74 },
   kitchen: { pos: [8.2, 2.1, 8.9], lit: [0xff9e55, 27], unlit: [0xb3aab2, 14], distance: 10.2, decay: 1.78 },
   chapel: { pos: [7.2, 3.1, -10.3], lit: [0xc9dcff, 33], unlit: [0x7e9bd2, 17], distance: 12.0, decay: 1.7 },
+  cellar: { pos: [0.0, 2.35, 7.6], lit: [0xffa860, 15], unlit: [0xffa860, 15], distance: 9.0, decay: 1.7 },
+  observatory: { pos: [-0.2, 3.6, -8.6], lit: [0xffd9a0, 24], unlit: [0x8fa6e6, 13], distance: 11.0, decay: 1.7 },
   orangery: { pos: [16.0, 3.0, 0.0], lit: [0xa9e4d6, 29], unlit: [0x769fbb, 15.5], distance: 12.0, decay: 1.7 },
 };
 
@@ -187,7 +192,7 @@ function buildFloors(ctx) {
   addFloorRect(ctx, 'stone', 2.6, 2.86, -14.34, -3.71, 0.006);
   addFloorRect(ctx, 'stone', 11.54, 11.8, -14.34, -3.71, 0.006);
   for (const zc of [-4.95, -7.0, -9.05, -11.1]) {
-    addFloorRect(ctx, 'rugBlue', 6.55, 7.85, zc - 0.975, zc + 0.975, 0.012, true);
+    addFloorRect(ctx, 'rugBlue', 6.55, 7.85, zc - 0.975, zc + 0.975, 0.02, true);
   }
   // --- Зимний сад: шашечный пол вокруг фонтана (белая плитка/камень). ---
   const tile = 0.84;
@@ -285,7 +290,7 @@ function buildCeilings(ctx) {
   // --- Часовня: каменные стрельчатые нервюры, продольное ребро и замковые розетки. ---
   for (const zi of CHAPEL_RIBS) {
     addArchBand(ctx, {
-      material: 'stone', style: 'gothic', halfW: 4.6, rise: 2.2, spring: 2.7, inner: 0, thickness: 0.22,
+      material: 'stone', style: 'gothic', halfW: 4.38, rise: 2.04, spring: 2.7, inner: 0, thickness: 0.22,
       depth: 0.20, axis: 'z', face: zi - 0.10, dir: 1, center: 7.2, steps: 14,
     });
     fbox(kit, 'stoneLight', 0.30, 0.10, 0.26, 7.2, 4.87, zi, [0.15, 0.05]);
@@ -541,21 +546,20 @@ export function buildColumns(ctx) {
 function makeGlassMaterial() {
   // Локальный запасной материал стекла: если painter положит mats.glass, используется он.
   return new THREE.MeshBasicMaterial({
-    color: 0x9fd3d6, transparent: true, opacity: 0.19, side: THREE.DoubleSide,
+    color: 0x86b4c4, transparent: true, opacity: 0.035, side: THREE.DoubleSide,
     depthWrite: false, fog: true,
   });
 }
 
 function buildLights(ctx, lights) {
-  const { group } = ctx;
   const states = {};
+  void ctx;
   ROOM_IDS.forEach((room, i) => {
     const spec = LIGHTS[room];
     const light = new THREE.PointLight(new THREE.Color(spec.lit[0]), spec.lit[1], spec.distance, spec.decay);
     light.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
     light.name = 'room-light:' + room;
-    light.castShadow = false;
-    group.add(light);
+    // В сцену свет не добавляется: его параметры читает LightRig (lighting.js) для источников с тенями.
     lights.rooms[room] = light;
     states[room] = {
       light, spec,
@@ -597,6 +601,7 @@ export function buildCastle(mats, textures) {
   buildGate(ctx);
   buildColumns(ctx);
   buildDecor(ctx);
+  const annex = buildAnnex(ctx);
   // Слияние статики по материалам (1 draw call на материал). Kit сам приводит геометрии
   // к неиндексированному виду (position/normal/uv), поэтому Extrude и Box/Plane сливаются вместе.
   const merged = kit.flush(group);
@@ -662,6 +667,7 @@ export function buildCastle(mats, textures) {
       breeze = damp(breeze, 0, 1.6, dt);
     }
     for (const room of ROOM_IDS) applyLight(room, time, dt);
+    annex.update(dt, time);
     const gust = 1 + 0.30 * breeze;
     for (const f of ctx.flames) {
       if (f.flame) flickerFlame(f.flame, f.glow, time, f.strength * gust, f.phase, true);
@@ -673,5 +679,5 @@ export function buildCastle(mats, textures) {
     }
   }
 
-  return { group, colliders: ctx.colliders, lights, setRoomLit, update };
+  return { group, colliders: ctx.colliders, lights, setRoomLit, update, annex };
 }

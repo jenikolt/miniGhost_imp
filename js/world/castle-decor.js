@@ -58,6 +58,18 @@ function archBandPoints(style, halfW, rise, inner, thickness, steps = 8) {
       intr.push([c * Ri, s * Ri]);
       extr.push([c * Re, s * Re]);
     }
+  } else if (rise < halfW * 0.95) {
+    // Пологая стрельчатая арка: дуга через один центр ушла бы выше заданного подъёма.
+    const arc = (hw, r) => {
+      const out = [];
+      for (let i = 0; i <= steps; i++) {
+        const a = (Math.PI / 2) * (i / steps), t = 1 - Math.cos(a);
+        out.push([hw * (1 - t), r * (0.84 * Math.sin(a) + 0.16 * t)]);
+      }
+      return out;
+    };
+    intr.push(...arc(halfW + inner, rise + inner));
+    extr.push(...arc(halfW + inner + thickness, rise + inner + thickness));
   } else {
     const h = (halfW * halfW - rise * rise) / (2 * halfW);
     const R0 = halfW - h;
@@ -180,7 +192,7 @@ export function addKeystone(ctx, o) {
 }
 
 // Боковые наличники (стойки) дверного/оконного проёма на лице стены.
-function addJambPair(ctx, o) {
+export function addJambPair(ctx, o) {
   const { kit } = ctx;
   const w = o.width ?? 0.18, dp = o.depth ?? 0.085;
   const baseH = o.baseH ?? 0.16;
@@ -204,7 +216,7 @@ function addJambPair(ctx, o) {
 }
 
 // Порог в проёме: перекрывает стык полов и закрывает торец стены.
-function addThreshold(ctx, o) {
+export function addThreshold(ctx, o) {
   const { kit } = ctx;
   const w = o.width + 0.16;
   const topMat = o.topMat || 'stoneLight';
@@ -333,30 +345,30 @@ function wallBox(ctx, mat, axis, at, dir, a, b, y0, y1, depth, extraPerp = 0) {
 // 'stone' — каменный цоколь + карниз. gaps — вырезы под порталы/колонны (только для низа).
 const TRIM_RUNS = [
   // --- Галерея ---
-  { axis: 'z', at: -3.15, dir: 1, from: -11.0, to: 10.85, gaps: [[-8.94, -5.46], [5.46, 8.94]], style: 'wood', panel: 'wood', crown: 'woodDark' },
-  { axis: 'z', at: 3.15, dir: -1, from: -11.0, to: 10.85, gaps: [[-8.94, -5.46], [5.46, 8.94]], style: 'wood', panel: 'wood', crown: 'woodDark' },
-  { axis: 'x', at: -11.0, dir: 1, from: -3.15, to: 3.15, gaps: [[-1.86, 1.86]], style: 'wood', panel: 'wood', crown: 'woodDark' },
-  { axis: 'x', at: 10.85, dir: -1, from: -3.15, to: 3.15, gaps: [[-1.88, 1.88]], style: 'wood', panel: 'wood', crown: 'woodDark' },
+  { room: 'hall', axis: 'z', at: -3.15, dir: 1, from: -11.0, to: 10.85, gaps: [[-8.94, -5.46], [-1.06, 1.06], [5.46, 8.94]], style: 'wood', panel: 'wood', crown: 'woodDark' },
+  { room: 'hall', axis: 'z', at: 3.15, dir: -1, from: -11.0, to: 10.85, gaps: [[-8.94, -5.46], [5.46, 8.94]], style: 'wood', panel: 'wood', crown: 'woodDark' },
+  { room: 'hall', axis: 'x', at: -11.0, dir: 1, from: -3.15, to: 3.15, gaps: [[-1.86, 1.86]], style: 'wood', panel: 'wood', crown: 'woodDark' },
+  { room: 'hall', axis: 'x', at: 10.85, dir: -1, from: -3.15, to: 3.15, gaps: [[-1.88, 1.88]], style: 'wood', panel: 'wood', crown: 'woodDark' },
   // --- Библиотека ---
-  { axis: 'z', at: -3.45, dir: -1, from: -11.8, to: -2.6, gaps: [[-8.74, -5.66]], style: 'wood', panel: 'wood', crown: 'woodDark' },
-  { axis: 'x', at: -11.8, dir: 1, from: -13.8, to: -3.45, gaps: [], style: 'wood', panel: 'wood', crown: 'woodDark' },
-  { axis: 'z', at: -13.8, dir: 1, from: -11.8, to: -2.6, gaps: [], style: 'wood', panel: 'wood', crown: 'woodDark' },
-  { axis: 'x', at: -2.6, dir: -1, from: -13.8, to: -3.45, gaps: [], style: 'wood', panel: 'wood', crown: 'woodDark' },
+  { room: 'library', axis: 'z', at: -3.45, dir: -1, from: -11.8, to: -2.6, gaps: [[-8.74, -5.66]], style: 'wood', panel: 'wood', crown: 'woodDark' },
+  { room: 'library', axis: 'x', at: -11.8, dir: 1, from: -13.8, to: -3.45, gaps: [], style: 'wood', panel: 'wood', crown: 'woodDark' },
+  { room: 'library', axis: 'z', at: -13.8, dir: 1, from: -11.8, to: -2.6, gaps: [], style: 'wood', panel: 'wood', crown: 'woodDark' },
+  { room: 'library', axis: 'x', at: -2.6, dir: -1, from: -13.8, to: -3.45, gaps: [], style: 'wood', panel: 'wood', crown: 'woodDark' },
   // --- Трапезная ---
-  { axis: 'z', at: 3.45, dir: 1, from: -11.8, to: -2.6, gaps: [[-8.74, -5.66]], style: 'wood', panel: 'woodRed', crown: 'woodDark' },
-  { axis: 'x', at: -11.8, dir: 1, from: 3.45, to: 13.2, gaps: [], style: 'wood', panel: 'woodRed', crown: 'woodDark' },
-  { axis: 'z', at: 13.2, dir: -1, from: -11.8, to: -2.6, gaps: [], style: 'wood', panel: 'woodRed', crown: 'woodDark' },
-  { axis: 'x', at: -2.6, dir: -1, from: 3.45, to: 13.2, gaps: [], style: 'wood', panel: 'woodRed', crown: 'woodDark' },
+  { room: 'dining', axis: 'z', at: 3.45, dir: 1, from: -11.8, to: -2.6, gaps: [[-8.74, -5.66]], style: 'wood', panel: 'woodRed', crown: 'woodDark' },
+  { room: 'dining', axis: 'x', at: -11.8, dir: 1, from: 3.45, to: 13.2, gaps: [], style: 'wood', panel: 'woodRed', crown: 'woodDark' },
+  { room: 'dining', axis: 'z', at: 13.2, dir: -1, from: -11.8, to: -2.6, gaps: [], style: 'wood', panel: 'woodRed', crown: 'woodDark' },
+  { room: 'dining', axis: 'x', at: -2.6, dir: -1, from: 3.45, to: 13.2, gaps: [[10.42, 11.98]], style: 'wood', panel: 'woodRed', crown: 'woodDark' },
   // --- Кухня ---
-  { axis: 'z', at: 3.45, dir: 1, from: 2.6, to: 11.8, gaps: [[5.66, 8.74]], style: 'stone', base: 'stone', crown: 'woodDark' },
-  { axis: 'x', at: 2.6, dir: 1, from: 3.45, to: 13.2, gaps: [], style: 'stone', base: 'stone', crown: 'woodDark' },
-  { axis: 'z', at: 13.2, dir: -1, from: 2.6, to: 11.8, gaps: [], style: 'stone', base: 'stone', crown: 'woodDark' },
-  { axis: 'x', at: 11.8, dir: -1, from: 3.45, to: 13.2, gaps: [[8.18, 11.48]], style: 'stone', base: 'stone', crown: 'woodDark' },
+  { room: 'kitchen', axis: 'z', at: 3.45, dir: 1, from: 2.6, to: 11.8, gaps: [[5.66, 8.74]], style: 'stone', base: 'stone', crown: 'woodDark' },
+  { room: 'kitchen', axis: 'x', at: 2.6, dir: 1, from: 3.45, to: 13.2, gaps: [[3.84, 5.4]], style: 'stone', base: 'stone', crown: 'woodDark' },
+  { room: 'kitchen', axis: 'z', at: 13.2, dir: -1, from: 2.6, to: 11.8, gaps: [], style: 'stone', base: 'stone', crown: 'woodDark' },
+  { room: 'kitchen', axis: 'x', at: 11.8, dir: -1, from: 3.45, to: 13.2, gaps: [[8.18, 11.48]], style: 'stone', base: 'stone', crown: 'woodDark' },
   // --- Часовня ---
-  { axis: 'z', at: -3.45, dir: -1, from: 2.6, to: 11.8, gaps: [[5.46, 8.94]], style: 'stone', base: 'mossStone', crown: 'stone' },
-  { axis: 'x', at: 2.6, dir: 1, from: -14.6, to: -3.45, gaps: [[-5.87, -5.33], [-8.37, -7.83], [-10.87, -10.33], [-13.37, -12.83]], style: 'stone', base: 'mossStone', crown: 'stone' },
-  { axis: 'z', at: -14.6, dir: 1, from: 2.6, to: 11.8, gaps: [], style: 'stone', base: 'mossStone', crown: 'stone' },
-  { axis: 'x', at: 11.8, dir: -1, from: -14.6, to: -3.45, gaps: [[-5.87, -5.33], [-8.37, -7.83], [-10.87, -10.33], [-13.37, -12.83]], style: 'stone', base: 'mossStone', crown: 'stone' },
+  { room: 'chapel', axis: 'z', at: -3.45, dir: -1, from: 2.6, to: 11.8, gaps: [[5.46, 8.94]], style: 'stone', base: 'mossStone', crown: 'stone' },
+  { room: 'chapel', axis: 'x', at: 2.6, dir: 1, from: -14.6, to: -3.45, gaps: [[-5.87, -5.33], [-8.37, -7.83], [-10.87, -10.33], [-13.37, -12.83]], style: 'stone', base: 'mossStone', crown: 'stone' },
+  { room: 'chapel', axis: 'z', at: -14.6, dir: 1, from: 2.6, to: 11.8, gaps: [], style: 'stone', base: 'mossStone', crown: 'stone' },
+  { room: 'chapel', axis: 'x', at: 11.8, dir: -1, from: -14.6, to: -3.45, gaps: [[-5.87, -5.33], [-8.37, -7.83], [-10.87, -10.33], [-13.37, -12.83]], style: 'stone', base: 'mossStone', crown: 'stone' },
 ];
 
 const CEILING_Y = { hall: 4.2, library: 3.9, dining: 4.0, kitchen: 3.6, chapel: 5.0 };
@@ -501,8 +513,8 @@ export function buildWindows(ctx) {
       addWindowDressing(ctx, w, false);
       // Холодный лунный ореол перед окном.
       const totalH = (w.spring - w.sill) + w.rise;
-      const gx = w.axis === 'x' ? w.face + w.dir * 0.34 : w.center;
-      const gz = w.axis === 'x' ? w.center : w.face + w.dir * 0.34;
+      const gx = w.axis === 'x' ? w.center : w.face + w.dir * 0.34;
+      const gz = w.axis === 'x' ? w.face + w.dir * 0.34 : w.center;
       addSoftGlow(ctx, gx, w.sill + totalH * 0.52, gz, 1.55, 0.17, 'cold', 0.8);
     }
   }
@@ -513,7 +525,7 @@ export function buildWindows(ctx) {
 // ============================================================================
 
 // Огонь + ореол + запись для мерцания в update.
-function addFlame(ctx, x, y, z, scale = 1, glowSize = 0.62, glowOpacity = 0.6, strength = 1) {
+export function addFlame(ctx, x, y, z, scale = 1, glowSize = 0.62, glowOpacity = 0.6, strength = 1) {
   const flame = createFlame(ctx.mats, x, y, z, scale);
   const glow = createGlow(ctx.mats, x, y + 0.075 * scale, z, glowSize, glowOpacity, 'warm');
   ctx.dynamic.add(glow);
@@ -574,7 +586,7 @@ function addChandelier(ctx, o) {
 }
 
 // Подвесной кованый фонарь со стеклянным корпусом и свечой внутри.
-function addHangingLantern(ctx, o) {
+export function addHangingLantern(ctx, o) {
   const { kit } = ctx;
   const { x, z, topY } = o;
   const bodyY = o.bodyY ?? 2.72;
@@ -603,7 +615,7 @@ function addHangingLantern(ctx, o) {
 
 // Настенное бра (один рожок): железный кронштейн, чашечка, свеча, огонь и ореол.
 // (x,y,z) — точка на лице стены; (nx,nz) — единичная нормаль в помещение.
-function addSconce(ctx, o) {
+export function addSconce(ctx, o) {
   const { kit } = ctx;
   const nx = o.nx, nz = o.nz;
   const tx = -nz, tz = nx;

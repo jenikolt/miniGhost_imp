@@ -236,7 +236,7 @@ export function buildHallProps(mats, textures) {
   // =========================================================================
   // 1. КОВРОВАЯ ДОРОЖКА И ПРИКАМЕННЫЙ КОВЁР
   // =========================================================================
-  kit.plane('rugRed', 2.2, 18.4, 0.3, 0.014, 0.15, { rx: -Math.PI / 2, rz: Math.PI / 2 });
+  kit.plane('rugRunner', 2.2, 18.4, 0.3, 0.014, 0.15, { rx: -Math.PI / 2, rz: Math.PI / 2, uv: [1, 4] });
   kit.plane('rugGreen', 2.6, 1.15, 0.15, 0.013, 2.0, { rx: -Math.PI / 2 });
   // Тонкая золотая кайма по краям дорожки (два узких канта).
   kit.plane('accentGold', 0.035, 18.2, -0.76, 0.0155, 0.15, { rx: -Math.PI / 2, rz: Math.PI / 2 });
@@ -550,7 +550,7 @@ export function buildHallProps(mats, textures) {
     registerFlame(0.55, 0.24, 2.83, 1.9, 2.9, { fire: true, noGlow: true, strength: 1.0 });
     registerFlame(-0.22, 0.24, 2.85, 1.9, 4.1, { fire: true, noGlow: true, strength: 1.0 });
     registerFlame(0.16, 0.32, 2.81, 3.0, 5.3, { fire: true, noGlow: true, strength: 1.0 });
-    for (const g of [[0.15, 0.62, 2.77, 2.7, 0.32], [0.15, 0.32, 2.69, 1.4, 0.3]]) {
+    for (const g of [[0.15, 0.62, 2.77, 2.2, 0.2], [0.15, 0.32, 2.69, 1.1, 0.16]]) {
       const sprite = createGlow(mats, g[0], g[1], g[2], g[3], g[4], 'warm');
       group.add(sprite);
       fireGlows.push({ sprite, size: g[3], baseOpacity: g[4] });

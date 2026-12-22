@@ -2,9 +2,11 @@
 // Единый источник данных о замке: комнаты, свечи, призраки, записки и настройки.
 // Здесь нет логики Three.js — только данные, которые читают мир, сущности и интерфейс.
 
+import { STORY_NOTES, STORY_NOTE_ORDER } from './story.js';
+
 export const GAME = {
   id: 'minighost',
-  version: '1.0.0',
+  version: '2.0.0',
   title: 'miniGhost',
   subtitle: 'Тихий дозор',
   place: 'Замок Чёрного Вереска',
@@ -36,10 +38,10 @@ export const PLAYER = {
 };
 
 export const QUALITY = {
-  low: { height: 180, label: 'Низкое', note: 'максимум FPS' },
-  medium: { height: 270, label: 'Среднее', note: 'рекомендуется' },
-  high: { height: 360, label: 'Высокое', note: 'больше пикселей' },
-  auto: { height: 270, min: 180, max: 270, label: 'Авто', note: 'подстраивается под ПК' },
+  low: { height: 240, label: 'Низкое', note: 'максимум FPS' },
+  medium: { height: 360, label: 'Среднее', note: 'рекомендуется' },
+  high: { height: 480, label: 'Высокое', note: 'мелкий пиксель' },
+  auto: { height: 360, min: 240, max: 360, label: 'Авто', note: 'подстраивается под ПК' },
 };
 
 export const SETTINGS_DEFAULTS = {
@@ -49,15 +51,16 @@ export const SETTINGS_DEFAULTS = {
   sensitivity: 1,
   grain: true,
   screenShake: true,
+  shadows: true,
 };
 
 export const SAVE_VERSION = 2;
 
 // Порядок комнат используется в журнале, карте и подсказках.
-export const ROOM_ORDER = ['hall', 'library', 'dining', 'kitchen', 'chapel', 'orangery'];
+export const ROOM_ORDER = ['hall', 'library', 'dining', 'kitchen', 'chapel', 'orangery', 'cellar', 'observatory'];
 export const CANDLE_ROOMS = ['library', 'dining', 'kitchen', 'chapel', 'orangery'];
-export const NOTE_ORDER = ['n_charter', 'n_margin', 'n_invitation', 'n_recipe', 'n_hymn', 'n_garden'];
-export const GHOST_ORDER = ['scribe', 'lady', 'cook', 'organist', 'gardener', 'dancer', 'child', 'wanderer'];
+export const NOTE_ORDER = ['n_charter', 'n_margin', 'n_invitation', 'n_recipe', 'n_hymn', 'n_garden', ...STORY_NOTE_ORDER];
+export const GHOST_ORDER = ['scribe', 'lady', 'cook', 'organist', 'gardener', 'dancer', 'child', 'wanderer', 'keykeeper', 'stargazer'];
 
 // Границы комнат — внутренние габариты (без толщины стен).
 // Ось X направлена на восток, Z — на юг. Точка входа игрока — в западной части галереи.
@@ -122,6 +125,24 @@ export const ROOMS = {
     candleLine: 'Садовник поливает сухие розы лунным светом. На миг они распускаются.',
     ghost: 'gardener',
     visitedLine: 'В зимнем саду пахнет сырой землёй и ночным воздухом.',
+  },
+  cellar: {
+    id: 'cellar', index: 6, numeral: 'VI', name: 'Винный погреб', shortName: 'Погреб',
+    kind: 'cellar', mapCode: 'CEL', mapOrder: 6,
+    bounds: { minX: -2.3, maxX: 2.3, minZ: 3.45, maxZ: 13.2 },
+    tagline: 'Здесь хранят годы. По одному в бутылке.',
+    description: 'Низкие своды между Кухней и Трапезной. Бочки, паутина и Ключник, который помнит каждый замок.',
+    candleLine: '', ghost: 'keykeeper',
+    visitedLine: 'В погребе прохладно. Кто-то тихо перебирает ключи.',
+  },
+  observatory: {
+    id: 'observatory', index: 7, numeral: 'VII', name: 'Башня звездочёта', shortName: 'Башня',
+    kind: 'observatory', mapCode: 'OBS', mapOrder: 7,
+    bounds: { minX: -2.3, maxX: 2.2, minZ: -14.6, maxZ: -3.45 },
+    tagline: 'Отсюда видно всё, кроме собственного имени.',
+    description: 'Телескоп, модель небесных сфер и книга смотрителей. На двери — замок из шести букв.',
+    candleLine: 'Шестая свеча горит без имени. Уже нет — с именем.', ghost: 'stargazer',
+    visitedLine: 'Под стеклянной кровлей башни дышат звёзды.',
   },
 };
 
@@ -244,6 +265,20 @@ export const GHOSTS = {
     palette: { robe: '#7d9ba0', trim: '#eae2c1', glow: '#d6f8ff', eye: '#fff1ad' },
     scale: 0.68, speed: 0.6, float: 0.2, weight: 0.08,
   },
+  keykeeper: {
+    id: 'keykeeper', name: 'Ключник', role: 'хранитель замков и вин',
+    lore: 'На его поясе сто ключей. Сто первый он потерял вместе с именем друга.',
+    whisper: '…этот не подходит… и этот…',
+    palette: { robe: '#54403a', trim: '#d8b27a', glow: '#ffcf8a', eye: '#ffe3a0' },
+    scale: 1.03, speed: 0.36, float: 0.09, weight: 0.12,
+  },
+  stargazer: {
+    id: 'stargazer', name: 'Звездочёт', role: 'тот, кто считает рассветы',
+    lore: 'Он видел на небе всё, кроме утра. Говорит, что утро — это просто звезда, которая подошла слишком близко.',
+    whisper: '…сто девять тысяч пятьсот первая ночь…',
+    palette: { robe: '#2f3566', trim: '#c9c2ff', glow: '#b9c4ff', eye: '#fff7cf' },
+    scale: 1.06, speed: 0.36, float: 0.12, weight: 0.12,
+  },
 };
 
 // Записки. Каждая собирается один раз и доступна в журнале.
@@ -304,6 +339,7 @@ export const NOTES = {
     ],
     hint: 'Осмотрите сухой фонтан в Зимнем саду.',
   },
+  ...STORY_NOTES,
 };
 
 // Кот и мыши. Координаты — в мировых метрах; сущности используют их как ориентиры.
@@ -397,6 +433,7 @@ export const ASSET_INFO = {
   textures: 'процедурные пиксель-арт текстуры, генерируются в браузере',
   audio: 'процедурный Web Audio, без внешних файлов',
   models: 'низкополигональные процедурные модели + Blender-ассеты',
+  story: 'Имя странника',
   offline: 'file:// — без сервера, без сети',
 };
 
