@@ -134,7 +134,7 @@ export const QUEST_ORDER = ['scribe', 'lady', 'cook', 'organist', 'gardener', 'c
 export const ITEMS = {
   quill: { model: 'item_quill', room: 'chapel', pos: [4.75, 1.24, -12.35], name: 'Серебряное перо', prompt: 'серебряное перо', note: 'Серебряное перо. На кончике — невысохшая капля чернил.' },
   ring: { model: 'item_ring', room: 'orangery', pos: [17.9, 0.92, 4.4], name: 'Кольцо с вереском', prompt: 'кольцо с вереском', note: 'Кольцо с веточкой вереска. Тёплое, хотя лежало на холоде.' },
-  salt: { model: 'item_salt', room: 'cellar', pos: [-1.75, 1.0, 6.2], name: 'Солонка-домик', prompt: 'солонку-домик', note: 'Солонка в виде домика. В окошке — крупинка соли, как лампочка.' },
+  salt: { model: 'item_salt', room: 'cellar', pos: [-1.75, 0.96, 6.2], name: 'Солонка-домик', prompt: 'солонку-домик', note: 'Солонка в виде домика. В окошке — крупинка соли, как лампочка.' },
   score: { model: 'item_score', room: 'library', pos: [-5.5, 0.66, -4.55], name: 'Последний лист гимна', prompt: 'нотный лист', note: 'Нотный лист. В последнем такте — только пауза и одна нота.' },
   seed: { model: 'item_seed', room: 'dining', pos: [-3.2, 1.05, 7.6], name: 'Семя полуночной розы', prompt: 'светящееся семя', note: 'Семя полуночной розы. Светится, как если бы помнило лето.' },
   horse: { model: 'item_horse', room: 'kitchen', pos: [11.2, 0.02, 5.0], name: 'Деревянная лошадка', prompt: 'деревянную лошадку', note: 'Деревянная лошадка. Качнулась вам навстречу — и сделала вид, что стоит.' },
